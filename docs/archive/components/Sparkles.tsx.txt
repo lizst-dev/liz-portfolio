@@ -1,0 +1,57 @@
+/** Gold sparkles that flank section headings: a solid four-point star, an outlined one, a thin asterisk burst and a small plus. Decorative. */
+const GOLD = "#d9b25f";
+const STAR = "M12 0c.7 6.5 5.5 11.3 12 12-6.5.7-11.3 5.5-12 12-.7-6.5-5.5-11.3-12-12C6.5 11.3 11.3 6.5 12 0z";
+
+function Solid({ s, className = "" }: { s: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={s} height={s} className={`shrink-0 ${className}`}>
+      <path d={STAR} fill={GOLD} />
+    </svg>
+  );
+}
+function Outline({ s, className = "" }: { s: number; className?: string }) {
+  return (
+    <svg viewBox="-1 -1 26 26" width={s} height={s} className={`shrink-0 ${className}`}>
+      <path d={STAR} fill="none" stroke={GOLD} strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function Burst({ s, className = "" }: { s: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={s} height={s} className={`shrink-0 ${className}`} fill="none" stroke={GOLD} strokeWidth="1.5" strokeLinecap="round">
+      <path d="M12 1v22M4 12h16M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+function Plus({ s, className = "" }: { s: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={s} height={s} className={`shrink-0 ${className}`} fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round">
+      <path d="M12 3v18M3 12h18" />
+    </svg>
+  );
+}
+
+/** `side` picks the arrangement; the two sides mirror each other so a centered heading looks balanced. */
+export function SparkleCluster({ side, lgOnly = false }: { side: "left" | "right"; lgOnly?: boolean }) {
+  const items =
+    side === "right" ? (
+      <>
+        <Outline s={22} className="mt-2" />
+        <Burst s={26} className="-mt-5" />
+        <Solid s={14} className="mt-4" />
+        <Plus s={10} className="-mt-6" />
+      </>
+    ) : (
+      <>
+        <Plus s={10} className="-mt-6" />
+        <Solid s={16} className="mt-3" />
+        <Burst s={28} className="-mt-4" />
+        <Outline s={16} className="mt-5" />
+      </>
+    );
+  return (
+    <span aria-hidden="true" className={`hidden items-center gap-1.5 ${lgOnly ? "lg:inline-flex" : "sm:inline-flex"}`}>
+      {items}
+    </span>
+  );
+}

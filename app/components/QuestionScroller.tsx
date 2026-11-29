@@ -149,9 +149,8 @@ export function QuestionScroller({ label, questions }: { label?: string; questio
       <div ref={outer} className="reveal">
         {label && <p className="mb-4 font-bold">{label}</p>}
         <ol className="space-y-5">
-          {questions.map((q, i) => (
-            <li key={q} className="flex gap-4 border-t border-line pt-4 font-serif text-[clamp(22px,2.8vw,30px)] leading-[1.2]">
-              <span className="w-12 shrink-0 font-body text-[16px] font-bold leading-[2]">RQ{i + 1}</span>
+          {questions.map((q) => (
+            <li key={q} className="flex gap-4 border-t border-line pt-4 text-[clamp(20px,2.4vw,26px)] font-semibold leading-[1.3]">
               {q}
             </li>
           ))}
@@ -163,8 +162,8 @@ export function QuestionScroller({ label, questions }: { label?: string; questio
 
   return (
     <div ref={outer}>
-      <div ref={inner} className="sticky flex flex-col justify-center" style={{ top: "max(96px, calc(50svh - 13rem))" }}>
-        <div className="flex items-center justify-between gap-4 pb-4">
+      <div ref={inner} className="sticky flex flex-col justify-center" style={{ top: "max(96px, calc(50svh - 10rem))" }}>
+        <div className="flex items-center justify-between gap-4 pb-3">
           {label && <p className="font-bold">{label}</p>}
         </div>
 
@@ -184,7 +183,7 @@ export function QuestionScroller({ label, questions }: { label?: string; questio
             ))}
           </div>
           <div
-            className="relative min-w-0 flex-1 overflow-hidden [--step:150px] sm:[--step:180px] h-[calc(var(--step)*2)] [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]"
+            className="relative min-w-0 flex-1 overflow-hidden [--step:130px] sm:[--step:150px] h-[calc(var(--step)*1.75)] [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_82%,transparent)]"
           >
             <ol>
               {questions.map((q, i) => {
@@ -202,10 +201,9 @@ export function QuestionScroller({ label, questions }: { label?: string; questio
                       opacity: Math.max(0, d <= 1 ? 1 - 0.62 * d : 0.38 * (1 - (d - 1) / 0.6)),
                       filter: `blur(${(Math.min(d, 1) * 2.6).toFixed(2)}px)`,
                     }}
-                    className={`absolute inset-x-0 top-1/2 will-change-[transform,opacity,filter] ${current ? "" : "cursor-pointer select-none"}`}
+                    className={`absolute inset-x-0 top-[40%] will-change-[transform,opacity,filter] ${current ? "" : "cursor-pointer select-none"}`}
                   >
-                    <span className="mb-2 block text-[15px] font-bold tracking-wide text-muted">RQ{i + 1}</span>
-                    <span className="block font-serif text-[clamp(26px,4vw,44px)] leading-[1.12] tracking-[-0.01em]">{q}</span>
+                    <span className="block font-heading font-extrabold text-[clamp(26px,4vw,44px)] leading-[1.12] tracking-[-0.01em]">{q}</span>
                   </li>
                 );
               })}

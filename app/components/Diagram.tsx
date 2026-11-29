@@ -49,9 +49,9 @@ export type DiagramTheme = {
   chip: string;
 };
 
-const INK = "#1c2927";
-const PLUM = "#4a3358";
-const PAPER = "#fffdf7";
+const INK = "#10232f";
+const PLUM = "#033f63";
+const PAPER = "#fdfdfb";
 
 const SIZE: Record<NodeKind, { w: number; h: number }> = {
   step: { w: 170, h: 64 },
@@ -169,7 +169,7 @@ export function Diagram({
     if (kind === "step") fill = theme.step;
     if (kind === "decision") {
       fill = theme.accent;
-      text = "#fff9ee";
+      text = "#fff";
       weight = 600;
       stroke = INK;
     }

@@ -1,0 +1,28 @@
+import Image from "next/image";
+
+/**
+ * The hero painting: one watercolor of a red lighthouse and boat house at sunset, exactly one screen tall.
+ * On desktop it sits 60% of the way down its crop (cropped mostly from the top); the bottom fades into the page.
+ * (The Seattle/Michigan toggle and its flip transition were removed; the old version is in docs/archive/components.)
+ */
+const HERO_FADE = "linear-gradient(to bottom, #000 90%, transparent 100%)";
+
+export function HeroScene() {
+  return (
+    <div
+      className="relative h-svh min-h-[520px] w-full overflow-hidden"
+      // The painting dissolves into the page's paper at the bottom, so there is no seam where the hero ends.
+      style={{ maskImage: HERO_FADE, WebkitMaskImage: HERO_FADE }}
+    >
+      <Image
+        src="/images/hero-watercolor-michigan.jpg"
+        alt="Watercolor scene of a red lighthouse and boat house on a pier at sunset, waves breaking in the foreground."
+        fill
+        preload
+        quality={90}
+        sizes="100vw"
+        className="object-cover object-[72%_50%] md:object-[50%_60%]"
+      />
+    </div>
+  );
+}

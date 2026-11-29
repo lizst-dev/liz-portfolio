@@ -76,7 +76,7 @@ export function CardDock({ items, className }: { items: DockItem[]; className?: 
           {it.title && (
             <p
               style={{ translate: `${fx[i].dx}px 0` }}
-              className={`mb-2 text-center font-serif text-[clamp(20px,2.2vw,24px)] leading-[1.2] transition-[translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
+              className={`mb-2 text-center font-body font-semibold text-[clamp(20px,2.2vw,22px)] leading-[1.2] transition-[translate] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]`}
             >
               {it.title}
             </p>

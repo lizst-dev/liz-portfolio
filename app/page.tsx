@@ -1,48 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "./components/SiteFooter";
-import { CardVideo } from "./components/CardVideo";
-import { HeroScene } from "./components/HeroScene";
+import { ScrollToTop } from "./components/ScrollToTop";
+import { HeroStickers } from "./components/HeroStickers";
 import { SiteNav } from "./components/SiteNav";
-import { btnPrimary, btnSecondary, glass } from "./components/ui";
+import { btnSecondary } from "./components/ui";
+import { ProjectCard } from "./components/ProjectCard";
 import { projects } from "./data/projects";
 
-/** Status pill colors on the project cards (dark text on a light tint, so each passes AA). */
-const STATUS_TONE = {
-  green: "border-[#5aa66e] bg-[#dcefdc] text-[#1d5a32] outline-[#5aa66e]",
-  blue: "border-[#5b8fcf] bg-[#dbe9f8] text-[#1d4e8a] outline-[#5b8fcf]",
-  purple: "border-[#9276b8] bg-[#e9e0f3] text-[#4a3358] outline-[#9276b8]",
-} as const;
-
-function SectionTitle({
-  id,
-  children,
-}: {
-  id?: string;
-  children: React.ReactNode;
-}) {
+function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2
-      id={id}
-      className="mb-8 flex items-center gap-3 font-serif text-[clamp(32px,5vw,48px)] leading-[1.1]"
-    >
-      <span
-        aria-hidden="true"
-        className="inline-block h-6 w-1.5 shrink-0 rounded-full bg-teal"
-      />
+    <h2 id={id} className="mb-10 font-heading font-extrabold text-h2">
       {children}
     </h2>
   );
 }
 
-/** A company logo in the "Previously @" line. The company name is its alt text, since the name is no longer written out. */
-function Logo({ name, src, w, h, fit }: { name: string; src: string; w: number; h: number; fit: string }) {
-  return <Image src={src} alt={name} width={w} height={h} sizes="120px" className={`w-auto max-w-none shrink-0 ${fit}`} />;
+/** A company logo in the "Previously @" line, as a die-cut sticker like the ones around it. The company name is its alt text. */
+function Logo({ name, src, w, h, fit, tilt }: { name: string; src: string; w: number; h: number; fit: string; tilt: string }) {
+  return (
+    <Image
+      src={src}
+      alt={name}
+      width={w}
+      height={h}
+      unoptimized
+      className={`w-auto max-w-none shrink-0 [filter:drop-shadow(0_1px_1px_rgb(3_40_64/0.28))_drop-shadow(0_7px_10px_rgb(3_40_64/0.16))] ${fit} ${tilt}`}
+    />
+  );
 }
 
 export default function Home() {
   return (
     <>
+      <ScrollToTop />
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:border focus:border-deep focus:bg-card focus:px-4 focus:py-2"
@@ -52,172 +43,56 @@ export default function Home() {
 
       <SiteNav landing />
 
-      <main id="top">
-        {/* Hero: full image height; glass card stays pinned to the viewport bottom while scrolling */}
-        <section className="relative">
-          <HeroScene />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 -bottom-px h-[225px] bg-[linear-gradient(to_bottom,rgb(249_237_211_/_0),var(--color-fade)_35%,var(--color-page))]"
-          />
-          {/* md:pb-24 keeps the card, when it comes to rest at the hero's end, above the character sitting on the first project card */}
-          <div className="hero-card-wrap absolute inset-0 flex flex-col justify-end p-4 sm:px-6 md:pb-24">
-            <div className="hero-card sticky bottom-10 z-10 sm:w-fit max-w-[680px] md:max-w-[clamp(480px,calc(52*var(--hu)),760px)] md:ml-12 lg:ml-24 rounded-xl border border-deep bg-card/90 p-6 text-deep shadow-[5px_5px_0_var(--color-plum)] sm:p-[clamp(22px,calc(2*var(--hu)),34px)]">
-              <h2 className="mb-3 font-serif text-[clamp(30px,calc(3.3*var(--hu)),52px)] leading-[1.08]">
-                Technical UX design for
-                <br className="hidden sm:inline" /> complex systems.
-              </h2>
-              <p className="mb-5 hidden flex-wrap items-center gap-x-3 gap-y-2 text-[clamp(18px,calc(1.6*var(--hu)),22px)] leading-[1.45] sm:flex">
-                <span>Previously @</span>
-                <span className="flex items-end gap-1">
-                  <Logo name="P&amp;G" src="/images/logos/pg.png" w={256} h={256} fit="h-[1.5em]" />
-                  <span aria-hidden="true">,</span>
-                </span>
-                <span className="flex items-end gap-1">
-                  <Logo name="Zimmer Biomet" src="/images/logos/zimmer-biomet.png" w={707} h={128} fit="h-[1.2em]" />
-                  <span aria-hidden="true">,</span>
-                </span>
-                <Logo name="Blue Origin" src="/images/logos/blue-origin.png" w={896} h={472} fit="h-[1.9em]" />
-              </p>
-              <div className="flex flex-wrap gap-3 sm:gap-4">
-                <a href="#work" className={btnPrimary}>
-                  Selected work
-                </a>
-                <a href="#contact" className={btnSecondary}>
-                  Get in touch
-                </a>
-              </div>
+      <main id="top" data-graph-paper="" className="relative">
+        {/* Hero: the daydreaming girl sitting on the title in the middle of the plain page, with stickers all around */}
+        <section className="mx-auto max-w-page px-6 pt-24 sm:pt-28 lg:max-w-none lg:pt-[84px]">
+          <div className="relative flex min-h-[880px] flex-col items-center justify-center text-center text-deep sm:min-h-[940px] lg:mx-auto lg:h-[clamp(470px,calc(100svh-100px),calc(660*var(--su)))] lg:min-h-0 lg:w-[min(100%,calc(1040*var(--su)))]">
+            <Image
+              src="/images/characters/daydreaming-sketch.png"
+              alt="Sketch of a girl in a blue headband daydreaming, chin in hand"
+              width={461}
+              height={508}
+              unoptimized
+              loading="eager"
+              className="mb-2 h-[170px] w-auto sm:h-[210px] lg:mb-[calc(8*var(--su))] lg:h-[calc(190*var(--su))]"
+            />
+            <h2 className="mb-6 font-heading text-[clamp(32px,calc(3.2*var(--hu)),58px)] font-extrabold leading-[1.05] tracking-[-0.02em] lg:text-[clamp(28px,calc(38*var(--su)),52px)]">
+              Holistic UX & Product Design.
+            </h2>
+            {/* Quiet credibility row under the title */}
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <span className="label text-muted">Previously @</span>
+              <Logo name="P&amp;G" src="/images/logos/sticker-pg.png" w={182} h={182} fit="h-[56px]" tilt="-rotate-6" />
+              <Logo name="Zimmer Biomet" src="/images/logos/sticker-zimmer-biomet.png" w={496} h={116} fit="h-[38px]" tilt="rotate-3" />
+              <Logo name="Blue Origin" src="/images/logos/sticker-blue-origin.png" w={340} h={194} fit="h-[62px]" tilt="-rotate-3" />
             </div>
+            <HeroStickers />
           </div>
         </section>
 
         {/* Work */}
-        <section id="work" className="mx-auto max-w-page px-6 py-20">
-          <SectionTitle>Selected work</SectionTitle>
-          <ul className="grid gap-10">
-            {projects.map((p, i) => {
-              const wide = i % 2 === 0;
-              return (
-                <li
-                  key={p.slug}
-                  data-cursor-label="View"
-                  className="group relative grid gap-6 md:grid-cols-12"
-                >
-                  {i === 0 && (
-                    <Image
-                      src="/images/characters/daydreaming.png"
-                      alt=""
-                      width={878}
-                      height={963}
-                      quality={90}
-                      sizes="220px"
-                      className="pointer-events-none absolute bottom-full right-10 z-0 hidden h-[200px] w-auto md:block lg:right-14 lg:h-[230px]"
-                    />
-                  )}
-                  {p.cardVideo ? (
-                    <div
-                      className={`${glass} relative flex min-h-[260px] items-center justify-center overflow-hidden px-6 py-5 ${
-                        wide ? "md:col-span-7" : "md:col-span-5 md:order-2"
-                      }`}
-                      style={{ background: p.cardVideo.background }}
-                    >
-                      <CardVideo {...p.cardVideo} />
-                    </div>
-                  ) : p.heroImage ? (
-                    <div
-                      className={`${glass} relative min-h-[260px] overflow-hidden ${
-                        wide ? "md:col-span-7" : "md:col-span-5 md:order-2"
-                      }`}
-                    >
-                      <Image
-                        src={p.heroImage.src}
-                        alt={p.heroImage.alt}
-                        fill
-                        quality={90}
-                        sizes="(min-width: 768px) 700px, 100vw"
-                        className="object-cover"
-                        style={{
-                          objectPosition: p.heroImage.focus ?? "35% 50%",
-                        }}
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      className={`${glass} grid min-h-[260px] place-items-center bg-[linear-gradient(160deg,var(--color-fade),#e9b9a8_60%,#b79ac2)] p-6 text-center text-[15px] ${
-                        wide ? "md:col-span-7" : "md:col-span-5 md:order-2"
-                      }`}
-                    >
-                      <span className="rounded-full border border-white/80 bg-white/65 px-4 py-1.5 backdrop-blur-md">
-                        Project visual to come
-                      </span>
-                    </div>
-                  )}
-                  <article
-                    className={`${glass} z-10 flex flex-col justify-between gap-10 p-8 md:p-10 ${
-                      wide ? "md:col-span-5" : "md:col-span-7 md:order-1"
-                    }`}
-                  >
-                    <div>
-                      <ul className="mb-5 flex flex-wrap gap-2">
-                        <li className={`mr-1.5 rounded-control border px-2.5 py-0.5 text-xs font-bold outline outline-1 outline-offset-2 ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</li>
-                        {p.tags.map((t) => (
-                          <li
-                            key={t}
-                            className="rounded-control border border-line bg-white/60 px-2.5 py-0.5 text-xs font-bold"
-                          >
-                            {t}
-                          </li>
-                        ))}
-                      </ul>
-                      <h3 className="mb-2 font-serif text-[clamp(28px,4vw,40px)] leading-[1.1]">
-                        <Link
-                          href={`/work/${p.slug}`}
-                          className="after:absolute after:inset-0 after:content-['']"
-                        >
-                          {p.name}
-                        </Link>
-                      </h3>
-                      <p className="mb-4 text-[15px] font-bold">{p.role}</p>
-                      <p>{p.cardSummary}</p>
-                    </div>
-                    <p
-                      className="text-[17px] font-bold group-hover:text-dusk"
-                      aria-hidden="true"
-                    >
-                      Read case study →
-                    </p>
-                  </article>
-                </li>
-              );
-            })}
+        <section id="work" aria-labelledby="work-h" className="mx-auto max-w-page px-6 pb-24 pt-6">
+          {/* Named for screen readers only; the cards speak for themselves on screen */}
+          <h2 id="work-h" className="sr-only">
+            Selected work
+          </h2>
+          <ul className="mx-auto grid max-w-[960px] gap-7">
+            {projects.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} number={i + 1} />
+            ))}
           </ul>
         </section>
 
         {/* About */}
         <section id="about" className="border-t border-line">
-          <div className="mx-auto flex max-w-page flex-col gap-8 px-6 py-20 md:flex-row md:gap-8">
-            <div className="md:shrink-0">
+          <div className="mx-auto flex max-w-page flex-col gap-8 px-6 py-24 md:flex-row md:gap-8">
+            <div className="md:flex-1">
               <SectionTitle>About</SectionTitle>
-              <p className="font-serif text-[clamp(24px,3vw,27px)] leading-[1.2]">
+              <p className="text-[22px] font-semibold leading-[1.3]">
                 I&apos;m Liz, and this is my dog, Ori.
               </p>
             </div>
-            {/* The space between heading and body: the character is centered in it, bottom aligned with the body text. */}
-            <div
-              aria-hidden="true"
-              className="order-last flex md:order-none md:flex-1 md:items-end md:justify-center"
-            >
-              <Image
-                src="/images/characters/ori.png"
-                alt=""
-                width={582}
-                height={648}
-                quality={90}
-                sizes="200px"
-                className="pointer-events-none block h-[120px] w-auto sm:h-[150px] md:h-[170px]"
-              />
-            </div>
-            <div className="space-y-4 md:w-[40%] md:shrink-0">
+            <div className="space-y-4 md:w-[50%] md:shrink-0">
               <p>
                 I&apos;m a technical UX designer with a master&apos;s in
                 Human-Centered Design and Engineering from the University of
@@ -229,7 +104,7 @@ export default function Home() {
                 complex systems, enterprise applications, or health and
                 wellness.
               </p>
-              <Link href="/about" className={`${btnPrimary} mt-2`}>
+              <Link href="/about" className={`${btnSecondary} mt-2`}>
                 Learn more
               </Link>
             </div>

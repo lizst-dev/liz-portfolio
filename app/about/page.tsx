@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
+import { ScrollToTop } from "../components/ScrollToTop";
 import {
   btnPrimary,
   btnSecondary,
   EMAIL,
-  glass,
   RESUME,
+  surface,
 } from "../components/ui";
 
 export const metadata: Metadata = {
@@ -67,34 +68,29 @@ const skills = [
 export default function AboutPage() {
   return (
     <>
+      <ScrollToTop />
       <SiteNav />
-      <main id="top" className="mx-auto max-w-page px-6 pb-24 pt-32">
+      <main id="top" className="relative mx-auto max-w-page px-6 pb-24 pt-32">
         <div className="grid gap-12 md:grid-cols-[1fr_340px] md:items-start">
           <div className="max-w-[680px]">
-            <h1 className="mb-6 font-serif text-[clamp(36px,6vw,64px)] leading-[1.05]">
+            <h1 className="mb-6 font-heading font-extrabold text-display">
               Hi! I’m Liz :)
             </h1>
             <div className="space-y-8">
               <section>
-                <h2 className="mb-3 font-serif text-[clamp(24px,3vw,30px)] leading-[1.1]">
+                <h2 className="mb-3 font-heading font-extrabold text-h3">
                   Mechanical Engineering → UX Design
                 </h2>
                 <p>
                   My path to UX came through my engineering background. I spent
-                  several years as a Mechanical and Additive Manufacturing
-                  Process Engineer in the medical device and aerospace industry,
-                  working at the intersection of technical complexity and the
-                  humans who operate within it. I loved working on enterprise
-                  level systems, building entire toolkits for use in various
-                  contexts by people in many different roles. Working on my
-                  product development project at Blue Origin led me to my formal
-                  education in the user centered design space, and I am loving
-                  learning how to fully leverage my engineering background and
-                  apply it to the UX realm.
+                  several years as a Mechanical Engineer in the medical device and aerospace industries,
+                  working on complex systems. Designing at Blue Origin led me to my formal
+                  education in the UX design space, and I am excited to apply my engineering background
+                  to UX.
                 </p>
               </section>
               <section>
-                <h2 className="mb-3 font-serif text-[clamp(24px,3vw,30px)] leading-[1.1]">
+                <h2 className="mb-3 font-heading font-extrabold text-h3">
                   Driven by being the user
                 </h2>
                 <p>
@@ -112,7 +108,7 @@ export default function AboutPage() {
                 </p>
               </section>
               <section>
-                <h2 className="mb-3 font-serif text-[clamp(24px,3vw,30px)] leading-[1.1]">
+                <h2 className="mb-3 font-heading font-extrabold text-h3">
                   Complex systems are super exciting
                 </h2>
                 <p>
@@ -128,7 +124,7 @@ export default function AboutPage() {
                 </p>
               </section>
               <section>
-                <h2 className="mb-3 font-serif text-[clamp(24px,3vw,30px)] leading-[1.1]">
+                <h2 className="mb-3 font-heading font-extrabold text-h3">
                   I love a hobby
                 </h2>
                 <p>
@@ -141,7 +137,7 @@ export default function AboutPage() {
               </section>
             </div>
           </div>
-          <div className="pixel-frame mx-auto w-full max-w-[340px] md:mx-0 md:self-start">
+          <div className="mx-auto w-full max-w-[340px] rotate-[1.2deg] border border-line bg-white p-3 pb-9 shadow-[0_14px_28px_rgb(3_40_64/0.14)] md:mx-0 md:self-start">
             <Image
               src="/images/about-walk.jpg"
               alt="Pixel art of Liz and a partner walking hand in hand through a wildflower meadow with snowy mountains behind them"
@@ -155,20 +151,13 @@ export default function AboutPage() {
         </div>
 
         <section aria-labelledby="skills-h" className="mt-20">
-          <h2
-            id="skills-h"
-            className="mb-8 flex items-center gap-3 font-serif text-[clamp(28px,4vw,40px)] leading-[1.1]"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-block h-6 w-1.5 shrink-0 rounded-full bg-teal"
-            />
+          <h2 id="skills-h" className="mb-10 font-heading font-extrabold text-h2">
             Skills
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {skills.map((s) => (
-              <div key={s.label} className={`${glass} p-6`}>
-                <h3 className="mb-3 font-serif text-[24px] leading-[1.1]">
+              <div key={s.label} className={`${surface} p-6`}>
+                <h3 className="mb-3 border-b border-line pb-2 font-heading font-extrabold text-h3">
                   {s.label}
                 </h3>
                 <ul className="space-y-1">
@@ -184,7 +173,7 @@ export default function AboutPage() {
         <section aria-labelledby="shy-h" className="mt-16 max-w-[680px]">
           <h2
             id="shy-h"
-            className="mb-4 font-serif text-[clamp(28px,4vw,40px)] leading-[1.1]"
+            className="mb-4 font-heading font-extrabold text-h2"
           >
             Don’t be shy!
           </h2>

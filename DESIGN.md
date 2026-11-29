@@ -1,115 +1,199 @@
-# Design system: "Pixel Lighthouse"
+# Design system: "Watercolor"
 
-Source of truth for tokens is `app/globals.css` (`@theme`) and `app/components/ui.ts`. This file records the decisions behind them.
+Replaces "Pixel Lighthouse", which is archived at `docs/archive/DESIGN-pixel-lighthouse.md` (the stylesheet as it was is `docs/archive/globals-pixel-lighthouse.css`). Source of truth for tokens is still `app/globals.css` (`@theme`) and `app/components/ui.ts`; this file records the decisions behind them.
+
+Status: complete through the six-step plan (simplify, foundation, hero, project cards, carry-through, review). Direction: a clean, confident, recruiter-friendly portfolio with a painted hero and watercolor kept as quiet accents.
+
+## Brand guide: type, shapes and layout (current)
+
+North star: the owner's "portfolio brand guidelines" (a FontPair guide), with **its colors ignored** in favor of the palette below. It replaces the older type, shape and navigation notes further down. Files as they were before: `docs/archive/pre-brand/app-and-design.tgz`.
+
+- **Type:** Karla for headings (extra bold, -2% tracking); Inconsolata for everything people read. Display 64, H1 (`text-h2`) 44, H2 (`text-h3`) 32, H3 (`text-h4`) 22 Inconsolata semibold, body 18/1.6, small 14-15, labels (`.label`) 12 semibold spaced capitals.
+- **Shapes:** pill buttons and filled pill tags; links underlined; flat cards with 20px corners and no borders or shadows; one solid navy block closes each page.
+- **Navigation:** name on the left, plain links on the right, no floating pill. A flat strip appears behind it once scrolled; links turn white over the Blue Origin photo.
+- **Owner's choices on top of the guide:** light pages; the centered home title with stickers (which keep their shadows) on faint coral graph paper; the laser checklist keeps its floating shadows; the Uber page stays black and white (apart from the nav, buttons and "Recommendations" labels, which keep the site colors).
+
+## Home case study cards
+
+Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline, numbered header with status, picture beside summary, role and outcome in columns, navy "Read case study" bar; 960px wide; wiggle and lift on hover. This is a deliberate exception to the guide's flat, borderless cards. The other options considered are in `docs/archive/card-options/`.
+
+## Logo
+
+The top-left name is hand-lettered artwork: "Liz Stolnicki" at the top of a page, shrinking into the "LS" monogram once the page scrolls (both in `public/images/brand/`). The files are transparency masks colored by CSS: navy lettering and L, coral S; the navy parts turn light over a dark case-study header. The tab icon (`app/icon.svg`) is the same "LS" with no background, black in light mode and white in dark mode; `favicon.ico` is the fallback (black with a thin white edge) and `apple-icon.png` is black on white, since phone home screens need a background; the earlier moon-and-star icons are in `docs/archive/icons-moon-star/`.
+
+## Cursors
+
+Die-cut sticker cursors in the palette (coral arrow, sage hands, white edge, soft shadow), 32px with 2x versions in `public/cursors/`, applied at the end of `app/globals.css`. The earlier pixel set is in `docs/archive/cursors-pixel/`.
+
+## Home stickers
+
+The colored-pencil daydreaming girl (`public/images/characters/daydreaming-sketch.png`, cut out with a transparent background) sits on top of the home title. She is part of the page, not a draggable sticker, and the stickers are arranged around her. The "Previously @" logos are the original company logos with a die-cut white edge and sticker shadow (`public/images/logos/sticker-*.png`); they stay put.
+
+Drag a sticker to move it (on touch screens, press and hold, then drag). The grabbed corner peels up and the sticker is pressed flat where it is dropped; a plain click, hover or tap shows its blurb. A reload restores the designed layout. The curl is drawn by `app/components/peel.ts`, with no outside library. A click-to-peel version and the Sticker Forge library were tried and replaced; the click version is in `docs/archive/pre-brand/`.
+
+## Color palette (current)
+
+Replaces the Lavender Field palette described further down. Tokens live in `app/globals.css`; the files as they were before this change are in `docs/archive/pre-palette/`.
+
+| Color | Hex | Use |
+| --- | --- | --- |
+| Navy | `#033f63` | Primary buttons, section labels, links, the name (`teal-deep`, `teal`, `name`) |
+| Coral | `#f87666` | Fills and small highlights only, with ink text on it; too light for text (`coral`) |
+| Mauve | `#7d4e57` | Accent text and hover states (`accent`, `dusk`, `plum`) |
+| Sage | `#b4c4ae` | Soft fills (`sage`) |
+| Grey | `#a2abab` | Quiet fills (`grey`) |
+
+Neutrals added: ink `#10232f`, muted text `#52616a`, page `#fafaf7`, card `#f2f5f0`, pale sage `#e3eae0`, line `#dbe1da`.
+
+Blue Origin roles, one color each: Machine Operators navy, AM Engineers coral, Maintenance mauve, Post-Processing deep sage `#6c8a60`, Managers grey, M&P Engineers light navy `#5b8aa8`.
+
+The Uber case study keeps Uber's own black-and-white look.
+
+## Restored (current state)
+
+After a trial of stripping the home page to a plain, browser-default base and rebuilding up from it, the owner went back to the full styled site: the last version before the strip is restored (hero painting with the Seattle/Michigan toggle and a postcard-style card, frosted nav, project cards, About with the girl and dog, and the footer with the daydreaming girl). The plain trial is kept for reference in `docs/archive/plain-site/` (its home page, nav, footer and stylesheet) and `docs/archive/styled-site/` (the styled files as they were before the strip, plus the plain versions along the way). The `.plain` mode and its structural CSS are not in the live stylesheet any more.
+
+## Watercolor imagery removed
+
+At the owner's request the watercolor motifs are gone from the live site: the hero painting, the paint blooms, the footer waves and the painted characters. The headline card now sits on the plain page. This replaces what the Direction and Imagery sections below say about them. The old components are in `docs/archive/watercolor/`.
+
+## Direction
+
+The whole site should feel painted on one sheet of watercolor paper, not a pixel-art hero on top of a flat page. The hero's atmosphere carries through every section.
+
+## Imagery
+
+- Hero scenes: two watercolor paintings, `public/images/hero-watercolor-michigan.jpg` and `hero-watercolor-seattle.jpg` (about 1264x848), still switched by the Michigan grown / Seattle based toggle in `app/components/HeroScene.tsx`.
+- Paint blooms: `app/components/PaintBlooms.tsx` scatters crops of the two paintings, alternating left and right down the page (the first one is on the left, clear of the girl), (`public/images/blooms/cloud-*.jpg`) behind the homepage content. They are feathered with a mask and blended with `mix-blend-mode: multiply`, so the paper color drops out and only paint remains.
+- Footer waves: `public/images/blooms/waves.jpg`, faded up from the bottom of `SiteFooter.tsx`.
+- No paper texture overlay: a full-page watercolor-paper texture (multiplied over everything) was tried and removed on request. The page is flat cream under the paint blooms; the paintings carry their own paper.
+- Character: the watercolor girl (`public/images/characters/daydreaming-watercolor.jpg`, shown whole, multiplied into the page, edges softened by 4%) sits on the first project card. The home-page About section now has the watercolor girl with the dog (`ori-watercolor.jpg`, same treatment: multiplied, whole image, soft paper margin).
+- Technique for any new painting: crop it, multiply it into the page, feather only the outer edge.
 
 ## Typography
 
-| Role | Font | Weight | Where |
-| --- | --- | --- | --- |
-| Name | Unbounded (Google, via `next/font`) | 600 (only weight loaded) | The name in the nav pill, next to the moon-and-star logo. `font-display`. Nothing else. |
-| Headings | Newsreader (Google) | 500 | All `h1`–`h3` (`font-serif` utility, set in `globals.css`; the token name is historical). |
-| Body | Source Sans 3 (Google) | 400–700 | Everything else (`font-body`, the default on `body`). |
+Chosen: **Gallery wall**. Headings in Cormorant Garamond (600; its small x-height means headings are set larger than before, e.g. project titles `clamp(34px, 4.6vw, 48px)`), body and UI in Mulish. Unbounded stays on the name in the nav pill only. Loaded in `app/layout.tsx`; tokens `--font-serif` and `--font-body` in `globals.css`. Retired and not to be reused: Newsreader and Source Sans 3 (this system's predecessors), Gloock, Fraunces, Inter, Array, Khand, Bricolage Grotesque, Figtree.
 
-Fonts are loaded in `app/layout.tsx`.
+## Color
 
-Rules:
-- Three voices: Unbounded (the name only), Newsreader (headings) and Source Sans 3 (body and UI). Unbounded is very wide and heavy, so it stays on the name; headings in it would be too loud.
-- Body is 18px, line-height 1.55, no letter-spacing. Small UI text stays at 15px or above. Headings use `letter-spacing: -0.01em`.
-- Tried and retired: Array Regular, Khand, and Bricolage Grotesque with Figtree (tried as one family for name and headings). Gloock, Fraunces and Inter were retired earlier. The old font files are still in `app/fonts/` but unused.
-
-### Type scale
-
-| Use | Size |
-| --- | --- |
-| Hero heading | `clamp(32px, 3.5 × --hu, 56px)` |
-| Section heading | `clamp(28px, 4vw, 40px)` to `clamp(36px, 6vw, 54px)` |
-| Hero paragraph | `clamp(18px, 1.6 × --hu, 22px)` |
-| Body | 19px, line-height 1.5 |
-| Labels and tags | 15–17px |
-| Nav pill | 17px (18px from `sm`); name 14px (18px from `sm`), logo 24px (32px from `sm`) |
-
-`--hu = min(1vw, 1.75svh)` is the hero scale unit. The name, the hero card text, its padding and its width all scale from it, so the hero keeps its proportions on short laptop screens as on tall ones.
-
-## Color tokens
+**Warm Lavender** (Lavender Field, warmed to match the paintings, whose sky is peach, pink and rose, not cool white). Tokens in `globals.css`; the old names are kept, so `teal` and `teal-deep` mean violet.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `page` | `#fffcf3` | Page background (single flat color) |
-| `fade` | `#f9edd3` | Bottom of the hero image fades from this to `page` |
-| `sand` | `#f6e6cb` | Light accents, hover fills, text on dark buttons |
-| `dusk` | `#6c4e7e` | Link hover, pointer glow |
-| `plum` | `#4a3358` | Button offset shadow |
-| `teal` / `teal-deep` | `#3b8e85` / `#2c6e67` | Accents / filled buttons (`teal-deep` passes AA with sand text) |
-| `coral` | `#e87a6e` | Secondary button, highlights |
-| `deep` | `#1c2927` | Text, outlines |
-| `name` | `#3b2a4a` | The name only (in the pill). Dark plum: 12.7:1 on cream, above 3:1 (large text) over the hero sky where it sits. `#4a3358` was rejected: it drops to 2.3:1 on the darkest sky. |
-| `card` | `#fff9ee` | Card fill |
-| `muted` | `#6b6256` | Secondary text |
-| `line` | `#dccaa9` | Borders and dividers |
-| `highlight` | `#dbddff` | Marker bar under the lower half of **bold** words, on case studies that set `highlightBold` (Commit2Fit) |
+| `page` | `#fff9f4` | Page background: warm cream |
+| `card` / `fade` | `#fcefe7` | Postcards, hero card: peach-cream |
+| `deep` | `#2d2330` | Text and ink lines |
+| `plum` / `teal-deep` | `#61457f` | Primary violet: stamps, links, section bars |
+| `teal` | `#75549a` | Lighter violet accents |
+| `dusk` | `#8a5fa0` | Link hover |
+| `accent` | `#b0527a` | Rose: the date stamp on postcards |
+| `coral` | `#e59ab4` | Pink fill: the nav Contact button |
+| `sand` | `#f7e3d8` | Light hover fills |
+| `line` | `#ead9cd` | Borders and dashed dividers |
+| `muted` | `#6c5b62` | Secondary text |
 
-## Shape and surfaces
+Shadows are warm rose-brown (`rgb(120 60 70 / …)`), not violet. Washes kept from the paintings: lavender `#cfc3ea`, blush `#f3cfdc`, gold `#d9b25f`. Before this warm shift the stylesheet is saved in `docs/archive/globals-pre-warm.css`, and the projects data in `docs/archive/projects-pre-warm.ts`.
 
-One language for buttons, the nav pill, the hero card and menus: a flat fill, a 1px `deep` outline, and a hard offset shadow in `plum`, with no blur. Radii: buttons and controls 8px, pill, hero card and menus 12px, content cards 16px.
-- Nav pill: fixed and centered, `card` cream at 90%, 3px plum shadow. It holds the moon-and-star logo, the name, Work (hover menu: `card` fill, outline, 3px plum shadow), About, and Contact as a coral button with a 2px shadow.
-- Hero card: `card` cream at 90%, dark text, 5px plum shadow. Dark text replaced white text with a shadow, which had the weakest contrast on the page. It stays sticky to the bottom of the viewport and on the left edge in both scenes.
-- The hero card's line reads "Previously @" followed by three logos with no company names: P&G, the full Zimmer Biomet logo (circle and wordmark; `public/images/logos/pg.png`, `zimmer-biomet.png`, `blue-origin.png`). The logos carry the company names as their alt text. The line is hidden on phones, like the old one, and the card's width cap is `52 × --hu` (760px max).
-- Glass (`glass` in `ui.ts`: `bg-white/65`, white/80 border, `backdrop-blur-xl`, soft shadow) is still used by the project cards and case-study panels; it has not been moved to the outline-and-shadow style.
+**Project thumbnails** are softened to the same palette: the Commit2Fit panel gradient is peach to rose to lilac (`#fbe4d2, #f5c7ba, #d3bde0`, in `projects.ts`), the Uber panel behind the phone is a peach-to-lilac wash (in `page.tsx`), and the Blue Origin picture has a filter (`saturate .72, sepia .2, brightness 1.1, contrast .9`) plus a soft-light peach and lilac tint.
 
-## Project status pills
-
-Each project card on the home page starts its tag row with a colored status pill (`status` in `app/data/projects.ts`): Blue Origin is **Shipped** (green), Commit2Fit is **Concept** (blue) and Uber is **Research** (purple). The pill labels where the work stands in one word; the other tags still describe what it is. All three are dark text on a light tint (AA), with a second thin outline set 2px off the pill so they stand out from the plain tags. The case-study page headers do not have the pill yet.
-
-## Diagrams
-
-The Commit2Fit flow charts and site map are drawn in code, not as images: `app/components/Diagram.tsx` (a small SVG renderer) and `app/components/diagrams.tsx` (the three diagrams, placed by hand). They use the page's fonts, so they match the rest of the page, stay sharp at any size, and use the same box language as the buttons (rounded boxes, a dark outline, a hard plum shadow). Steps are tinted boxes, decisions are solid pills with light text, start and end points are cream pills, and Yes and No sit on small chips on the arrows. Flow 1 (reminders) is teal and flow 2 (buddy nudge) is coral, so they read as different flows; the site map keeps its original branch colors (violet Home, blue Exercises, coral Community, gray Profile) with a key. Clicking a diagram opens a larger copy (`DiagramFrame.tsx`); on phones the flow charts keep a readable minimum width and scroll sideways. The site map is allowed to break out of the text column (up to 1000px) so its labels stay readable. To add a diagram, add it to `diagrams.tsx` and set `diagram` on the image in `projects.ts`; the original PNGs are still in `public/images/commit2fit/wix/` but unused.
-
-The case-study header shows a project without a logo (Commit2Fit) with its name in the nav-pill font (Unbounded, 30px, 40px from `sm`), a coral dot and a divider, matching the height of the other case studies' logos.
+Project-specific colors inside the case studies (diagram themes, persona cards) were left as they were.
 
 ## Buttons
 
-- Soft corners, 1px `deep` outline, small offset shadow in deep plum (`3px 3px 0 plum`) as a nod to pixel art without hard blocky edges.
-- Hover raises the button (moves up-left, shadow grows). Click pushes it down with a small bounce (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
-- Primary: `teal-deep` fill, sand text. Secondary: `coral` fill, deep text.
+Clean rounded rectangles (`rounded-control`, 8px), a 1.5px `deep` outline, no shadow, Mulish 16px bold. Primary is filled violet with white text (hover: dark ink); secondary is the outline alone (hover: a blush tint). The nav "Contact" button is the same style at 15px. The earlier hand-drawn wobbly outline was removed in the final review. Defined in `app/components/ui.ts` (`btn`, `btnPrimary`, `btnSecondary`).
 
-## Motion
+## Case-study cards
 
-- The name lives only in the nav pill, with the moon-and-star logo (the same artwork as the tab icon, `public/images/logo-moon.png`) to its left. The big hero name and its scroll-docking animation were removed.
-- Case study pages: scroll-progress bar, side tracker, scroll-in reveals (CSS scroll-driven animation, progressive enhancement).
-- Reduced motion turns off transitions.
+Chosen: **postcard**. Each home-page card is one sheet of cream stock (`#fbf1de`, 1px `line` border, soft shadow) with the picture on one half and the message on the other, a dashed divider between them, and a dotted coral stamp showing the project length (parsed from `role` in `projects.ts`). Halves still alternate sides. The glass style is no longer used on the home page.
 
-## Characters
+## Pills
 
-Pixel-art character illustrations (source: `Documents/jobs/Portfolio/Sources/Character/`, white-background JPEGs). Cutouts with transparent backgrounds live in `public/images/characters/` (`hi`, `daydreaming`, `desk`, `ori`, `baking`).
+Chosen: **rubber stamp** (replaced the hand-drawn outline). Bold tracked capitals at 13px in a 2px border with a 1px outer ring, each pressed a little off-level (`.stamp` in `globals.css`, `pill` in `ui.ts`). The ink is made uneven by an SVG filter, `#stamp-ink` in `layout.tsx`: slow noise thins the ink in patches, fast noise adds specks and roughens the edges. Keep it mild so the text stays readable. Status pills keep a tone-colored ink (`STATUS_TONE` in `page.tsx`). Used on the home-page cards and the case-study header tags.
 
-- Placement: "daydreaming" sits on top of the first project card. The dog character ("ori") sits in the gap between the heading and the body text in About (bottom aligned with the body text, which sits to the right). Tried and rejected: a row of three standing characters in About, and the full hiking scene as an About background (smooth left fade, pixel-dither top and left).
-- Keep it light: one character moment per section, never overlapping text, all decorative (`alt=""`). 
-- Cutouts not currently used: `hi` (waving; removed from the footer), `desk`, `baking`. The hiking scene is not in the project.
+## Phones
 
-## Hero toggle: Michigan grown / Seattle based
+Below 400px the nav name and Contact shrink, and below 360px the gaps shrink again (checked at 375, 320, and 768 for the toggle and nav). The hero toggle's stamps are smaller on phones. All `.stamp` pills are smaller below 640px so two or three share a row.
 
-A two-segment toggle at the top right of the landing hero (below the nav pill on screens under 1280px) switches the hero scene: "Michigan grown" (default, the lighthouse) and "Seattle based" (the skyline, `public/images/seattle-hero-sky.jpg`). It is styled like the buttons: 8px radius, 1px `deep` outline, plum offset shadow, raise on hover, bounce on press; the selected segment is filled `teal-deep` with sand text.
+## Hero size and crop
 
-- Switching plays a split-flap transition (`app/components/HeroScene.tsx`, drawn in WebGL): the hero is cut into small flaps (about 48px, with a thin seam at each hinge). Every tile flips once, in a steady wave from left to right (0.9s spread, 0.2s per half flap, a little randomness), and the whole change takes about 1.7s. Earlier versions with shuffled multi-flip cards, straggler tiles, and letter flipping were tried and dropped as too much. Reduced motion switches instantly. The canvas sits beneath the hero's bottom fade.
-- Over the Seattle skyline the dark plum name is unreadable, so the name fades to cream with a soft shadow and eases back to plum as it docks into the nav pill. The name itself stays still: `--tone` is a registered number property in `globals.css` that transitions from 0 to 1 over 1.4s when the scene changes.
-- The Seattle picture sits at its natural position like Michigan. It used to be nudged down with a navy strip on top so the big hero name cleared the Space Needle; that name is gone, so the nudge was removed.
-- The hero card stays on the left in both scenes (a version that mirrored it to the right in Seattle was removed on request).
-- Both scenes must have the same art-pixel size so they look identical in scale. Measured period (DFT of column/row edge energy): Michigan `hero.jpg` 3.85px, and the Seattle scene `seattle-hero-v2.jpg` (1264x832, generated by Gemini from a photo plus the Michigan hero as a style reference) 3.85px in both axes. Earlier Seattle pictures measured 4.30px (about 12% larger on screen) and were retired; `seattle-hero-v2.jpg` is the only Seattle file kept. Re-measure before adding any new scene; the hero fills by height, so a few px of extra width are simply cropped.
-- Scenes must also match in detail and subject scale, not just pixel grid. Measured on `hero.jpg` vs the Gemini Seattle picture: color changes between neighboring pixels 10.8% vs 8.4% (Michigan is finer), and the main landmark is 27% of the frame height (lighthouse) vs 45% (Space Needle) in `seattle-hero-v2.jpg`, which has denser detail (13.8% vs Michigan's 10.8%) but is still zoomed in on its landmark. To match zoom, regenerate with the Needle at about 27% of the height (about 58 art pixels).
-- Case study heroes (`blue-origin/hero-grid.jpg`, `uber/hero-grid.jpg`, `commit2fit/hero-grid.jpg`, 1264x832) were generated by Gemini, whose pixel size drifted (3.0–3.5px). Each was snapped to the grid with `sharp`: crop-resize to 328x216 art pixels (lanczos3), light sharpen, 96-color palette without dithering, then nearest-neighbor up to 1264x832. All measure 3.85px in both axes. The snapped versions looked mushy and were rejected; the raw Gemini images (`hero-gemini.jpg`, 1280x832, pixel size about 3.0–3.5px, so a little finer than the landing heroes) are used instead. `hero-grid.jpg` files are kept but unused. `stripeRgb` is the average of each image's bottom 6px.
-- Michigan waves: an animation of the water (swells nudging the whitecaps toward the shore, with a water mask) was built and then removed; the Michigan scene is still. Reduced-motion and the flip are unaffected.
-- Michigan gulls: flapping wings (two-frame sprites over a picture with the birds painted out) were built and then removed; the birds are part of the still `hero.jpg`.
-- The choice is not remembered; every visit starts on Michigan.
+The hero is exactly one screen tall (`h-svh`, at least 520px). On desktop the painting sits 60% of the way down its crop (`object-position: 50% 60%`, and the flip transition canvas uses the same anchor): most of the cropping comes off the top, a little off the bottom. This was measured from the view the owner picked (lighthouse tip about 26% of the way down the screen). Phones keep their own horizontal focus per scene. The bottom 10% fades into the page.
 
-## Accessibility
+## Seams
 
-- Text contrast meets AA on `page`; filled buttons use `teal-deep`.
-- Visible focus ring on every interactive element.
-- Placeholders for missing images or animations are labeled with what belongs there.
+The hero painting fades into the page with a mask on the image (`HERO_FADE` in `HeroScene.tsx`), not an opaque overlay, so the paper grain and blooms run unbroken underneath. Character paintings are lightened a touch (`brightness(1.07) contrast(1.04)`) and feathered on the paper margin so their paper matches the page.
+
+## Simplified (Step 1)
+
+Direction: a clean, confident, recruiter-friendly portfolio with a painted hero and watercolor kept to two quiet accents (the paint blooms and the watercolor girls). Removed in this pass: rubber-stamp tags, the date stamp on cards, the gold sparkle headings (`Sparkles.tsx` is kept, unused), the dashed postcard borders, and the stamp toggle.
+
+- **Tags** (`.tag`, `pill` in `ui.ts`): small outline pills, 13.5px, normal capitalization. Status tags keep a tone color (`STATUS_TONE` in `page.tsx`).
+- **Section headings:** plain Cormorant, left-aligned, `clamp(34px, 4.6vw, 48px)`.
+- **Project cards:** cream `card` stock, thin `line` border, picture on one half, text on the other, a thin solid divider, soft shadow. No stamp.
+- **Hero card:** cream card with a thin border and soft shadow, "Previously @" logo row, two hand-drawn buttons. No dashed inner border.
+- **Hero toggle:** a two-option switch in one rounded container: both places always visible with a radio dot, the chosen one filled violet.
+- **Nav:** minimal ink (see below), a paper strip once scrolled, light over dark headers.
+- Archived pre-simplify copies of some files are in `docs/archive/pre-simplify/` (`.txt`). The home page copy was overwritten by mistake and is not there.
+
+## Foundation (Step 2)
+
+- **Type scale** (tokens in `@theme`): `text-display` `clamp(36px, 5vw, 60px)` (page titles), `text-h2` `clamp(32px, 4vw, 44px)` (section headings), `text-h3` `clamp(28px, 3.2vw, 38px)` (card and sub-section titles). Body 18px, small text 15px, tags 13.5px. The hero headline keeps its own viewport-height scaling. Case-study pages still use their own sizes (Step 5).
+- **One card surface** (`surface` in `ui.ts`): `rounded-card` (16px), thin `line` border, `card` fill, `shadow-surface` (`0 8px 24px rgb(120 60 70 / 0.12)`). Used by the hero card, project cards and About skill cards.
+- **Spacing rhythm:** sections are 96px apart (`py-24`), headings sit 40px above content (`mb-10`), cards 32px apart (`gap-8`).
+- **The gap after the hero** is closed: the first-card girl is smaller (170px, 200px on wide screens) and the work section's top padding is 96px (128px wide) instead of 200–250px.
+
+## Hero (Step 3)
+
+Reading order inside the hero card: **headline**, then **two buttons**, then a **quiet credibility row**. The "Selected work" button is now the primary action, filled violet with white text; "Get in touch" is the outline alone. This applies site-wide (`btnPrimary` / `btnSecondary` in `ui.ts`): the footer's "Say hello" and the About page's "Get in touch" are primary, "Learn more" and "Resume" are secondary. The "Previously @" row sits under the buttons behind a thin divider, in muted 15px text with grey logos (P&G, Zimmer Biomet, Blue Origin at 80% opacity; color returns on hover). It is shown on phones too, where the logos wrap onto a second line.
+
+## Project cards (Step 4)
+
+Every project card is built the same way: the picture panel is always on the left (7 of 12 columns) and the text on the right (5), no more alternating sides. All three picture panels share one soft peach-to-lilac wash (`WASH` in `page.tsx`) and at least 320px of height. Real work sits in the wash: the Uber and Commit2Fit phone mockups sit directly on it, and Blue Origin's render is inset with rounded corners and the shared shadow, softened with a warm filter. Each card ends with a one-line result under the summary (`result` in `projects.ts`, a rose rule on its left). The result lines use only facts already in the case studies and should be confirmed by the owner:
+- Blue Origin: "Zero production downtime at launch, about 1,000 users today."
+- Uber: "Nine riders tested; five findings, rated by severity, presented to Uber's Rendezvous team."
+- Commit2Fit: "A concept for the 30–50% of adults who stop their at-home therapy routines."
+
+Serif text uses lining numerals (`font-variant-numeric: lining-nums`), because Cormorant's old-style "2" made "Commit2Fit" read as "Commitz Fit".
+
+## Carried through (Step 5)
+
+- **Case studies** use the same foundation as the home page. `glass` in `ui.ts` is now the same card surface as `surface` (cream stock, thin warm border, one soft shadow), so every card on every page matches. Headings use the scale tokens: `text-display` (page titles), `text-h2` (section headings), `text-h3`, and a new smaller `text-h4` (`clamp(20px, 2.4vw, 26px)`) for sub-headings, replacing about two dozen one-off sizes.
+- **Uber keeps its black-and-white "Base" theme** for content colors, but its cards are plain white with a light grey line and no shadow (`[data-theme="base"]` in `globals.css`), and the page behind it is the shared warm cream.
+- **Tablets:** the home page project cards stack (picture above text) below the `lg` breakpoint (1024px) instead of squeezing two columns at 768px.
+- Checked at 1440px, 768px and 375px: homepage, About, Blue Origin, Uber and Commit2Fit; no sideways scrolling.
+
+## About page
+
+Skill cards are paper cards (`card` fill, `line` border, a dashed rule under each heading) instead of glass. The walking-in-a-meadow picture sits in a tilted mounted-print frame (cream mat, soft shadow) instead of the wooden pixel frame. Paint blooms run behind it at half strength (`PaintBlooms className="opacity-50"`), because the page is short and the blooms sit closer to the text.
+
+## Still pixel art (to be replaced or restyled)
+
+- Project thumbnails and case-study hero images (`*/hero-grid.jpg` and the card decks).
+- The walking-in-a-meadow picture on the About page.
+- The split-flap hero transition is unchanged.
+
+## Cursor
+
+The browser's default cursor for now. The old pixel arrow (`public/cursors/arrow.png`) and the parchment "View" label that followed the pointer over project cards (`app/components/CursorLabel.tsx`, `data-cursor-label` attributes) are unused but kept. Cursor options were explored on `/design-options-4.html`, `-5.html` and `-6.html`; none chosen yet.
+
+## Girl and frosted glass (after the review)
+
+- **The daydreaming girl lives in the footer**, on the right of "Let's work together." (hidden on phones), sitting on the wave tops. She is no longer above the first project card, which also removed the extra top padding in the work section (now plain `py-24`). The girl with the dog stays in the home About section.
+- **Frosted glass, tried on the nav and the hero toggle only:** the nav's scroll strip (`.nav-paper`) and the Seattle/Michigan switch are translucent white (`bg-white/35`) with a strong backdrop blur and saturation, a thin white border, an inner top highlight and a soft warm shadow. Backdrop blur renders the same in all browsers; a true refracting "liquid glass" was deliberately not used (Safari-only, and out of character with the paper-and-paint look). To go back, the previous files are in `docs/archive/pre-simplify/` (`SiteNav-before-frosted.tsx.txt`, `HeroScene-before-frosted.tsx.txt`).
+
+## Case-study section list
+
+The list beside each case study (a Back link and the sections) no longer has a pixel marker next to the current section (the dumbbell, the rocket and the car were removed). The current section is shown by bold text and a violet rule only. The previous version is in `docs/archive/components/CaseTracker.tsx.txt`.
+
+## No hero toggle
+
+The Seattle/Michigan toggle and the split-flap transition between the two paintings were removed on request. The hero is now just the Michigan lighthouse painting (`HeroScene.tsx`, a simple component with no client code). The Seattle painting is kept in `docs/archive/pixel-art/hero-watercolor-seattle.jpg` and the old component, with the WebGL transition and the toggle, in `docs/archive/components/HeroScene-with-toggle.tsx.txt`. Earlier sections of this document that mention the toggle describe the version before this change.
+
+## Archive and cleanup
+
+Everything superseded is kept in `docs/archive/`, outside the site: the pixel-era design doc and stylesheets, earlier stylesheet and project-data versions, `design-options/` (seven preview pages for fonts, buttons, pills, cards, palettes, toggles, cursors and the hero card), `pixel-art/` (the old hero paintings' pixel predecessors, the moon logo, the pixel characters and the pixel cursor), and `components/` (`Sparkles.tsx`, `CursorLabel.tsx`). Code copies there have a `.txt` extension so they are not compiled. The Next.js unused font files in `app/fonts/` were left in place.
 
 ## Avoid
 
-- Hard, blocky pixel shadows and pixel display fonts (tried and rejected).
+- Hard, blocky pixel shadows and pixel display fonts.
 - A purple header bar.
-- Gloock, Fraunces and Inter (retired).
-- Dot-matrix type (Array) at hero size.
+- Heavy edge fades that crop a painting: show the whole image.

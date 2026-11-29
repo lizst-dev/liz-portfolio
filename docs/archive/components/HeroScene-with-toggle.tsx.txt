@@ -5,21 +5,23 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type SceneKey = "seattle" | "michigan";
 
-/** Both scenes are 1257x832 with the same art-pixel size (~3.85px in the source), so they display identically. */
+/** Both scenes are watercolors of about 1264x848 and display identically. The hero is exactly one screen tall; on desktop the painting sits 60% of the way down its crop (mostly cropped from the top), matching the chosen view. */
 const SCENES: Record<SceneKey, { src: string; alt: string; className: string; focus: { mobile: number; desktop: number } }> = {
   michigan: {
-    src: "/images/hero.jpg",
-    alt: "Pixel-art scene of a red lighthouse on a pier at sunset, waves rolling toward a dune with beach grass.",
-    className: "object-[72%_50%] md:object-[50%_50%]",
+    src: "/images/hero-watercolor-michigan.jpg",
+    alt: "Watercolor scene of a red lighthouse and boat house on a pier at sunset, waves breaking in the foreground.",
+    className: "object-[72%_50%] md:object-[50%_60%]",
     focus: { mobile: 0.72, desktop: 0.5 },
   },
   seattle: {
-    src: "/images/seattle-hero-v2.jpg",
-    alt: "Pixel-art skyline of Seattle at sunset: the Space Needle, downtown towers, and Mount Rainier behind green trees.",
-    className: "object-[30%_50%] md:object-[50%_50%]",
+    src: "/images/hero-watercolor-seattle.jpg",
+    alt: "Watercolor skyline of Seattle at sunset: the Space Needle, downtown towers, and Mount Rainier behind green trees.",
+    className: "object-[30%_50%] md:object-[50%_60%]",
     focus: { mobile: 0.3, desktop: 0.5 },
   },
 };
+
+const HERO_FADE = "linear-gradient(to bottom, #000 90%, transparent 100%)";
 
 const CELL = 48; // target flap size in CSS px (the grid is rounded so tiles fill the hero evenly)
 
@@ -124,7 +126,7 @@ void main() {
 type Flip = { from: SceneKey; to: SceneKey };
 
 /** Draw an image into a canvas the way `object-fit: cover; object-position: p% 50%` would. */
-function coverCanvas(img: HTMLImageElement, w: number, h: number, p: number) {
+function coverCanvas(img: HTMLImageElement, w: number, h: number, p: number, py = 0.5) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
@@ -133,7 +135,7 @@ function coverCanvas(img: HTMLImageElement, w: number, h: number, p: number) {
   const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * k;
   const dh = img.naturalHeight * k;
-  ctx.drawImage(img, (w - dw) * p, (h - dh) * 0.5, dw, dh);
+  ctx.drawImage(img, (w - dw) * p, (h - dh) * py, dw, dh);
   return c;
 }
 
@@ -227,8 +229,8 @@ export function HeroScene() {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       return tex;
     };
-    const oldTex = makeTexture(0, coverCanvas(oldImg, W, H, mobile ? SCENES[flip.from].focus.mobile : SCENES[flip.from].focus.desktop));
-    const newTex = makeTexture(1, coverCanvas(newImg, W, H, mobile ? SCENES[flip.to].focus.mobile : SCENES[flip.to].focus.desktop));
+    const oldTex = makeTexture(0, coverCanvas(oldImg, W, H, mobile ? SCENES[flip.from].focus.mobile : SCENES[flip.from].focus.desktop, mobile ? 0.5 : 0.6));
+    const newTex = makeTexture(1, coverCanvas(newImg, W, H, mobile ? SCENES[flip.to].focus.mobile : SCENES[flip.to].focus.desktop, mobile ? 0.5 : 0.6));
 
     // Flaps are about CELL px; round the grid so tiles fill the hero evenly.
     const cols = Math.max(4, Math.round(cw / CELL));
@@ -275,7 +277,9 @@ export function HeroScene() {
   return (
     <div
       ref={wrapRef}
-      className="relative aspect-[1257/832] w-full overflow-hidden max-md:aspect-auto max-md:h-svh"
+      className="relative h-svh min-h-[520px] w-full overflow-hidden"
+      // The painting dissolves into the page's paper at the bottom, so there is no seam where the hero ends.
+      style={{ maskImage: HERO_FADE, WebkitMaskImage: HERO_FADE }}
     >
       {(Object.keys(SCENES) as SceneKey[]).map((key) => (
         <Image
@@ -298,7 +302,8 @@ export function HeroScene() {
         aria-label="Where I'm from"
         className="absolute right-4 top-[76px] z-[56] sm:right-6 xl:top-4"
       >
-        <div className="inline-flex overflow-hidden rounded-control border border-deep bg-white/60 shadow-[3px_3px_0_var(--color-plum),0_6px_14px_rgb(28_41_39/0.12)] backdrop-blur-md transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--color-plum),0_10px_18px_rgb(28_41_39/0.16)]">
+        {/* A clear two-option switch: both places are always visible, the chosen one is filled */}
+        <div className="inline-flex gap-1 rounded-full border border-white/70 bg-white/35 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.85),0_8px_24px_rgb(120_60_70/0.14)] backdrop-blur-xl backdrop-saturate-150">
           {(
             [
               ["seattle", "Seattle based"],
@@ -310,10 +315,13 @@ export function HeroScene() {
               type="button"
               aria-pressed={scene === key}
               onClick={() => choose(key)}
-              className={`min-h-11 px-3.5 text-[17px] font-bold transition-[scale,background-color,color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.94] active:duration-75 sm:px-5 ${
-                scene === key ? "bg-teal-deep text-sand" : "text-deep hover:bg-sand"
+              className={`inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors duration-200 max-sm:gap-1.5 max-sm:px-3 max-sm:text-[13px] ${
+                scene === key ? "bg-teal-deep text-white" : "text-deep hover:bg-white/50"
               }`}
             >
+              <span aria-hidden="true" className="inline-grid size-3.5 shrink-0 place-items-center rounded-full border-2 border-current max-sm:size-3">
+                {scene === key && <span className="size-[6px] rounded-full bg-white" />}
+              </span>
               {label}
             </button>
           ))}

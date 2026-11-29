@@ -1,36 +1,52 @@
 @import "tailwindcss";
 
-/* Design tokens — "Pixel Lighthouse" design system (see DESIGN.md). */
+/* Design tokens (see DESIGN.md; type and shapes follow the brand guide). Palette: navy #033f63, grey #a2abab, sage #b4c4ae, coral #f87666, mauve #7d4e57,
+   with off-white, pale sage and ink neutrals. */
 @theme {
-  --color-sand: #f6e6cb;
-  --color-page: #fffcf3;
-  --color-fade: #f9edd3;
-  --color-dusk: #6c4e7e;
-  --color-plum: #4a3358;
-  --color-teal: #3b8e85;
-  /* Darkened teal for filled buttons carrying sand text (original fails AA at 3.2:1). */
-  --color-teal-deep: #2c6e67;
-  --color-coral: #e87a6e;
-  --color-deep: #1c2927;
-  /* The name: dark plum. 12.7:1 on cream; 3:1+ (large text) over the hero sky where the name sits. */
-  --color-name: #3b2a4a;
-  --color-card: #fff9ee;
-  --color-muted: #6b6256;
+  --color-sand: #e3eae0;
+  --color-page: #fafaf7;
+  --color-fade: #eef2eb;
+  --color-dusk: #7d4e57;
+  --color-plum: #7d4e57;
+  --color-teal: #033f63;
+  /* Primary navy (10.9:1 on the page). The token names are historical: teal now means navy. */
+  --color-teal-deep: #033f63;
+  --color-coral: #f87666;
+  /* Accent mauve: small highlights. 6.4:1 on the page. Coral is for fills only: too light for text. */
+  --color-accent: #7d4e57;
+  --color-deep: #10232f;
+  /* The name in the nav: navy. */
+  --color-name: #033f63;
+  --color-card: #f2f5f0;
+  --color-muted: #52616a;
 
-  /* Headings: Newsreader Medium. */
-  --font-serif: var(--font-newsreader), Georgia, serif;
-  /* Display: Unbounded SemiBold, used for the name only (hero and nav pill). */
-  --font-display: var(--font-unbounded), system-ui, sans-serif;
-  --font-body: var(--font-source-sans), system-ui, sans-serif;
-  --color-line: #dccaa9;
+  /* Brand guide type: Karla for headings, Inconsolata for everything people read. */
+  --font-heading: var(--font-karla), system-ui, sans-serif;
+  --font-body: var(--font-inconsolata), ui-monospace, monospace;
+  --color-line: #dbe1da;
   /* Marker bar under **bold** words on pages that opt in (see .hilite-bold below). */
-  --color-highlight: #dbddff;
+  --color-sage: #b4c4ae;
+  --color-grey: #a2abab;
+  --color-highlight: #fdd5cf;
 
-  --shadow-nav: 0 2px 6px rgb(28 41 39 / 0.15);
-  --shadow-card: 0 1px 1px rgb(28 41 39 / 0.08), 0 4px 6px rgb(28 41 39 / 0.08);
+  /* Flat design: no shadows on cards or controls. */
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-card: 0 0 #0000;
+  --shadow-surface: 0 0 #0000;
 
-  --radius-control: 8px;
-  --radius-card: 16px;
+  /* Brand guide type scale. Body is 18px, small text 15px, labels 12px (see .label). */
+  --text-display: clamp(40px, 5.4vw, 64px);
+  --text-display--line-height: 1.05;
+  --text-h2: clamp(32px, 4vw, 44px);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(26px, 3vw, 32px);
+  --text-h3--line-height: 1.15;
+  --text-h4: clamp(20px, 2vw, 22px);
+  --text-h4--line-height: 1.3;
+
+  --radius-control: 12px;
+  --radius-card: 20px;
 
   --container-page: 1200px;
 }
@@ -39,11 +55,37 @@
    hero card keep the same proportions on short laptop screens as on tall ones. */
 :root {
   --hu: min(1vw, 1.75svh);
+  /* Sticker unit on large screens: 1px on a 1440 x 700 browser window, shrinking or growing with the smaller side so
+     the home header and its stickers fit on one screen. */
+  --su: clamp(0.68px, min(0.0695vw, 0.1429svh), 1.2px);
 }
 
-h1, h2, h3 {
-  font-weight: 500;
-  letter-spacing: -0.01em;
+/* In the base layer, so utility classes can still change any of these. */
+@layer base {
+  h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-weight: 600;
+  }
+  p a:not(.site-btn) {
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small spaced capitals above headings and groups. */
+  .label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
 }
 
 html {
@@ -51,13 +93,29 @@ html {
   scroll-padding-top: 96px;
 }
 
+/* A faint paper grain on every page. */
 body {
-  background: var(--color-page);
+  background-color: var(--color-page);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.32 0 0 0 0 0.36 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  background-repeat: repeat;
   color: var(--color-deep);
   font-family: var(--font-body);
   font-size: 18px;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: 0;
+}
+
+/* Graph paper, on the home page only (it marks itself with data-graph-paper): a white sheet ruled into small, even
+   squares with very faint coral (#f87666) lines. The grid is centered across the page, so both margins match. */
+body:has([data-graph-paper]) {
+  --grid-line: rgb(248 118 102 / 0.13);
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 50% 0;
 }
 
 :focus-visible {
@@ -123,7 +181,7 @@ body {
 /* Striped edge: bars in the image's own color that thin out and lighten downward, so the image seems to dissolve into the page (like the reference). Sits at the top of the content sheet. */
 .stripe-edge {
   height: 30px;
-  background-image: linear-gradient(to bottom, rgb(var(--stripe-rgb, 121 139 152) / 0.55) 0px 4px, transparent 4px 7px, rgb(var(--stripe-rgb, 121 139 152) / 0.42) 7px 10px, transparent 10px 14px, rgb(var(--stripe-rgb, 121 139 152) / 0.3) 14px 16px, transparent 16px 21px, rgb(var(--stripe-rgb, 121 139 152) / 0.2) 21px 23px, transparent 23px 29px, rgb(var(--stripe-rgb, 121 139 152) / 0.12) 29px 30px);
+  background-image: linear-gradient(to bottom, rgb(var(--stripe-rgb, 162 171 171) / 0.55) 0px 4px, transparent 4px 7px, rgb(var(--stripe-rgb, 162 171 171) / 0.42) 7px 10px, transparent 10px 14px, rgb(var(--stripe-rgb, 162 171 171) / 0.3) 14px 16px, transparent 16px 21px, rgb(var(--stripe-rgb, 162 171 171) / 0.2) 21px 23px, transparent 23px 29px, rgb(var(--stripe-rgb, 162 171 171) / 0.12) 29px 30px);
 }
 @media (min-width: 768px) {
   /* Match the image's faded left edge. */
@@ -131,69 +189,6 @@ body {
     -webkit-mask-image: linear-gradient(to right, transparent 10%, black 30%);
     mask-image: linear-gradient(to right, transparent 10%, black 30%);
   }
-}
-
-/* The hero card wraps its content (no wider than it has to be) and stays on the left edge, whichever scene is showing. */
-.hero-card-wrap {
-  container-type: inline-size;
-}
-
-/* Custom cursor: a small Stardew-style pixel arrow (sprites in public/cursors). Mouse-like pointers only. */
-@media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: url("/cursors/arrow.png") 4 4, auto;
-  }
-  a,
-  button,
-  summary,
-  [role="button"],
-  [tabindex="0"] {
-    cursor: url("/cursors/arrow.png") 4 4, pointer;
-  }
-  input,
-  textarea {
-    cursor: text;
-  }
-}
-
-/* Pixel-art wood frame */
-.pixel-frame {
-  --px: 4px;
-  position: relative;
-  padding: calc(var(--px) * 4);
-  background-color: #8a5a2b;
-  /* horizontal wood grain */
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0) 0 calc(var(--px) * 3),
-      rgba(60, 30, 10, 0.28) calc(var(--px) * 3) calc(var(--px) * 4),
-      rgba(0, 0, 0, 0) calc(var(--px) * 4) calc(var(--px) * 7),
-      rgba(255, 220, 160, 0.14) calc(var(--px) * 7) calc(var(--px) * 8)
-    );
-  /* stepped, pixel-cut corners */
-  clip-path: polygon(
-    var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px),
-    100% var(--px), 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)),
-    calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)),
-    0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px)
-  );
-  /* hard-edged bevel: light top/left, dark bottom/right, dark outline */
-  box-shadow:
-    inset var(--px) var(--px) 0 #c48a4a,
-    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 #5a3515;
-}
-.pixel-frame::after {
-  /* inner dark lip around the picture */
-  content: "";
-  position: absolute;
-  inset: calc(var(--px) * 3);
-  box-shadow: 0 0 0 var(--px) #3b2210;
-  pointer-events: none;
-}
-.pixel-frame > img {
-  display: block;
-  position: relative;
 }
 
 /* The Uber case study uses Uber's Base look: black and white, with Base's blue, green, amber and red as the only color.
@@ -220,10 +215,19 @@ body {
 }
 /* The nav looks the same on every page: keep its coral Contact button out of the black recolor. */
 [data-theme="base"] header {
-  --color-coral: #e87a6e;
+  --color-coral: #f87666;
+}
+/* Recommendation labels keep the site's coral too: black would hide their dark text. */
+[data-theme="base"] .rec-label {
+  --color-coral: #f87666;
 }
 [data-theme="base"] .bubble {
   box-shadow: none;
+}
+/* Buttons keep the site's own navy and coral, not the black recolor. */
+[data-theme="base"] .site-btn {
+  --color-teal-deep: #033f63;
+  --color-coral: #f87666;
 }
 /* Round controls become Base's solid black buttons. */
 [data-theme="base"] [data-ctl] {
@@ -238,7 +242,11 @@ body {
 /* Base cards are flat: a 1px light-gray outline, solid white, a smaller radius, and no shadow or blur. */
 [data-theme="base"] {
   --shadow-card: none;
+  --shadow-surface: none;
   --radius-card: 8px;
+  /* Base is black and white: cards are plain white with a light grey line, not the warm cream used elsewhere. */
+  --color-card: #fff;
+  --color-line: #e2e2e2;
 }
 [data-theme="base"] .backdrop-blur-xl {
   background-color: #fff;
@@ -287,4 +295,248 @@ body {
   text-decoration-thickness: 0.55em;
   text-underline-offset: -0.3em;
   text-decoration-skip-ink: none;
+}
+
+/* Text-message bubbles (the questionnaire exchange): sized to their text, with a short pop-in. */
+.chat-bubble {
+  position: relative;
+  width: fit-content;
+  border-radius: 22px;
+  padding: 0.55rem 1.1rem;
+  font-size: 18px;
+  line-height: 1.35;
+  background: linear-gradient(180deg, var(--bubble-from, #e3eae0), var(--bubble-to, #ccd8c7));
+  color: var(--bubble-text, #10232f);
+  box-shadow: 0 8px 18px -8px rgba(3, 40, 64, 0.4), 0 2px 4px rgba(3, 40, 64, 0.1);
+}
+.chat-bubble--me {
+  justify-self: end;
+  background: var(--color-teal-deep);
+  color: #fff;
+}
+[data-theme="base"] .chat-bubble {
+  box-shadow: none;
+}
+.chat-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chat-out {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+  animation: typing-bounce 1s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-4px); opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; }
+  .chat-in, .chat-out { transition: none; }
+}
+
+/* Project cards on the home page: on hover (or keyboard focus) a card gives a small wiggle, then sits slightly
+   nearer, larger and higher over a soft shadow, as if coming toward you. */
+.lift-card {
+  transition: translate 0.25s ease, scale 0.25s ease, box-shadow 0.25s ease;
+}
+.lift-card:has(:focus-visible) {
+  z-index: 10;
+  translate: 0 -6px;
+  scale: 1.015;
+  box-shadow: 0 28px 50px -12px rgb(3 40 64 / 0.28), 0 8px 18px rgb(3 40 64 / 0.12);
+}
+@media (hover: hover) {
+  .lift-card:hover {
+    z-index: 10;
+    translate: 0 -6px;
+    scale: 1.015;
+    box-shadow: 0 28px 50px -12px rgb(3 40 64 / 0.28), 0 8px 18px rgb(3 40 64 / 0.12);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift-card:hover {
+    animation: card-wiggle 0.28s ease-in-out;
+  }
+}
+@keyframes card-wiggle {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -0.5deg; }
+  70% { rotate: 0.35deg; }
+}
+/* Reduced motion keeps the shadow but nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .lift-card:hover,
+  .lift-card:has(:focus-visible) {
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Tags: flat filled pills. Status tags take a stronger fill (STATUS_TONE in page.tsx). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-sand);
+  color: var(--color-deep);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+[data-theme="base"] .tag {
+  background: #eee;
+}
+
+/* Nav links: plain text that underlines on hover and keyboard focus. */
+.nav-link {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* The logo: the full hand-lettered name at the top of a page, shrinking into the "LS" monogram once scrolled
+   (data-shrunk, set by NavAutoHide). The two sizes match the mask files in public/images/brand. */
+.brand {
+  --logo: 48px;
+  position: relative;
+  flex: none;
+  height: var(--logo);
+  width: calc(var(--logo) * 433 / 192);
+  transition: width 0.4s ease;
+}
+@media (min-width: 640px) {
+  .brand {
+    --logo: 64px;
+  }
+}
+.brand-name,
+.brand-mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transform-origin: left center;
+  transition: opacity 0.3s ease, scale 0.4s ease, background-color 0.25s ease;
+}
+.brand-name {
+  width: calc(var(--logo) * 433 / 192);
+  mask: url("/images/brand/name.png") center / 100% 100% no-repeat;
+}
+.brand-mark {
+  width: calc(var(--logo) * 126 / 192);
+  opacity: 0;
+  scale: 1.35;
+}
+.brand-l,
+.brand-s {
+  position: absolute;
+  inset: 0;
+  mask: url("/images/brand/monogram-l.png") center / 100% 100% no-repeat;
+}
+.brand-s {
+  mask-image: url("/images/brand/monogram-s.png");
+}
+#site-header[data-shrunk="true"] .brand {
+  width: calc(var(--logo) * 126 / 192);
+}
+#site-header[data-shrunk="true"] .brand-name {
+  opacity: 0;
+  scale: 0.3;
+}
+#site-header[data-shrunk="true"] .brand-mark {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .brand-name,
+  .brand-mark {
+    transition: none;
+  }
+}
+
+/* Over a dark header the nav turns light (set by NavAutoHide). */
+#site-header[data-light="true"] {
+  --color-deep: #fffdf9;
+  --color-name: #fffdf9;
+}
+
+/* Strip behind the nav: only once scrolled, and never over a dark header (where the nav is light). */
+.nav-paper {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+#site-header[data-scrolled="true"]:not([data-light="true"]) .nav-paper {
+  opacity: 1;
+}
+
+/* Over a dark but busy photo header the see-through nav strip is too faint for its dark text, so it turns nearly solid. */
+body:has([data-paper-hero="solid"]) #site-header .nav-paper {
+  background-color: rgb(250 250 247 / 0.92);
+}
+/* The home page is white graph paper, so its strip is white. */
+body:has([data-graph-paper]) #site-header .nav-paper {
+  background-color: #fff;
+}
+
+/* Die-cut sticker cursors across the site (original artwork in public/cursors; ?v changes when it does). Outside any layer, so they win over Tailwind's
+   cursor utilities; later rules win over earlier ones. */
+:root {
+  cursor: url("/cursors/arrow.png?v=2") 5 3, auto;
+  cursor: -webkit-image-set(url("/cursors/arrow.png?v=2") 1x, url("/cursors/arrow@2x.png?v=2") 2x) 5 3, auto;
+}
+p, h1, h2, h3, h4, dt, dd, blockquote, figcaption, textarea,
+input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"]) {
+  cursor: url("/cursors/text.png?v=2") 16 16, text;
+  cursor: -webkit-image-set(url("/cursors/text.png?v=2") 1x, url("/cursors/text@2x.png?v=2") 2x) 16 16, text;
+}
+a:any-link, a:any-link *, button, button *, summary, summary *, select, label[for], [role="button"], [role="switch"],
+input[type="range"], input[type="checkbox"], input[type="radio"], .cursor-pointer {
+  cursor: url("/cursors/pointer.png?v=2") 13 4, pointer;
+  cursor: -webkit-image-set(url("/cursors/pointer.png?v=2") 1x, url("/cursors/pointer@2x.png?v=2") 2x) 13 4, pointer;
+}
+button:disabled, button:disabled *, .cursor-default {
+  cursor: url("/cursors/arrow.png?v=2") 5 3, auto;
+  cursor: -webkit-image-set(url("/cursors/arrow.png?v=2") 1x, url("/cursors/arrow@2x.png?v=2") 2x) 5 3, auto;
+}
+.cursor-grab, .cursor-grab * {
+  cursor: url("/cursors/grab.png?v=2") 16 16, grab;
+  cursor: -webkit-image-set(url("/cursors/grab.png?v=2") 1x, url("/cursors/grab@2x.png?v=2") 2x) 16 16, grab;
+}
+.cursor-grabbing, .cursor-grabbing *, .cursor-grab:active, .cursor-grab:active * {
+  cursor: url("/cursors/grabbing.png?v=2") 16 17, grabbing;
+  cursor: -webkit-image-set(url("/cursors/grabbing.png?v=2") 1x, url("/cursors/grabbing@2x.png?v=2") 2x) 16 17, grabbing;
+}
+.cursor-zoom-in, .cursor-zoom-in * {
+  cursor: url("/cursors/zoom-in.png?v=2") 13 13, zoom-in;
+  cursor: -webkit-image-set(url("/cursors/zoom-in.png?v=2") 1x, url("/cursors/zoom-in@2x.png?v=2") 2x) 13 13, zoom-in;
+}
+.cursor-zoom-out, .cursor-zoom-out * {
+  cursor: url("/cursors/zoom-out.png?v=2") 13 13, zoom-out;
+  cursor: -webkit-image-set(url("/cursors/zoom-out.png?v=2") 1x, url("/cursors/zoom-out@2x.png?v=2") 2x) 13 13, zoom-out;
+}
+.cursor-move {
+  cursor: url("/cursors/move.png?v=2") 16 16, move;
+  cursor: -webkit-image-set(url("/cursors/move.png?v=2") 1x, url("/cursors/move@2x.png?v=2") 2x) 16 16, move;
+}
+.cursor-wait, [aria-busy="true"] {
+  cursor: url("/cursors/wait.png?v=2") 16 16, wait;
+  cursor: -webkit-image-set(url("/cursors/wait.png?v=2") 1x, url("/cursors/wait@2x.png?v=2") 2x) 16 16, wait;
 }

@@ -7,7 +7,7 @@ const C = [0, 210, 420, 630];
 const R = [0, 120, 240, 360, 480, 600];
 
 /** User flow 1: setting up habit stacking with reminders. Teal. */
-const REMINDERS_THEME: DiagramTheme = { line: "#2c6e67", step: "#d9eeea", accent: "#2c6e67", end: "#f6e6cb", chip: "#fffdf7" };
+const REMINDERS_THEME: DiagramTheme = { line: "#033f63", step: "#d7e3ea", accent: "#033f63", end: "#e3eae0", chip: "#fdfdfb" };
 
 const reminderNodes: DiagramNode[] = [
   { id: "s", x: C[0], y: R[0], kind: "end", lines: ["Open the", "Exercise tab"] },
@@ -49,7 +49,7 @@ const reminderEdges: DiagramEdge[] = [
 ];
 
 /** User flow 2: planning exercises through a buddy's nudge. Coral. */
-const NUDGE_THEME: DiagramTheme = { line: "#c4574b", step: "#fbe0db", accent: "#c4574b", end: "#f6e6cb", chip: "#fffdf7" };
+const NUDGE_THEME: DiagramTheme = { line: "#c25244", step: "#fcdbd5", accent: "#c25244", end: "#e3eae0", chip: "#fdfdfb" };
 const NR = [0, 130, 260, 390];
 const nz = (row: number, h: number) => NR[row] + (80 - h) / 2;
 
@@ -80,18 +80,18 @@ const nudgeEdges: DiagramEdge[] = [
   { from: "q4.r", to: "q5.l" },
 ];
 
-/** Information architecture. Keeps the original branch colors: violet Home, blue Exercises, coral Community, gray Profile. */
-const SITE_THEME: DiagramTheme = { line: "#5b5bd6", step: "#dedcf8", accent: "#5b5bd6", end: "#f6e6cb", chip: "#fffdf7" };
-const EX = { stroke: "#4f97d4", fill: "#d6e9f8" };
-const CM = { stroke: "#d4694a", fill: "#f8dcd2" };
-const PR = { stroke: "#85827b", fill: "#e2e0da" };
+/** Information architecture. One color per branch: navy Home, sage Exercises, coral Community, grey Profile. */
+const SITE_THEME: DiagramTheme = { line: "#033f63", step: "#d7e3ea", accent: "#033f63", end: "#e3eae0", chip: "#fdfdfb" };
+const EX = { stroke: "#5f7a58", fill: "#e3eae0" };
+const CM = { stroke: "#c25244", fill: "#fcdbd5" };
+const PR = { stroke: "#7f8a8a", fill: "#e6e9e9" };
 const X = [0, 205, 410, 615, 820];
 const SR = [224, 288, 352, 416, 480, 544, 608, 672];
 
 const siteNodes: DiagramNode[] = [
   { id: "ob", x: X[0], y: 0, kind: "page", stroke: "#6f6f6f", lines: ["Onboarding"] },
   { id: "hm", x: X[2], y: 0, kind: "tab", lines: ["Home"] },
-  { id: "wg", x: X[3], y: 0, kind: "note", align: "left", stroke: "#5b5bd6", lines: ["On Home", "Alert: new cards imported", "Button: start today’s session", "Widgets: nudge buddy, streak, goal progress"], h: 100 },
+  { id: "wg", x: X[3], y: 0, kind: "note", align: "left", stroke: "#033f63", lines: ["On Home", "Alert: new cards imported", "Button: start today’s session", "Widgets: nudge buddy, streak, goal progress"], h: 100 },
   // Exercises
   { id: "ex", x: X[1], y: 150, kind: "tab", fill: EX.fill, stroke: EX.stroke, lines: ["Exercises"] },
   { id: "nc", x: X[0], y: SR[0], kind: "component", stroke: EX.stroke, lines: ["New cards (modal)"] },
@@ -166,19 +166,19 @@ function Key() {
   const y = 722;
   const font = { fontFamily: "var(--font-body), system-ui, sans-serif" };
   const items: { x: number; node: React.ReactNode; text: string }[] = [
-    { x: 0, node: <rect x={0} y={y} width={30} height={18} rx={5} fill="#dedcf8" stroke="#5b5bd6" strokeWidth={1.75} />, text: "Main tab" },
-    { x: 130, node: <rect x={130} y={y} width={30} height={18} rx={5} fill="#fffdf7" stroke="#5b5bd6" strokeWidth={1.75} />, text: "Page" },
-    { x: 230, node: <rect x={230} y={y} width={30} height={18} rx={5} fill="none" stroke="#5b5bd6" strokeWidth={1.75} strokeDasharray="5 4" />, text: "Component on a page" },
+    { x: 0, node: <rect x={0} y={y} width={30} height={18} rx={5} fill="#d7e3ea" stroke="#033f63" strokeWidth={1.75} />, text: "Main tab" },
+    { x: 130, node: <rect x={130} y={y} width={30} height={18} rx={5} fill="#fdfdfb" stroke="#033f63" strokeWidth={1.75} />, text: "Page" },
+    { x: 230, node: <rect x={230} y={y} width={30} height={18} rx={5} fill="none" stroke="#033f63" strokeWidth={1.75} strokeDasharray="5 4" />, text: "Component on a page" },
   ];
   return (
     <g>
-      <text x={0} y={y - 14} fontSize={14} fontWeight={700} fill="#1c2927" style={font}>
+      <text x={0} y={y - 14} fontSize={14} fontWeight={700} fill="#10232f" style={font}>
         Key
       </text>
       {items.map((it) => (
         <g key={it.text}>
           {it.node}
-          <text x={it.x + 38} y={y + 9} dy="0.35em" fontSize={14} fill="#1c2927" style={font}>
+          <text x={it.x + 38} y={y + 9} dy="0.35em" fontSize={14} fill="#10232f" style={font}>
             {it.text}
           </text>
         </g>

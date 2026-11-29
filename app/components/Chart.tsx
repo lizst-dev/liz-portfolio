@@ -2,8 +2,8 @@ import type { ChartData, ChartItem } from "../data/projects";
 import { glass } from "./ui";
 import { ChartCarousel } from "./ChartCarousel";
 
-/** Slice and bar fills, in order: the site palette (teal, coral, periwinkle, sand), with coral as the accent. */
-const FILLS = ["var(--chart-1, var(--color-teal))", "var(--chart-accent, var(--color-coral))", "var(--chart-3, #8b93e0)", "var(--chart-4, var(--color-line))", "var(--chart-5, var(--color-teal-deep))"];
+/** Slice and bar fills, in order: the site palette (navy, coral, sage, grey), with coral as the accent. */
+const FILLS = ["var(--chart-1, var(--color-teal))", "var(--chart-accent, var(--color-coral))", "var(--chart-3, var(--color-sage))", "var(--chart-4, var(--color-line))", "var(--chart-5, var(--color-teal-deep))"];
 
 function fillFor(item: ChartItem, i: number) {
   if (item.accent) return "var(--chart-accent, var(--color-coral))";
@@ -24,7 +24,7 @@ function Columns({ c }: { c: ChartData }) {
       {c.items.map((item) => (
         <div key={item.label} className="relative flex min-w-0 flex-1 flex-col items-center justify-end">
           {item.callout && (
-            <span className="mb-1 text-center text-[11px] font-bold leading-tight text-coral">
+            <span className="mb-1 text-center text-[11px] font-bold leading-tight text-accent">
               {item.callout}
             </span>
           )}

@@ -1,0 +1,35 @@
+import { btnPrimary, EMAIL, LINKEDIN, RESUME } from "./ui";
+
+/** `clearSidebar` nudges the content right on wide screens, out from under the case-study section list. */
+export function SiteFooter({ clearSidebar = false }: { clearSidebar?: boolean }) {
+  return (
+    <footer id="contact" className="relative overflow-hidden border-t border-line">
+      {/* Waves from the Michigan painting, fading up from the bottom edge, behind the content */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        aria-hidden="true"
+        alt=""
+        src="/images/blooms/waves.jpg"
+        loading="lazy"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full opacity-60 mix-blend-multiply"
+        style={{ maskImage: "linear-gradient(to bottom, transparent, #000 70%)", WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 70%)" }}
+      />
+      <div className={`mx-auto max-w-page px-6 pb-8 pt-24 ${clearSidebar ? "xl:pl-56" : ""}`}>
+        <div className="pb-20">
+          <h2 className="mb-10 max-w-[18ch] font-serif text-h2">
+            Let&apos;s work together.
+          </h2>
+          <a href={`mailto:${EMAIL}`} className={btnPrimary}>Say hello</a>
+        </div>
+        <div className="flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-sm">
+          <span>© 2026 Liz Stolnicki</span>
+          <nav aria-label="Elsewhere" className="flex gap-6 font-bold">
+            <a href={`mailto:${EMAIL}`} className="hover:text-dusk">Email</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-dusk">LinkedIn</a>
+            <a href={RESUME} target="_blank" rel="noopener noreferrer" className="hover:text-dusk">Resume</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}

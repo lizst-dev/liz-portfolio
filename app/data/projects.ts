@@ -61,6 +61,10 @@ export type Section = {
   title?: string;
   numbered?: boolean;
   media?: string[];
+  /** An animated web of users growing, shown after the section's text. `label` describes it to screen readers. */
+  userGrowth?: { label: string; groups: { name: string; tone: string; start: number; end: number }[] };
+  /** An animated timeline of milestones, shown after the section's text. */
+  timeline?: { date: string; label: string }[];
   /** Real images shown before the paragraphs. */
   galleryTop?: Gallery;
   /** Real images shown right after the paragraphs (before the intro, lists and cards). */
@@ -70,13 +74,21 @@ export type Section = {
   introFirst?: boolean;
   paras?: string[];
   bullets?: string[];
+  /** Keep the section in the page (nav, tracker) but don't draw its heading; the content speaks for itself. */
+  hideTitle?: boolean;
   /** Show the bullets as a row of cards instead of a list. */
   bulletCards?: boolean;
   /** Show the `cards` as one large question at a time, driven by page scroll. The section's `intro` is its label. */
   scrollCards?: boolean;
-  cards?: { title?: string; text: string; /** A short list shown under the card (numbered cards): arrows lead from the group to its findings. */ list?: string[]; solution?: string; /** Short prompts shown as overlapping speech cards under the card text. */ bubbles?: string[]; /** A small illustration shown beside the card (research-finding cards). */ icon?: Img; /** A bare image shown to the right of a numbered card's text. */ aside?: Figure; /** A figure shown full width under the card's text. */ figure?: Figure }[];
+  cards?: { title?: string; text: string; /** A color for the card (three-column cards): a tinted background and a colored top edge. */ tone?: string; /** A short list shown under the card (numbered cards): arrows lead from the group to its findings. */ list?: string[]; solution?: string; /** Short prompts shown as overlapping speech cards under the card text. */ bubbles?: string[]; /** A text-message exchange that animates as it scrolls into view. */ chat?: { from: "interviewer" | "participant"; text: string; name: string }[]; /** A small illustration shown beside the card (research-finding cards). */ icon?: Img; /** A bare image shown to the right of a numbered card's text. */ aside?: Figure; /** A figure shown full width under the card's text. */ figure?: Figure; /** An animated demo shown full width after this numbered card. */ demoAfter?: "laser-checklist" }[];
+  /** Research as a numbered process line. The last step carries the total and a bar showing who made it up. */
+  research?: { heading: string; steps: string[]; total: string; groups: { value: number; label: string; tone: string }[] };
+  /** Numbered insights. The first is featured large, with its `detail` beside it; the rest sit in cards below. */
+  insights?: { heading: string; items: { text: string; detail?: string }[] };
   /** 3 lays the cards out side by side with serif titles. */
   cardCols?: 3;
+  /** Show the three-column cards as a collage of tilted, taped notes. Cards fill the columns left to right. */
+  pinned?: boolean;
   /** A research plan: a duration, the methods used (with counts), and how they were synthesized. */
   plan?: {
     duration: string;
@@ -239,12 +251,18 @@ export type Project = {
   heroMedia: string;
   /** When set, shown in place of the labeled hero placeholder. */
   /** A photo used as the case study page's header in place of `heroImage` (which still drives the homepage card). It runs full bleed across the top of the page. */
-  headerImage?: { src: string; width: number; height: number; alt: string; /** CSS object-position, e.g. "80% 100%". */ focus?: string; /** Space-separated r g b of the image's bottom edge, used to tint the striped transition. */ stripeRgb: string };
+  headerImage?: { src: string; width: number; height: number; alt: string; /** CSS object-position, e.g. "80% 100%". */ focus?: string; /** Space-separated r g b of the image's bottom edge, used to tint the striped transition. */ stripeRgb: string; /** A dark photo: the nav turns light while it sits over the header. */ dark?: boolean; /** A photo credit shown in the header's lower right corner. */ credit?: string; /** A busy photo: the nav has its paper backing from the start. */ paper?: boolean };
   /** An animated 3D header (the printer-window scene) used in place of an image. `stripeRgb` tints the striped transition under it. */
   headerScene?: { kind: "printer"; alt: string; stripeRgb: string };
+  /** Show the labeled `heroMedia` placeholder instead of any page header. The homepage card is unaffected. */
+  headerPlaceholder?: boolean;
   /** A silent looping video laid over the page header (the header image stays underneath as the fallback and poster). */
   headerVideo?: { mp4: string; webm?: string; /** CSS object-position for the video and its poster, e.g. "50% 100%". */ focus?: string };
   /** A phone screen recording shown on the homepage card in place of `heroImage`. */
+  /** A phone recording shown over the card's hero image that plays only while the card is hovered. */
+  hoverVideo?: { mp4: string; webm?: string; poster: string; width: number; height: number; alt: string };
+  /** A phone still plus a deck of exercise cards that shuffle while the card is hovered (used instead of a video). */
+  homeDeck?: { phone: { src: string; width: number; height: number; alt: string }; cards: { front: { src: string; width: number; height: number; alt: string }; back: { src: string; width: number; height: number; alt: string } }[]; background: string };
   cardVideo?: { src: string; poster?: string; mask?: string; width: number; height: number; alt: string; /** CSS background behind the phone. */ background: string };
   /** A YouTube video shown right after the TL;DR, as a poster that loads the player only when clicked. */
   showcase?: { id: string; title: string; label: string; /** The video's thumbnail, saved with the site. */ poster: string };
@@ -254,7 +272,7 @@ export type Project = {
   logo?: { src: string; width: number; height: number };
   kicker: string;
   headline: string;
-  /** Put a marker bar (#DBDDFF) under the lower half of **bold** words on this project's page. */
+  /** Put a marker bar (#FDD5CF) under the lower half of **bold** words on this project's page. */
   highlightBold?: boolean;
   /** Let paragraphs run the full width of the content area. */
   wideText?: boolean;
@@ -265,6 +283,8 @@ export type Project = {
   tags: string[];
   role: string;
   cardSummary: string;
+  /** One line stating the outcome, shown under the summary on the home page card. Uses only facts already on the case study. */
+  result: string;
   stats: { value: string; label: string }[];
   /** A list value is shown one item per line. */
   meta: { label: string; value: string | string[] }[];
@@ -305,6 +325,7 @@ const paper = (file: string, width: number, height: number, alt: string, extra: 
 export const projects: Project[] = [
   {
     slug: "blue-origin",
+    wideText: true,
     heroMedia: "Image: hero visual of the additive manufacturing floor or an abstract illustration (no product UI, per NDA)",
     heroImage: {
       src: "/images/blue-origin/hero-gemini.jpg",
@@ -313,10 +334,23 @@ export const projects: Project[] = [
       alt: "Pixel-art illustration of an additive manufacturing floor: a technician at a large metal 3D printer, with more machines and a high steel-truss ceiling behind.",
       stripeRgb: "231 136 130",
     },
-    headerScene: {
-      kind: "printer",
-      alt: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
-      stripeRgb: "38 41 48",
+    // The animated printer header is parked for now: re-add headerScene to bring it back (it takes precedence over headerImage):
+    // headerScene: {
+    //   kind: "printer",
+    //   alt: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
+    //   stripeRgb: "38 41 48",
+    // },
+    headerImage: {
+      src: "/images/blue-origin/header-sunset.webp",
+      width: 2000,
+      height: 1334,
+      alt: "A Blue Origin rocket lifting off against an orange sunset sky, between two launch towers and a water tower, with exhaust clouds along the shoreline.",
+      // Keeps the rocket, towers and treeline in view on wide screens.
+      focus: "50% 86%",
+      stripeRgb: "37 36 37",
+      credit: "Photo: Blue Origin",
+      // The sky behind the nav is dark enough that the links turn white over it.
+      dark: true,
     },
     name: "Blue Origin",
     logo: { src: "/images/logos/blue-origin.png", width: 896, height: 472 },
@@ -326,137 +360,671 @@ export const projects: Project[] = [
     tags: ["Systems design", "Manufacturing", "Web app"],
     role: "Technical Product Designer & PM · 10 months",
     cardSummary:
-      "I led a three-person design team in building a new manufacturing management software. It shipped on deadline with zero production downtime and now serves nearly 1,000 users.",
-    stats: [
-      { value: "0", label: "production downtime" },
-      { value: "10 months", label: "to replace the system" },
-      { value: "150+ → ~1,000", label: "users, launch to today" },
-      { value: "3", label: "person team" },
-    ],
+      "I led a three-person design team in building an additive manufacturing management software. It shipped on time with zero production downtime and now serves around 1000 users.",
+    result: "Zero production downtime at launch, around 1000 users today.",
+    stats: [],
+    hideStats: true,
     meta: [
-      { label: "Role", value: "UX designer, PM, and product owner (title: Process Engineer II)" },
-      { label: "Team", value: "Me, a machine programmer, and a software engineer" },
-      { label: "Timeline", value: "Sept 2024 notice, Feb 2025 handoff, July 2025 rollout" },
+      { label: "Role", value: ["UX Designer", "Product Manager", "Project Manager"] },
+      { label: "Team", value: ["Software Engineer", "Machine Programmer", "Product Designer & PM (me)"] },
+      { label: "Project Type", value: ["Enterprise", "Systems Design"] },
+      { label: "Timeline", value: ["10 months", "September 2024 - July 2025"] },
     ],
-    note: "Due to NDA and ITAR restrictions, no images of the design can be shown.",
+    note: "Due to NDA and ITAR restrictions, no images of the actual design can be shown. All images are representational only and do not reflect shipped designs.",
     tldr: [
       {
         label: "Situation",
-        text: "Blue Origin was shutting down the system that ran its additive manufacturing floor, with a 10-month deadline.",
+        text: "The Additive Manufacturing team had been operating the production floor with a SaaS platform that was determined to be non-compliant with the business plan moving forward. We needed a new system up and running in 10 months.",
       },
       {
         label: "What I did",
-        text: "Led design, product, and delivery planning, and designed, built, and tested the replacement.",
+        text: "Led product planning and design, conducted user research, and managed the project from start to finish. My baseline requirement was reducing user workload and touch points.",
       },
       {
         label: "Result",
-        text: "After I left, rollout finished on time with zero downtime, and the system now serves about 1,000 users. Blue's head of IT called one aspect of the design “the perfect solution for our use-case.”",
+        text: "Launched on time with zero manufacturing downtime. The system has scaled from serving 150 to around 1000 users now. Blue’s Head of IT called it “the perfect solution for our use case.”",
       },
     ],
     sections: [
       {
         heading: "Problem",
-        title: "A floor that can't run without the system being shut off",
-        media: ["Illustration: the retiring system and the 10-month countdown"],
+        title: "10 months to develop a 0 → 1 holistic system to keep the AM department functional",
         paras: [
-          "Blue Origin's Enterprise Technology team was disabling the software behind its additive manufacturing floor due to ITAR compliance issues. This software facilitates the production of thousands of engine parts a week. A 10-month timeline was set to replace it.",
+          "IT Security was revoking the existing application, Airtable, in July 2025. This meant that the new solution had to be up and running by then, otherwise the additive manufacturing production at Blue Origin would not be able to operate within compliance, which would delay rocket builds and launches.",
         ],
         intro: "Why it mattered",
         bullets: [
-          "Every engine part required ITAR compliance and full traceability.",
-          "The old system let machine operators create custom versions of approved processes, so engineers couldn't tell which variation was followed.",
-          "That inconsistency caused 5 to 10 anomalies a week, each needing significant engineer time for root cause analysis, and made parts hard to trace.",
+          "Every printed part required ITAR compliance, including full traceability.",
+          "This software facilitates the production of thousands of engine parts a week.",
+        ],
+        timeline: [
+          { date: "September 2024", label: "Project Begins" },
+          { date: "October 2024", label: "MVP Defined" },
+          { date: "November 2024", label: "Design and Development" },
+          { date: "January 2025", label: "Usability Testing" },
+          { date: "February 2025", label: "Refinement" },
+          { date: "April 2025", label: "Beta Launch & Refinement" },
+          { date: "July 2025", label: "Product Launch" },
         ],
       },
       {
-        heading: "Role and team",
-        title: "A team of three, and I wore three hats",
-        media: ["Diagram: team structure across AM customers and operations", "Diagram: timeline from Sept 2024 notice to July 2025 rollout"],
+        heading: "Users",
+        title: "150+ people across 6 groups use it every day",
         paras: [
-          "I volunteered to lead this project and stepped into a UX research & design role due to my familiarity with the existing software and physical workflow on the manufacturing floor.",
+          "Every group below used the system in a different way, so I worked with each to ensure that the replacement worked for all of them.",
         ],
-        bullets: [
-          "Me: design, product, and delivery, about 50% of my time.",
-          "Machine programmer: fully dedicated.",
-          "Software engineer: about 20% capacity.",
-          "Users: 150+ daily users across six groups: operators, process and M&P engineers, managers, design engineers, post-processing, and AM engineers.",
+        cardCols: 3,
+        pinned: true,
+        cards: [
+          {
+            title: "Machine Operators",
+            tone: "#033f63",
+            text: "**Role:** Set up, start, monitor, and unpack the printers.\n**Need:** Access to machine checklists on tablets that they can use with bulky PPE.",
+          },
+          {
+            title: "Additive Manufacturing Engineers",
+            tone: "#f87666",
+            text: "**Role:** Ensure the floor is operating efficiently & safely, qualify machines, process powder chemistry results, analyze test results, process and triage anomalies, conduct RCA on anomalies.\n**Need:** Part traceability, dependable records, consistent data input and output, and reliable data automations.",
+          },
+          {
+            title: "Maintenance Staff",
+            tone: "#7d4e57",
+            text: "**Role:** Track and manage maintenance requests to maintain & repair printers.\n**Need:** Anomaly traceability, easy triage, maintenance request tracking.",
+          },
+          {
+            title: "Post-Processing Operators",
+            tone: "#6c8a60",
+            text: "**Role:** Prep parts for customer delivery: Remove parts from the build plate, de-powder, tensile test, recover and test powder, and more.\n**Need:** Part traceability, dependable records, consistent data input, and reliable data automations.",
+          },
+          {
+            title: "Managers",
+            tone: "#a2abab",
+            text: "**Role:** Ensure the floor is running on schedule, safely, and efficiently.\n**Need:** Dashboard views, quick analysis, and notifications of pauses and machine/print issues.",
+          },
+          {
+            title: "Materials & Process Engineers",
+            tone: "#5b8aa8",
+            text: "**Role:** Manage and engineer the materials used and their tensile properties, analyze test results, conduct root cause analysis (RCA) on anomalies and resolve them.\n**Need:** Part traceability, dependable records, consistent data output, and reliable data automations.",
+          },
         ],
       },
       {
         heading: "Approach",
-        title: "Start on the floor, with the people who use it",
-        media: ["Image: shadowing machine operators on the floor (cleared photo)", "Diagram: process flow from research to side-by-side testing"],
+        title: "Working with the end users to co-design",
+        media: ["Image: mock checklist"],
         paras: [
-          "Research: I shadowed machine operators and interviewed 33 stakeholders (15 engineers, 12 operators, 3 managers, and 3 maintenance staff), to solicit feedback on the old system. I then conducted a thorough audit of all elements of the old system to determine what was essential to translate to the new product.",
-          "Key insight: Machine operators had built workarounds because the old process didn't fit their machines. It required all four laser inputs, even on dual-laser machines, so machine operators made custom views. I built that need into the system with dynamic checklists that adapt to machine type: a dual-laser machine shows two laser fields, a quad shows four. Machine operators get relevant inputs, and engineers get consistent data.",
-          "Prioritizing and testing: I ranked every known weakness and fixed the high-priority ones for launch. Each section got a one-day side-by-side test in both systems before rollout.",
+          "Instead of redesigning the existing system as-is, I worked to identify and implement solutions to the most common pitfalls and frustrations with the old system.",
         ],
+        research: {
+          heading: "User Research",
+          steps: [
+            "I **shadowed a machine operator** for a full day to understand all use cases as we set up machines, started prints, and unpacked parts.",
+            "I **worked closely with operators and other end users** to understand how the system could best support their diverse workflows. I was adamant on continuously gathering critique and feedback - not only to avoid future rework, but also to guide minimum viable product decisions and shape an ideal future state.",
+            "Conducted **qualitative research**, interviewing 33 stakeholders:",
+          ],
+          total: "33",
+          groups: [
+            { value: 15, label: "Engineers", tone: "#5b8aa8" },
+            { value: 12, label: "Machine Operators", tone: "#033f63" },
+            { value: 3, label: "Managers", tone: "#a2abab" },
+            { value: 3, label: "Maintenance Staff", tone: "#7d4e57" },
+          ],
+        },
+        insights: {
+          heading: "Key Insights",
+          items: [
+            {
+              text: "Machine operators built workarounds into the checklists. Personal views and added columns caused confusion and **deviations from the approved process**.",
+              detail: "For example, most printers had 4 lasers, but some had 2. The existing checklist asked for 4 laser power inputs instead of dynamically adjusting based on machine type. Some operators made personal views where they hid 2 of the laser input fields, which worked fine for dual laser setups, but when they used that view for a quad laser machine setup, we missed data.",
+            },
+            { text: "Navigating multiple interfaces to follow a single machine checklist is ripe for opportunities for **lost data, unsaved changes, and operator confusion**." },
+            { text: "Using the same web-based browser for computer access and tablet inputs was not working for the operators. **Fat-Finger errors** were common & **frustration** was high." },
+            { text: "The maintenance team was juggling multiple channels for updates - their internal Fiix tickets, and the external facing AM software, where anomalies were tracked. This **duplicated efforts** and took time that should have been spent fixing or maintaining machines." },
+          ],
+        },
       },
       {
         heading: "Challenges",
-        title: "No approved tools and almost no engineering time",
+        title: "Limited resources and bureaucratic approval processes",
         numbered: true,
         cards: [
           {
-            title: "Getting the right tools approved",
-            text: "Standard enterprise tools couldn't support our relational data needs. I met with Enterprise Technology to show why, and Baserow was approved. Our front-end choice wasn't, so we built a custom React interface.",
+            title: "Building without a dedicated software engineer.",
+            text: "When the only software engineer assigned to this project was only allocated to us for 20% of his time, the machine programmer and I decided to learn to code. We cut nice-to-have features and learned how to code the interface in React so we could move the project forward.",
           },
           {
-            title: "Almost no engineering capacity",
-            text: "Our software engineer had about 20% availability and we had no extra budget. The machine programmer and I learned to code, cut every nice-to-have, and designed modular features with feature flags so we could ship incrementally as constraints changed.",
+            title: "Fighting for building a new tool instead of using standard tools",
+            text: "Standard approved enterprise tools couldn’t support our relational database or automation needs, so I worked to convince the Enterprise Technology (ET) team that we had cause to develop a custom tool. I mapped out what our team would need standard tools to do for them to work for us. Though this was declined, and we initially got pushback on the custom solution as well, our new product was ultimately approved due to my persistence in identifying the impacts of not approving the tool.",
+          },
+          {
+            title: "We had 10 months to build from scratch",
+            text: "Due to such a limited timeline, I had to prioritize and make a lot of decisions on features that would make the cut for the MVP. The remaining features were tabled for post-launch.",
           },
         ],
       },
       {
         heading: "Solution",
-        title: "A checklist that adapts and an anomaly flow that stays honest",
+        title: "Adaptable checklists and optimized anomaly tracking reduced engineering RCA time & maintenance redundancy.",
+        paras: [
+          "Of all the features in this product, the operator checklist and the anomaly system were two of the most impactful adjustments that I designed.",
+        ],
         numbered: true,
-        media: ["Animation: the checklist changing between a dual-laser and a quad-laser machine (illustrative, no real UI)", "Diagram: anomaly flow from submission through triage, root cause, and closure"],
+        media: ["Diagram: anomaly flow from submission through triage, root cause, and closure"],
         cards: [
           {
-            title: "Operator checklist",
-            text: "An 11-step checklist plus monitoring steps that adapts to machine type and locks inputs for consistent data. Built for gloved hands on the floor: large buttons, auto-save, and grouped tasks on one screen.",
+            title: "Optimizing the Operator Checklist for PPE & Tablet Use",
+            text: "In the previous system, operators had to navigate multiple interfaces to complete a single machine setup task. The new system design consolidated everything into one touchpoint per task, adjusting based on machine and print type. It locks inputs once submitted so that operators cannot accidentally change values later on, which allows for consistent and reliable data. I designed the UI with large buttons and grouped tasks on one screen to increase functionality on the manufacturing floor, where these checklists are used with bulky PPE & gloves. I made sure to include an auto-save feature as well, in case the Submit button got forgotten in the bustle.",
+            demoAfter: "laser-checklist",
           },
           {
-            title: "Anomaly system",
-            text: "Anyone can submit an anomaly through a simple form. A triage team works it through analysis, containment, root cause, and closure on one dashboard. Team SPOCs meet twice a week to assign root cause analyses. Submitters can't edit the underlying data, which keeps records trustworthy.",
+            title: "The Anomaly System Communicates with Maintenance Tickets",
+            text: "If anyone in any role notices an anomaly, they can submit the same Anomaly form. A multidisciplinary triage team will work the submission through assignment, containment, RCA, and closure on one dashboard. Whereas in the old system we would have to go through a separate Maintenance Ticketing software to request machine fixes, I built the new system so that the maintenance ticketing, assignment, and updates all happened in the same dashboard. This allowed everyone invested to stay up to date, all in one place.",
           },
         ],
       },
       {
         heading: "Results and impact",
-        title: "On time, with zero downtime",
-        media: ["Chart: users growing from 150+ to about 1,000 across Engines, Lunar, and Alloy"],
+        title: "Delivered on time and has since scaled from 150 users to around 1000",
+        userGrowth: {
+          label: "Users growing from 150+ to around 1000 across Engines, Lunar, and Alloy",
+          // One circle per person. The split between roles follows the proportions of the 33 people interviewed.
+          groups: [
+            { name: "Additive Manufacturing Engineers", tone: "#f87666", start: 34, end: 227 },
+            { name: "Managers", tone: "#a2abab", start: 14, end: 91 },
+            { name: "Materials & Process Engineers", tone: "#5b8aa8", start: 34, end: 227 },
+            { name: "Maintenance Staff", tone: "#7d4e57", start: 14, end: 91 },
+            { name: "Machine Operators", tone: "#033f63", start: 27, end: 182 },
+            { name: "Post-Processing Operators", tone: "#6c8a60", start: 27, end: 182 },
+          ],
+        },
         bullets: [
-          "Zero production downtime. Rollout completed on time, following the plan I built.",
-          "Delivered within the 10-month deadline.",
-          "From 150+ users to around 1,000, across Engines, Lunar, and Alloy.",
-          "Better data: standardized QA checklists, fewer manual entry errors, and improved anomaly traceability.",
-          "My project became Blue's central hub for additive manufacturing data, and our React interface is still in use.",
+          "Zero production downtime.",
+          "Rollout completed on time.",
+          "Scaled from 150 daily users to around 1000 across Engines, Lunar, and Alloy.",
+          "Better data: Standardized, QA compliant checklists, fewer manual entry errors, and improved anomaly traceability.",
+          "Central hub across the company for additive manufacturing data.",
         ],
       },
       {
-        heading: "What's next",
+        heading: "Next Step",
         title: "The deferred features are now being built",
-        paras: [
-          "The React interface is still in use and continues to grow. The features we deferred to hit the MVP are now being built: automations, dashboards, automated report generation for engineers, and customizable flows.",
+        bullets: [
+          "Non-critical automations and dashboards",
+          "Automated report generation for engineers",
+          "Customizable Flows",
         ],
-        quote: {
-          text: "Nearly 1,000 people across the Engines, Lunar, and Alloy teams now collaborate on Baserow. Production data moved out of scattered spreadsheets into a single real-time hub.",
-          by: "Baserow founder, on LinkedIn, one year post-launch",
-        },
       },
       {
         heading: "Reflection",
-        title: "The outcome was set months before launch",
+        title: "Co-design was a win, would rethink approval strategy",
         paras: [
-          "I left the company before the system went live, as part of a company-wide reduction in February 2025. My manager's reflection on the project's success afterward stayed with me.",
-          "I think about that a lot, because the outcome wasn't determined at launch. It was determined months earlier, in how requirements were defined, how the team was structured around a shifting set of constraints, and how consistently users were treated as collaborators rather than recipients of something being built for them.",
+          "I really liked the co-design of the system with end users, and I would do that again in a heartbeat. If I were to do this again, one thing I would change would be that I would be much more direct with my software approval asks right out of the gate since the timeline was so crunched and we spent a lot of time going back and forth on approvals.",
         ],
-        quote: {
-          text: "The reason it succeeded on rollout was because of the way you set up the project and the team for success.",
-          by: "My manager",
+      },
+    ],
+  },
+  {
+    slug: "uber",
+    wideText: true,
+    headerImage: {
+      src: "/images/uber/header/header-static.jpg",
+      width: 2752,
+      height: 1536,
+      alt: "Illustration of a city street: a rider with a phone waits beside an Uber car at the curb.",
+      focus: "92% 100%",
+      stripeRgb: "243 243 243",
+    },
+    // The looping header video is parked for now: re-add headerVideo { mp4, webm, focus } to bring it back
+    // (files are in /images/uber/header/uber-header.mp4 and .webm).
+    heroImage: {
+      src: "/images/uber/hero-gemini.jpg",
+      width: 1280,
+      height: 832,
+      alt: "Pixel-art illustration of a line of cars waiting along an airport pickup curb at dusk, beneath a curved terminal roof and a pink and purple sky.",
+      stripeRgb: "120 114 118",
+    },
+    hoverVideo: {
+      mp4: "/images/uber/pickup-side-clip.mp4",
+      webm: "/images/uber/pickup-side-clip.webm",
+      poster: "/images/uber/pickup-side-clip-poster.jpg",
+      width: 444,
+      height: 960,
+      alt: "A participant's phone recording: a rider messages their driver that they are on the other side of the street.",
+    },
+    heroMedia: "Image: hero shot of the Uber pickup map from a participant recording",
+    name: "Uber",
+    logo: { src: "/images/logos/uber.png", width: 778, height: 275 },
+    kicker: "UX research case study · Mobility",
+    headline: "Why riders miss their drivers at pickup",
+    status: { label: "Research", tone: "purple" },
+    tags: ["Usability study", "Mobility"],
+    role: "UX researcher and Project Manager · 10 weeks",
+    cardSummary:
+      "A usability study of the rendezvous phase, from driver acceptance to vehicle entry, at complex pickup spots: multi-level garages, inaccurate GPS, one-way streets, and dense urban blocks.",
+    result: "Nine riders tested; five findings, rated by severity, presented to Uber's Rendezvous team.",
+    hideStats: true,
+    stats: [],
+    meta: [
+      { label: "Role", value: ["UX Researcher", "Project Manager"] },
+      { label: "Timeline", value: ["10 weeks", "Winter 2026"] },
+      { label: "Team", value: ["Jenn Park", "Grace Liu", "Yudie Xia", "Liz Overbeek"] },
+      { label: "Uber Partners", value: ["Joan Williams", "Jonathon Markowski"] },
+      { label: "Context", value: "Usability Studies course in partnership with Uber" },
+    ],
+    tldr: [
+      {
+        label: "Focus",
+        href: "#overview",
+        text: "The rendezvous phase of the Uber rider app: everything between a driver accepting a ride and the rider getting into the car. This includes interpreting and navigating to the pickup point, tracking the driver's arrival, and coordinating with the driver.",
+      },
+      {
+        label: "What we did",
+        href: "#methods",
+        text: "Our target audience was riders who deal with complex pickup environments, such as multi-level pickup areas and places with GPS or coordination challenges. To understand how they handle these situations, we ran unmoderated, think-aloud usability tests with 9 riders who regularly face complex pickups, followed by a questionnaire and interview.",
+      },
+      {
+        label: "What we found",
+        href: "#findings",
+        text: "Across five findings, we found that riders couldn't count on the app to put them in the right place. Pickup point suggestions, the map, and GPS weren't meeting expectations, so they fell back on instinct. One gap highlighted a safety concern. The app never says which side of the road to wait on, which causes unsafe traffic patterns & pedestrian risk.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Research questions",
+        hideTitle: true,
+        intro: "Research questions",
+        scrollCards: true,
+        cards: [
+          { text: "How well do riders understand where to go for pickup?" },
+          { text: "How do riders navigate to confusing or complex pickup locations?" },
+          { text: "How effectively do riders coordinate with their driver during the rendezvous?" },
+          { text: "Do riders feel they have enough information to complete the pickup?" },
+        ],
+      },
+      {
+        heading: "Methods",
+        title: "How we ran the study",
+        numbered: true,
+        cards: [
+          {
+            title: "Screening survey",
+            text: "Our screener filtered for people likely to face pickup challenges, such as multi-level buildings, GPS drift, and dense urban areas. As a part of the screening process, participants submitted a test recording to confirm screen and audio quality, and gave informed consent.",
+          },
+          {
+            title: "Unmoderated usability test",
+            text: "Participants screen-recorded throughout an Uber pickup, from booking to entering the vehicle. All were asked to think aloud as they went so that we could analyze how they interpreted the app's guidance, and their response when it didn't match reality.",
+            aside: {
+              src: "/images/uber/participant-materials.png",
+              alt: "Three pages of the participant instructions: the study purpose, think-aloud and recording instructions, and step-by-step study steps.",
+              caption: "",
+              width: 837,
+              height: 848,
+              bare: true,
+              viewer: {
+                pageWidth: 1445,
+                pageHeight: 1870,
+                pages: [
+                  { src: "/images/uber/participant-instructions-1.jpg", alt: "Participant instructions, page 1: purpose of the study, think-aloud instructions, and recording instructions." },
+                  { src: "/images/uber/participant-instructions-2.jpg", alt: "Participant instructions, page 2: privacy and the step-by-step study instructions." },
+                  { src: "/images/uber/participant-instructions-3.jpg", alt: "Participant instructions, page 3: the final steps once the ride is complete, and additional notes for the waiting period." },
+                ],
+                // Front to back. Positions come from where the pages sit in the original flat preview image.
+                sheets: [
+                  { page: 0, left: 0.2, top: 14.9, width: 48.9, rotate: 0 },
+                  { page: 1, left: 54.0, top: 23.6, width: 48.9, rotate: 21.5 },
+                  { page: 2, left: 32.6, top: 0.2, width: 48.9, rotate: 7.75 },
+                ],
+              },
+            },
+          },
+          {
+            title: "Post-test questionnaire",
+            // One labeled line each (a "\n" starts a new line; **double asterisks** make the label bold).
+            text: "**Purpose:** Gather quantitative data to align participant perceptions of the pickup experience across 6 dimensions. Incorporate mixed methods research.\n**Format:** Survey with 5-point Likert scale ratings + open-ended “why” follow-up for each question.\n**Goal:** Pair numeric ratings with qualitative reasoning to identify patterns.",
+            chat: [
+              { from: "interviewer", name: "Interviewer", text: "How would you rate the clarity of your pickup location?" },
+              { from: "participant", name: "P8", text: "4" },
+              { from: "interviewer", name: "Interviewer", text: "Why did you choose the rating you did?" },
+              { from: "participant", name: "P8", text: "The pickup location that the map showed was a little off from where I placed it but I still knew it would work." },
+            ],
+          },
+          {
+            title: "Post-test interview",
+            text: "**Purpose:** Gather qualitative data to clarify in-app decisions, moments of hesitation, and trust in system guidance.\n**Format:** Remote, semi-structured interview.\n**Priority structure:** Primary → Secondary → Exploratory questions.",
+            chat: [
+              { from: "interviewer", name: "Interviewer", text: "How did you understand where the pickup location was?" },
+              { from: "participant", name: "P4", text: "At first, I understood the pickup point as defaulting to a commonly used location. If I need to change the starting point, I would move the pin based on my current coordinates." },
+              { from: "interviewer", name: "Interviewer", text: "If you were picking up from this same location again, would you do anything differently next time?" },
+              { from: "participant", name: "P4", text: "I wouldn\u2019t choose a hall again because there are often multiple entrances: Front doors, back doors, and so on. It\u2019s easy to set the pickup at the wrong one." },
+            ],
+          },
+          {
+            title: "Analysis",
+            text: "We transcribed participant observations and grouped notes with affinity diagramming, pairing questionnaire ratings with recorded behavior and interview reflections to find patterns across participants.",
+            figure: {
+              src: "/images/uber/affinity-diagram.png",
+              alt: "Affinity diagram of color-coded sticky notes from the study, grouped into clusters of related observations, with written findings and design implications beside each cluster.",
+              caption: "195 observations grouped into 15 clusters across setup, navigation, and pickup, which became the five findings below. Click any section to open it and read the notes.",
+              width: 1978,
+              height: 539,
+              bare: true,
+              board: {
+                width: 1442,
+                height: 416,
+                // Placed where each part sits on the full board, in the board's own units. Workflow order, for Previous/Next.
+                sections: [
+                  { title: "Insights", src: "/images/uber/affinity/insights.webp", width: 3140, height: 4000, x: 60, y: 35, w: 243, h: 310, alt: "Insights: every observation as a sticky note, one column per interview question (Comments, Q1 to Q11, and PQ1 to PQ3), color-coded by participant." },
+                  { title: "Setup", src: "/images/uber/affinity/setup.webp", width: 4000, height: 2696, x: 321, y: 40, w: 259, h: 175, alt: "Setup: observations grouped into adjusting the pickup point, Uber-suggested pickup points, and pickup behavior, with the core findings and design implications for each." },
+                  { title: "Navigation", src: "/images/uber/affinity/navigation.webp", width: 4000, height: 3098, x: 604, y: 40, w: 225, h: 174, alt: "Navigation: observations grouped into map and spatial orientation, navigation and GPS, and side of the road, with the quantitative ratings, core findings and design implications." },
+                  { title: "Pickup", src: "/images/uber/affinity/pickup.webp", width: 4000, height: 3104, x: 860, y: 37, w: 291, h: 226, alt: "Pickup: observations grouped into driver communication, locating the driver, pickup difficulty, timing, and cost, with the quantitative data, core findings and design implications." },
+                  { title: "Not significant", src: "/images/uber/affinity/not-significant.webp", width: 4000, height: 1549, x: 404, y: 244, w: 316, h: 122, alt: "Not significant: observations that did not become findings, grouped as waiting period, notifications, overall pickup process, and safety." },
+                  { title: "Findings summary", src: "/images/uber/affinity/findings-summary.webp", width: 2851, height: 4000, x: 1180, y: 36, w: 231, h: 324, alt: "Findings summary: the core findings and design implications for each cluster, beside the quantitative ratings." },
+                ],
+                arrows: [
+                  { from: [585, 131], to: [603, 131] },
+                  { from: [834, 131], to: [852, 153] },
+                ],
+              },
+            },
+          },
+        ],
+        paras: [
+        ],
+      },
+      {
+        heading: "Participants",
+        title: "9 riders who had experienced complex pickups",
+        paras: ["We recruited 9 participants for this study through a Screening Survey. Participants were frequent Uber users, highly confident with the app, and primarily riding in urban environments."],
+        intro: "Minimum requirements for a participant",
+        bulletCards: true,
+        bullets: [
+          "Used Uber 1-6 times in the past month",
+          "Experienced a complex pickup situation",
+          "Ages 21-60",
+          "Located in the United States",
+        ],
+        charts: [
+          {
+            kind: "pie",
+            title: "Age range",
+            note: "9 responses",
+            total: 9,
+            items: [
+              { label: "22–30", value: 6 },
+              { label: "31–40", value: 2 },
+              { label: "18–21", value: 1 },
+            ],
+            alt: "Pie chart of participant ages from 9 responses: 66.7 percent were 22 to 30, 22.2 percent were 31 to 40, and 11.1 percent were 18 to 21.",
+          },
+          {
+            kind: "rows",
+            title: "Where are you located?",
+            note: "9 responses, closest major city",
+            total: 9,
+            items: [
+              { label: "Greater Seattle Area", value: 6, accent: true },
+              { label: "Los Angeles", value: 1 },
+              { label: "Manhattan", value: 1 },
+              { label: "Scottsdale, AZ", value: 1 },
+            ],
+            alt: "Bar chart of participant locations from 9 responses: 6 in the Greater Seattle Area (Seattle, the U District, and Bothell), and 1 each in Los Angeles, Manhattan, and Scottsdale, Arizona.",
+          },
+          {
+            kind: "columns",
+            title: "How confident are you using the Uber app?",
+            note: "9 responses. Scale: 0 = I cannot use the Uber app at all, 5 = Expert user",
+            total: 9,
+            items: [
+              { label: "1", value: 0 },
+              { label: "2", value: 0 },
+              { label: "3", value: 1 },
+              { label: "4", value: 5, accent: true },
+              { label: "5", value: 3 },
+            ],
+            alt: "Bar chart of confidence using the Uber app on a 1 to 5 scale from 9 responses: none rated 1 or 2, one rated 3, five rated 4 (55.6 percent), and three rated 5.",
+          },
+          {
+            kind: "rows",
+            title: "What kind of areas do you typically use Uber in?",
+            note: "9 responses",
+            total: 9,
+            items: [
+              { label: "Urban", value: 9, accent: true },
+              { label: "Suburban", value: 2 },
+              { label: "Rural", value: 0 },
+            ],
+            alt: "Bar chart of the areas participants typically use Uber in, from 9 responses: all 9 urban, 2 suburban, and none rural. Participants could pick more than one.",
+          },
+          {
+            kind: "pie",
+            title: "Rides with Uber in the past month",
+            note: "Screening survey, 9 responses",
+            total: 9,
+            items: [
+              { label: "1–3 rides", value: 5 },
+              { label: "4–6 rides", value: 3 },
+              { label: "7 or more", value: 1 },
+            ],
+            alt: "Pie chart of rides taken with Uber in the past month from 9 screening survey responses: 55.6 percent took 1 to 3 rides, 33.3 percent took 4 to 6, and 11.1 percent took 7 or more.",
+          },
+          {
+            kind: "pie",
+            title: "A confusing or difficult pickup in the past 3 months?",
+            note: "9 responses",
+            total: 9,
+            items: [
+              { label: "Yes", value: 7 },
+              { label: "No", value: 2 },
+            ],
+            alt: "Pie chart of whether participants had a confusing or difficult pickup in the past three months from 9 responses: 7 said yes (77.8 percent) and 2 said no (22.2 percent).",
+          },
+        ],
+      },
+      {
+        heading: "Interaction map",
+        title: "Mapping the pickup flow",
+        paras: [
+          "Before the study, I mapped every screen a rider sees between entering a destination and getting in the car. It showed us where the app gives pickup guidance, and so where to look for breakdowns.",
+        ],
+        figure: {
+          src: "/images/uber/interaction-map-preview.jpg",
+          alt: "Interaction map of the Uber pickup experience: entering a pickup and destination, choosing a ride, confirming the pickup spot, requesting the ride, waiting while the driver approaches, and the driver arriving, with the notification and safety pop-ups.",
+          caption: "",
+          width: 1327,
+          height: 1800,
+          pan: { src: "/images/uber/interaction-map.jpg", width: 3835, height: 5200 },
         },
+      },
+      {
+        heading: "Findings",
+        title: "5 findings across 3 stages of the pickup",
+        paras: [
+          "The study surfaced more findings than fit here. These five are the ones I chose to highlight because they impacted trust and safety the most.",
+          "Each finding was assigned a severity rating based on its impact on the user experience. Anything that could put a rider at risk is rated high, so only one finding earns that rating; two made the pickup harder to complete and two were frustrating but did not get in the way.",
+        ],
+        scale: [
+          { level: "Low", text: "Frustrating, but not task inhibiting" },
+          { level: "Medium", text: "Task inhibiting, but still completed with detours or delays" },
+          { level: "High", text: "Safety related: could put the rider at risk" },
+        ],
+        outline: [
+          {
+            title: "Setup: Riders lose trust",
+            findings: [
+              {
+                title: "Pickup suggestions erode trust, so riders rely on instinct",
+                takeaway: "Suggested spots feel arbitrary, so riders fall back on visible, familiar spots and expect friction.",
+                severity: "Medium",
+                points: [
+                  "Suggested spots feel far away, impractical, or unrelated to what riders expect, and riders didn't see or use the reasoning behind them.",
+                  "Frequent pin changes and automatic location adjustments make riders feel the system overrides their intended spot.",
+                  "So riders trust their own judgment: 5 of 9 adjust their position only when meeting the driver, choose visible or familiar locations, and read road conditions to predict where the driver will arrive.",
+                  "4 of 9 expect hiccups, especially at airports or buildings with multiple entrances.",
+                ],
+                quote: { text: "Usually I would choose to get picked up at the company entrance because the company has a clear sign and a logo, making it easier for the driver.", by: "P4" },
+                clip: {
+                  participant: "P6",
+                  mp4: "/images/uber/pickup-far-clip.mp4",
+                  webm: "/images/uber/pickup-far-clip.webm",
+                  poster: "/images/uber/pickup-far-clip-poster.jpg",
+                  width: 444,
+                  height: 960,
+                  alt: "Screen recording of a rider choosing a pickup spot on a campus map, sped up, with captions quoting the participant. The suggested spots are far from where they are, so they walk, check other suggestions, still find them far away, and finally pick one.",
+                  maxWidth: 240,
+                },
+                recs: [
+                  "Explain why a spot was suggested, such as safety or traffic flow, and suggest spots where a car can actually stop.",
+                  "Avoid unexpected pin changes and give riders transparent control over the pickup spot.",
+                  "Help riders find clearer pickup spots: highlight visible landmarks and surface spots with many successful pickups.",
+                  "Give clear feedback on distance and alignment between rider and driver.",
+                ],
+              },
+            ],
+          },
+          {
+            title: "Navigation: The map falls short",
+            findings: [
+              {
+                title: "The map is perceived as unreliable",
+                takeaway: "Orientation is confusing and details are lacking, which leads to uncertainty and mistrust.",
+                severity: "Low",
+                points: [
+                  "6 of 9 participants expressed frustration, yet average satisfaction on the questionnaire was about 4 out of 5. **Frustration isn't the same as dissatisfaction.**",
+                  "The app only offers walking directions, and riders didn't follow the suggested path when it wasn't the quickest.",
+                ],
+                quote: {
+                  text: "The map itself doesn't rotate, so the orientation can sometimes be confusing. The arrow that shows direction can also be inaccurate, especially in areas with many buildings.",
+                  by: "P5",
+                },
+                clip: {
+                  participant: "P7",
+                  mp4: "/images/uber/walking-path-clip.mp4",
+                  webm: "/images/uber/walking-path-clip.webm",
+                  poster: "/images/uber/walking-path-clip-poster.jpg",
+                  width: 444,
+                  height: 960,
+                  alt: "Screen recording of a rider waiting for their driver, sped up to 15 seconds. The map shows a suggested walking path to the pickup point, but the rider doesn't follow it. Caption: Participant does not consider or follow suggested walking path.",
+                  maxWidth: 240,
+                },
+                recs: [
+                  "Add more detailed visuals, like satellite view, street view, and sidewalks.",
+                  "Introduce location selection for multi-level structures.",
+                  "Have a course of action to re-establish trust and safety when paths aren't followed.",
+                ],
+              },
+              {
+                title: "Side of the road is critical",
+                takeaway: "The app doesn't say which side of the road to wait on, which raises a safety concern.",
+                severity: "High",
+                clip: {
+                  participant: "P5",
+                  mp4: "/images/uber/pickup-side-clip.mp4",
+                  webm: "/images/uber/pickup-side-clip.webm",
+                  poster: "/images/uber/pickup-side-clip-poster.jpg",
+                  width: 444,
+                  height: 960,
+                  alt: "Screen recordings of two Uber pickups, sped up, with captions quoting the participant. In the first, the participant explains that drivers are often confused about which side of a busy street to pick them up on. In the second, the driver arrives, the participant isn't sure which side he will wait on, texts him that they are on the other side of the street, and the driver eventually comes to them.",
+                  maxWidth: 240,
+                },
+                points: [
+                  "Riders are confused about where to stand, which leads to unsafe street-crossing behavior and traffic problems.",
+                  "4 of 9 participants experienced this in the study, and more said in the interview that it comes up often. One of the two lowest trust ratings in the questionnaire traced back to it.",
+                ],
+                quote: { text: "I often don't know which direction the car will approach from, so I'm not sure which side of the road I should stand on.", by: "P6" },
+                recs: [
+                  "Add explicit street-side guidance to the pickup map.",
+                  "Ensure driver is approaching the same side the rider is on prior to driver arrival",
+                ],
+              },
+            ],
+          },
+          {
+            title: "Pickup: Waiting under pressure",
+            findings: [
+              {
+                title: "Drivers don't stop where the pin is",
+                takeaway: "Drivers often don't stop at the pin the rider chose, so pickup reliability feels inconsistent.",
+                severity: "Medium",
+                clip: {
+                  participant: "P1",
+                  mp4: "/images/uber/gps-clip.mp4",
+                  webm: "/images/uber/gps-clip.webm",
+                  poster: "/images/uber/gps-clip-poster.jpg",
+                  width: 444,
+                  height: 960,
+                  alt: "Screen recording of a rider's Uber app during a pickup, sped up 2.5 times. The map shows the driver stopped at a red light while the app says the driver has arrived, then driving to the pickup point, then parking on the side of the road. Captions quote the participant describing each moment.",
+                  maxWidth: 240,
+                },
+                points: [
+                  "5 of 9 participants said the GPS wasn't followed: the driver didn't arrive at the pickup point the rider selected, which caused confusion. The app even marked a driver as arrived at a red light, before the real spot.",
+                  "Where drivers stop is shaped by traffic and parking availability, and drivers vary in navigation and communication skills, so pickup reliability feels inconsistent.",
+                ],
+
+                recs: [
+                  "Recalibrate GPS accuracy, detect true pickup proximity more reliably, and clearly communicate how accurate it is.",
+                  "Clarify the exact pickup location (entrance, level, and side of the street) and give drivers clearer guidance on where to stop.",
+                ],
+              },
+              {
+                title: "Time pressure and fee uncertainty",
+                takeaway: "Countdown timers and unclear fee rules make riders feel rushed and anxious about cancelling.",
+                severity: "Low",
+                points: [
+                  "Countdown timers made riders feel rushed even when the driver was still some distance away, and the ETA doesn't reflect real pickup conditions. One of the two lowest trust ratings traced back to time pressure from an off-pin pickup.",
+                  "Cancellation fees follow defined rules, but calculation is not apparent in the UI. Riders want to know exactly when a fee starts before they decide to cancel.",
+                ],
+                evidence: {
+                  src: "/images/uber/cancellation-policy.png",
+                  alt: "Uber's cancellation fee policy. Shared, Economy, and Premium rides each have different cancellation windows. For Economy rides, a fee applies if you cancel more than 2 minutes after your request is accepted. The policy also says fees vary by location and may increase depending on how busy it is.",
+                  caption: "Uber's cancellation fee policy: the rules depend on ride type, location, and demand. Highlights added.",
+                  source: { label: "Uber Help Page", href: "https://help.uber.com/riders/article/review-cancellation-fee?nodeId=6bec690f-ee35-40ba-96ee-c38a8ae796e0" },
+                  width: 1576,
+                  height: 1052,
+                  marks: [
+                    { x: 708, y: 200, w: 150, h: 38 },
+                    { x: 296, y: 728, w: 244, h: 38 },
+                    { x: 1010, y: 728, w: 140, h: 38 },
+                  ],
+                },
+                quote: {
+                  text: "The cancellation fee feels a bit unclear. I might want to cancel, but I don't know exactly when the fee starts, so I prefer to have more information about that.",
+                  by: "P6",
+                },
+                recs: [
+                  "Design to reduce the pressure from countdown timers, and make the ETA reflect real pickup conditions.",
+                  "Show when cancellation fees apply, explain why they vary, and provide a clear fee breakdown.",
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Deliverables",
+        title: "Findings passed to Uber Maps team",
+        paras: [
+          "We worked with Uber's Rendezvous team throughout the study, and presented our results to them at the end: the five major findings, the severity of each, and our recommendations.",
+          "The rendezvous team then passed our findings and recommendations on to the Maps team, who will assess them further and decide which to take forward for potential implementation.",
+        ],
+      },
+      {
+        heading: "Reflection and next steps",
+        title: "Three limits of this study point to what a follow-up should cover",
+        numbered: true,
+        cards: [
+          {
+            title: "Sample diversity",
+            text: "Most participants were 22 to 30 and based mainly in Seattle, which limits the range of rider experiences. A future study should recruit across broader age groups and geographies.",
+          },
+          {
+            title: "Real-time rider-driver interaction",
+            text: "Driver behavior shaped pickup outcomes, but we mostly captured the rider's side. A future study should observe both rider and driver to see where coordination breaks down.",
+          },
+          {
+            title: "Environmental context",
+            text: "Map mistrust and side-of-road confusion depended on the physical setting. A future study should capture street layout, building levels, and pickup infrastructure.",
+          },
+        ],
       },
     ],
   },
@@ -470,6 +1038,32 @@ export const projects: Project[] = [
       stripeRgb: "50 36 33",
       focus: "72% 50%",
     },
+    homeDeck: {
+      background: "linear-gradient(160deg, #eef2eb, #d3ded0 55%, #fbd0c9)",
+      phone: { src: "/images/commit2fit/home/phone-dashboard.webp", width: 520, height: 965, alt: "The Commit2Fit dashboard on a phone: a welcome message, a 5k goal with weekly progress, and a 12 day streak." },
+      cards: [
+        {
+          front: { src: "/images/commit2fit/home/front-squats.webp", width: 560, height: 785, alt: "Half squats exercise card, front." },
+          back: { src: "/images/commit2fit/home/back-squats.webp", width: 560, height: 785, alt: "Half squats exercise card, step-by-step directions." },
+        },
+        {
+          front: { src: "/images/commit2fit/home/front-bent-over.webp", width: 560, height: 785, alt: "Bent-over horizontal abduction exercise card, front." },
+          back: { src: "/images/commit2fit/home/back-bent-over.webp", width: 560, height: 785, alt: "Bent-over horizontal abduction exercise card, step-by-step directions." },
+        },
+        {
+          front: { src: "/images/commit2fit/home/front-crossover.webp", width: 560, height: 785, alt: "Crossover arm stretch exercise card, front." },
+          back: { src: "/images/commit2fit/home/back-crossover.webp", width: 560, height: 785, alt: "Crossover arm stretch exercise card, step-by-step directions." },
+        },
+        {
+          front: { src: "/images/commit2fit/home/front-rotation.webp", width: 560, height: 785, alt: "Internal rotation exercise card, front." },
+          back: { src: "/images/commit2fit/home/back-rotation.webp", width: 560, height: 785, alt: "Internal rotation exercise card, step-by-step directions." },
+        },
+        {
+          front: { src: "/images/commit2fit/home/front-bracing.webp", width: 560, height: 785, alt: "Abdominal bracing exercise card, front." },
+          back: { src: "/images/commit2fit/home/back-bracing.webp", width: 560, height: 785, alt: "Abdominal bracing exercise card, step-by-step directions." },
+        },
+      ],
+    },
     cardVideo: {
       src: "/images/commit2fit/wix/mid-fidelity.mp4",
       poster: "/images/commit2fit/wix/mid-fidelity-poster.jpg",
@@ -477,7 +1071,7 @@ export const projects: Project[] = [
       width: 732,
       height: 1358,
       alt: "Screen recording of the Commit2Fit mid-fidelity prototype, starting on the welcome screen and moving through the app.",
-      background: "linear-gradient(160deg, #f3c9a0, #e08f6a 55%, #9b6a9e)",
+      background: "linear-gradient(160deg, #eef2eb, #d3ded0 55%, #fbd0c9)",
     },
     headerImage: {
       src: "/images/commit2fit/wix/hero-slide.jpg",
@@ -492,6 +1086,7 @@ export const projects: Project[] = [
     kicker: "UX case study · Health and wellness",
     headline:
       "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community accountability.",
+    result: "A concept for the 30–50% of adults who stop their at-home therapy routines.",
     status: { label: "Concept", tone: "blue" },
     tags: ["Mobile app", "Health and wellness"],
     role: "UX designer and researcher · 10 weeks",
@@ -946,463 +1541,6 @@ export const projects: Project[] = [
           {
             title: "What's next",
             text: "Measure adherence over several weeks, work with PTs on how cards are handed out, and check that the app works for people who are in pain or less comfortable with technology.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "uber",
-    wideText: true,
-    headerImage: {
-      src: "/images/uber/header/header-static.jpg",
-      width: 2752,
-      height: 1536,
-      alt: "Illustration of a city street: a rider with a phone waits beside an Uber car at the curb.",
-      focus: "92% 100%",
-      stripeRgb: "243 243 243",
-    },
-    // The looping header video is parked for now: re-add headerVideo { mp4, webm, focus } to bring it back
-    // (files are in /images/uber/header/uber-header.mp4 and .webm).
-    heroImage: {
-      src: "/images/uber/hero-gemini.jpg",
-      width: 1280,
-      height: 832,
-      alt: "Pixel-art illustration of a line of cars waiting along an airport pickup curb at dusk, beneath a curved terminal roof and a pink and purple sky.",
-      stripeRgb: "120 114 118",
-    },
-    heroMedia: "Image: hero shot of the Uber pickup map from a participant recording",
-    name: "Uber",
-    logo: { src: "/images/logos/uber.png", width: 778, height: 275 },
-    kicker: "UX research case study · Mobility",
-    headline: "Why riders miss their drivers at pickup",
-    status: { label: "Research", tone: "purple" },
-    tags: ["Usability study", "Mobility"],
-    role: "UX researcher and Project Manager · 10 weeks",
-    cardSummary:
-      "A usability study of the rendezvous phase, from driver acceptance to vehicle entry, at complex pickup spots: multi-level garages, inaccurate GPS, one-way streets, and dense urban blocks.",
-    hideStats: true,
-    stats: [],
-    meta: [
-      { label: "Role", value: ["UX Researcher", "Project Manager"] },
-      { label: "Timeline", value: ["10 weeks", "Winter 2026"] },
-      { label: "Team", value: ["Jenn Park", "Grace Liu", "Yudie Xia", "Liz Overbeek"] },
-      { label: "Uber Partners", value: ["Joan Williams", "Jonathon Markowski"] },
-      { label: "Context", value: "Usability Studies course in partnership with Uber" },
-    ],
-    tldr: [
-      {
-        label: "Focus",
-        href: "#overview",
-        text: "The rendezvous phase of the Uber rider app: everything between a driver accepting a ride and the rider getting into the car, including interpreting the pickup location, navigating to the meeting point, tracking the driver's arrival, and coordinating with the driver.",
-      },
-      {
-        label: "What we did",
-        href: "#methods",
-        text: "Our target audience was riders who deal with complex pickup environments, such as multi-level pickup areas and places with GPS or coordination challenges. To understand how they handle these situations, we ran unmoderated, think-aloud usability tests with 9 riders who regularly face complex pickups, followed by a questionnaire and interview.",
-      },
-      {
-        label: "What we found",
-        href: "#findings",
-        text: "Across five findings, we found that riders couldn't count on the app to put them in the right place. Pickup point suggestions, the map, and GPS weren't meeting expectations, so they fell back on instinct. One gap highlighted a safety concern. The app never says which side of the road to wait on, which causes unsafe traffic patterns & pedestrian risk.",
-      },
-    ],
-    sections: [
-      {
-        heading: "Overview",
-        title: "Where riders and drivers lose each other",
-        paras: [
-          "We studied the Uber rider mobile app, focusing on the pickup, or rendezvous, phase: interpreting the pickup location, navigating to the meeting point, tracking the driver's arrival, and coordinating with the driver. The target audience was riders who deal with complex pickup environments, such as multi-level pickup areas and places with GPS or coordination challenges.",
-        ],
-        intro: "Research questions",
-        scrollCards: true,
-        cards: [
-          { text: "How well do riders understand where to go for pickup?" },
-          { text: "How do riders navigate to confusing or complex pickup locations?" },
-          { text: "How effectively do riders coordinate with their driver during the rendezvous?" },
-          { text: "Do riders feel they have enough information to complete the pickup?" },
-        ],
-      },
-      {
-        heading: "Methods",
-        title: "How we ran the study",
-        numbered: true,
-        cards: [
-          {
-            title: "Screening survey",
-            text: "Filtered for people likely to face real pickup challenges, such as multi-level buildings, GPS drift, and dense urban areas. Participants also submitted a test recording to confirm screen and audio quality, and gave informed consent.",
-          },
-          {
-            title: "Unmoderated usability test",
-            text: "Participants screen-recorded a real Uber pickup from booking to entering the vehicle, thinking aloud as they went. We focused on how they read the pickup pin, map cues, and driver location, and on what they did when the app's guidance didn't match the physical world.",
-            aside: {
-              src: "/images/uber/participant-materials.png",
-              alt: "Three pages of the participant instructions: the study purpose, think-aloud and recording instructions, and step-by-step study steps.",
-              caption: "",
-              width: 837,
-              height: 848,
-              bare: true,
-              viewer: {
-                pageWidth: 1445,
-                pageHeight: 1870,
-                pages: [
-                  { src: "/images/uber/participant-instructions-1.jpg", alt: "Participant instructions, page 1: purpose of the study, think-aloud instructions, and recording instructions." },
-                  { src: "/images/uber/participant-instructions-2.jpg", alt: "Participant instructions, page 2: privacy and the step-by-step study instructions." },
-                  { src: "/images/uber/participant-instructions-3.jpg", alt: "Participant instructions, page 3: the final steps once the ride is complete, and additional notes for the waiting period." },
-                ],
-                // Front to back. Positions come from where the pages sit in the original flat preview image.
-                sheets: [
-                  { page: 0, left: 0.2, top: 14.9, width: 48.9, rotate: 0 },
-                  { page: 1, left: 54.0, top: 23.6, width: 48.9, rotate: 21.5 },
-                  { page: 2, left: 32.6, top: 0.2, width: 48.9, rotate: 7.75 },
-                ],
-              },
-            },
-          },
-          {
-            title: "Post-test questionnaire",
-            // One labeled line each (a "\n" starts a new line; **double asterisks** make the label bold).
-            text: "**Purpose:** Gather quantitative data to align participant perceptions of the pickup experience across 6 dimensions. Incorporate mixed methods research.\n**Format:** Survey with 5-point Likert scale ratings + open-ended “why” follow-up for each question.\n**Goal:** Pair numeric ratings with qualitative reasoning to identify patterns.",
-            bubbles: [
-              "How would you rate the clarity of your pickup location?",
-              "Why did you choose the rating you did?",
-            ],
-          },
-          {
-            title: "Post-test interview",
-            text: "**Purpose:** Gather qualitative data to clarify in-app decisions, moments of hesitation, and trust in system guidance.\n**Format:** Remote, semi-structured interview.\n**Priority structure:** Primary → Secondary → Exploratory questions.",
-            bubbles: [
-              "How did you determine when and where the driver had arrived?",
-              "How did you understand where the pickup location was?",
-              "If you were picking up from this same location again, would you do anything differently next time?",
-            ],
-          },
-          {
-            title: "Analysis",
-            text: "We transcribed participant observations and grouped notes with affinity diagramming, pairing questionnaire ratings with recorded behavior and interview reflections to find patterns across participants.",
-            figure: {
-              src: "/images/uber/affinity-diagram.png",
-              alt: "Affinity diagram of color-coded sticky notes from the study, grouped into clusters of related observations, with written findings and design implications beside each cluster.",
-              caption: "195 observations grouped into 15 clusters across setup, navigation, and pickup, which became the five findings below. Click any section to open it and read the notes.",
-              width: 1978,
-              height: 539,
-              bare: true,
-              board: {
-                width: 1442,
-                height: 416,
-                // Placed where each part sits on the full board, in the board's own units. Workflow order, for Previous/Next.
-                sections: [
-                  { title: "Insights", src: "/images/uber/affinity/insights.webp", width: 3140, height: 4000, x: 60, y: 35, w: 243, h: 310, alt: "Insights: every observation as a sticky note, one column per interview question (Comments, Q1 to Q11, and PQ1 to PQ3), color-coded by participant." },
-                  { title: "Setup", src: "/images/uber/affinity/setup.webp", width: 4000, height: 2696, x: 321, y: 40, w: 259, h: 175, alt: "Setup: observations grouped into adjusting the pickup point, Uber-suggested pickup points, and pickup behavior, with the core findings and design implications for each." },
-                  { title: "Navigation", src: "/images/uber/affinity/navigation.webp", width: 4000, height: 3098, x: 604, y: 40, w: 225, h: 174, alt: "Navigation: observations grouped into map and spatial orientation, navigation and GPS, and side of the road, with the quantitative ratings, core findings and design implications." },
-                  { title: "Pickup", src: "/images/uber/affinity/pickup.webp", width: 4000, height: 3104, x: 860, y: 37, w: 291, h: 226, alt: "Pickup: observations grouped into driver communication, locating the driver, pickup difficulty, timing, and cost, with the quantitative data, core findings and design implications." },
-                  { title: "Not significant", src: "/images/uber/affinity/not-significant.webp", width: 4000, height: 1549, x: 404, y: 244, w: 316, h: 122, alt: "Not significant: observations that did not become findings, grouped as waiting period, notifications, overall pickup process, and safety." },
-                  { title: "Findings summary", src: "/images/uber/affinity/findings-summary.webp", width: 2851, height: 4000, x: 1180, y: 36, w: 231, h: 324, alt: "Findings summary: the core findings and design implications for each cluster, beside the quantitative ratings." },
-                ],
-                arrows: [
-                  { from: [585, 131], to: [603, 131] },
-                  { from: [834, 131], to: [852, 153] },
-                ],
-              },
-            },
-          },
-        ],
-        paras: [
-          "We used four methods, then analyzed the results together.",
-        ],
-      },
-      {
-        heading: "Participants",
-        title: "9 riders who had experienced complex pickups",
-        paras: ["We recruited 9 participants for this study through a Screening Survey. Participants were frequent Uber users, highly confident with the app, and primarily riding in urban environments."],
-        intro: "Minimum requirements for a participant",
-        bulletCards: true,
-        bullets: [
-          "Used Uber 1-6 times in the past month",
-          "Experienced a complex pickup situation",
-          "Ages 21-60",
-          "Located in the United States",
-        ],
-        charts: [
-          {
-            kind: "pie",
-            title: "Age range",
-            note: "9 responses",
-            total: 9,
-            items: [
-              { label: "22–30", value: 6 },
-              { label: "31–40", value: 2 },
-              { label: "18–21", value: 1 },
-            ],
-            alt: "Pie chart of participant ages from 9 responses: 66.7 percent were 22 to 30, 22.2 percent were 31 to 40, and 11.1 percent were 18 to 21.",
-          },
-          {
-            kind: "rows",
-            title: "Where are you located?",
-            note: "9 responses, closest major city",
-            total: 9,
-            items: [
-              { label: "Greater Seattle Area", value: 6, accent: true },
-              { label: "Los Angeles", value: 1 },
-              { label: "Manhattan", value: 1 },
-              { label: "Scottsdale, AZ", value: 1 },
-            ],
-            alt: "Bar chart of participant locations from 9 responses: 6 in the Greater Seattle Area (Seattle, the U District, and Bothell), and 1 each in Los Angeles, Manhattan, and Scottsdale, Arizona.",
-          },
-          {
-            kind: "columns",
-            title: "How confident are you using the Uber app?",
-            note: "9 responses. Scale: 0 = I cannot use the Uber app at all, 5 = Expert user",
-            total: 9,
-            items: [
-              { label: "1", value: 0 },
-              { label: "2", value: 0 },
-              { label: "3", value: 1 },
-              { label: "4", value: 5, accent: true },
-              { label: "5", value: 3 },
-            ],
-            alt: "Bar chart of confidence using the Uber app on a 1 to 5 scale from 9 responses: none rated 1 or 2, one rated 3, five rated 4 (55.6 percent), and three rated 5.",
-          },
-          {
-            kind: "rows",
-            title: "What kind of areas do you typically use Uber in?",
-            note: "9 responses",
-            total: 9,
-            items: [
-              { label: "Urban", value: 9, accent: true },
-              { label: "Suburban", value: 2 },
-              { label: "Rural", value: 0 },
-            ],
-            alt: "Bar chart of the areas participants typically use Uber in, from 9 responses: all 9 urban, 2 suburban, and none rural. Participants could pick more than one.",
-          },
-          {
-            kind: "pie",
-            title: "Rides with Uber in the past month",
-            note: "Screening survey, 9 responses",
-            total: 9,
-            items: [
-              { label: "1–3 rides", value: 5 },
-              { label: "4–6 rides", value: 3 },
-              { label: "7 or more", value: 1 },
-            ],
-            alt: "Pie chart of rides taken with Uber in the past month from 9 screening survey responses: 55.6 percent took 1 to 3 rides, 33.3 percent took 4 to 6, and 11.1 percent took 7 or more.",
-          },
-          {
-            kind: "pie",
-            title: "A confusing or difficult pickup in the past 3 months?",
-            note: "9 responses",
-            total: 9,
-            items: [
-              { label: "Yes", value: 7 },
-              { label: "No", value: 2 },
-            ],
-            alt: "Pie chart of whether participants had a confusing or difficult pickup in the past three months from 9 responses: 7 said yes (77.8 percent) and 2 said no (22.2 percent).",
-          },
-        ],
-      },
-      {
-        heading: "Interaction map",
-        title: "Mapping the pickup flow",
-        paras: [
-          "Before the study, I mapped every screen a rider sees between entering a destination and getting in the car. It showed us where the app gives pickup guidance, and so where to look for breakdowns.",
-        ],
-        figure: {
-          src: "/images/uber/interaction-map-preview.jpg",
-          alt: "Interaction map of the Uber pickup experience: entering a pickup and destination, choosing a ride, confirming the pickup spot, requesting the ride, waiting while the driver approaches, and the driver arriving, with the notification and safety pop-ups.",
-          caption: "",
-          width: 1327,
-          height: 1800,
-          pan: { src: "/images/uber/interaction-map.jpg", width: 3835, height: 5200 },
-        },
-      },
-      {
-        heading: "Findings",
-        title: "5 findings across 3 stages of the pickup",
-        paras: [
-          "The study surfaced more findings than fit here. These five are the ones I chose to highlight because they impacted trust and safety the most.",
-          "Each finding was assigned a severity rating based on its impact on the user experience. Anything that could put a rider at risk is rated high, so only one finding earns that rating; two made the pickup harder to complete and two were frustrating but did not get in the way.",
-        ],
-        scale: [
-          { level: "Low", text: "Frustrating, but not task inhibiting" },
-          { level: "Medium", text: "Task inhibiting, but still completed with detours or delays" },
-          { level: "High", text: "Safety related: could put the rider at risk" },
-        ],
-        outline: [
-          {
-            title: "Setup: Riders lose trust",
-            findings: [
-              {
-                title: "Pickup suggestions erode trust, so riders rely on instinct",
-                takeaway: "Suggested spots feel arbitrary, so riders fall back on visible, familiar spots and expect friction.",
-                severity: "Medium",
-                points: [
-                  "Suggested spots feel far away, impractical, or unrelated to what riders expect, and riders didn't see or use the reasoning behind them.",
-                  "Frequent pin changes and automatic location adjustments make riders feel the system overrides their intended spot.",
-                  "So riders trust their own judgment: 5 of 9 adjust their position only when meeting the driver, choose visible or familiar locations, and read road conditions to predict where the driver will arrive.",
-                  "4 of 9 expect hiccups, especially at airports or buildings with multiple entrances.",
-                ],
-                quote: { text: "Usually I would choose to get picked up at the company entrance because the company has a clear sign and a logo, making it easier for the driver.", by: "P4" },
-                clip: {
-                  participant: "P6",
-                  mp4: "/images/uber/pickup-far-clip.mp4",
-                  webm: "/images/uber/pickup-far-clip.webm",
-                  poster: "/images/uber/pickup-far-clip-poster.jpg",
-                  width: 444,
-                  height: 960,
-                  alt: "Screen recording of a rider choosing a pickup spot on a campus map, sped up, with captions quoting the participant. The suggested spots are far from where they are, so they walk, check other suggestions, still find them far away, and finally pick one.",
-                  maxWidth: 200,
-                },
-                recs: [
-                  "Explain why a spot was suggested, such as safety or traffic flow, and suggest spots where a car can actually stop.",
-                  "Avoid unexpected pin changes and give riders transparent control over the pickup spot.",
-                  "Help riders find clearer pickup spots: highlight visible landmarks and surface spots with many successful pickups.",
-                  "Give clear feedback on distance and alignment between rider and driver.",
-                ],
-              },
-            ],
-          },
-          {
-            title: "Navigation: The map falls short",
-            findings: [
-              {
-                title: "The map is perceived as unreliable",
-                takeaway: "Orientation is confusing and details are lacking, which leads to uncertainty and mistrust.",
-                severity: "Low",
-                points: [
-                  "6 of 9 participants expressed frustration, yet average satisfaction on the questionnaire was about 4 out of 5. **Frustration isn't the same as dissatisfaction.**",
-                  "The app only offers walking directions, and riders didn't follow the suggested path when it wasn't the quickest.",
-                ],
-                quote: {
-                  text: "The map itself doesn't rotate, so the orientation can sometimes be confusing. The arrow that shows direction can also be inaccurate, especially in areas with many buildings.",
-                  by: "P5",
-                },
-                clip: {
-                  participant: "P7",
-                  mp4: "/images/uber/walking-path-clip.mp4",
-                  webm: "/images/uber/walking-path-clip.webm",
-                  poster: "/images/uber/walking-path-clip-poster.jpg",
-                  width: 444,
-                  height: 960,
-                  alt: "Screen recording of a rider waiting for their driver, sped up to 15 seconds. The map shows a suggested walking path to the pickup point, but the rider doesn't follow it. Caption: Participant does not consider or follow suggested walking path.",
-                  maxWidth: 200,
-                },
-                recs: [
-                  "Add more detailed visuals, like satellite view, street view, and sidewalks.",
-                  "Introduce location selection for multi-level structures.",
-                  "Have a course of action to re-establish trust and safety when paths aren't followed.",
-                ],
-              },
-              {
-                title: "Side of the road is critical",
-                takeaway: "The app doesn't say which side of the road to wait on, which raises a safety concern.",
-                severity: "High",
-                clip: {
-                  participant: "P5",
-                  mp4: "/images/uber/pickup-side-clip.mp4",
-                  webm: "/images/uber/pickup-side-clip.webm",
-                  poster: "/images/uber/pickup-side-clip-poster.jpg",
-                  width: 444,
-                  height: 960,
-                  alt: "Screen recordings of two Uber pickups, sped up, with captions quoting the participant. In the first, the participant explains that drivers are often confused about which side of a busy street to pick them up on. In the second, the driver arrives, the participant isn't sure which side he will wait on, texts him that they are on the other side of the street, and the driver eventually comes to them.",
-                  maxWidth: 200,
-                },
-                points: [
-                  "Riders are confused about where to stand, which leads to unsafe street-crossing behavior and traffic problems.",
-                  "4 of 9 participants experienced this in the study, and more said in the interview that it comes up often. One of the two lowest trust ratings in the questionnaire traced back to it.",
-                ],
-                quote: { text: "I often don't know which direction the car will approach from, so I'm not sure which side of the road I should stand on.", by: "P6" },
-                recs: [
-                  "Add explicit street-side guidance to the pickup map.",
-                  "Ensure driver is approaching the same side the rider is on prior to driver arrival",
-                ],
-              },
-            ],
-          },
-          {
-            title: "Pickup: Waiting under pressure",
-            findings: [
-              {
-                title: "Drivers don't stop where the pin is",
-                takeaway: "Drivers often don't stop at the pin the rider chose, so pickup reliability feels inconsistent.",
-                severity: "Medium",
-                clip: {
-                  participant: "P1",
-                  mp4: "/images/uber/gps-clip.mp4",
-                  webm: "/images/uber/gps-clip.webm",
-                  poster: "/images/uber/gps-clip-poster.jpg",
-                  width: 444,
-                  height: 960,
-                  alt: "Screen recording of a rider's Uber app during a pickup, sped up 2.5 times. The map shows the driver stopped at a red light while the app says the driver has arrived, then driving to the pickup point, then parking on the side of the road. Captions quote the participant describing each moment.",
-                  maxWidth: 200,
-                },
-                points: [
-                  "5 of 9 participants said the GPS wasn't followed: the driver didn't arrive at the pickup point the rider selected, which caused confusion. The app even marked a driver as arrived at a red light, before the real spot.",
-                  "Where drivers stop is shaped by traffic and parking availability, and drivers vary in navigation and communication skills, so pickup reliability feels inconsistent.",
-                ],
-
-                recs: [
-                  "Recalibrate GPS accuracy, detect true pickup proximity more reliably, and clearly communicate how accurate it is.",
-                  "Clarify the exact pickup location (entrance, level, and side of the street) and give drivers clearer guidance on where to stop.",
-                ],
-              },
-              {
-                title: "Time pressure and fee uncertainty",
-                takeaway: "Countdown timers and unclear fee rules make riders feel rushed and anxious about cancelling.",
-                severity: "Low",
-                points: [
-                  "Countdown timers made riders feel rushed even when the driver was still some distance away, and the ETA doesn't reflect real pickup conditions. One of the two lowest trust ratings traced back to time pressure from an off-pin pickup.",
-                  "Cancellation fees follow defined rules, but calculation is not apparent in the UI. Riders want to know exactly when a fee starts before they decide to cancel.",
-                ],
-                evidence: {
-                  src: "/images/uber/cancellation-policy.png",
-                  alt: "Uber's cancellation fee policy. Shared, Economy, and Premium rides each have different cancellation windows. For Economy rides, a fee applies if you cancel more than 2 minutes after your request is accepted. The policy also says fees vary by location and may increase depending on how busy it is.",
-                  caption: "Uber's cancellation fee policy: the rules depend on ride type, location, and demand. Highlights added.",
-                  source: { label: "Uber Help Page", href: "https://help.uber.com/riders/article/review-cancellation-fee?nodeId=6bec690f-ee35-40ba-96ee-c38a8ae796e0" },
-                  width: 1576,
-                  height: 1052,
-                  marks: [
-                    { x: 708, y: 200, w: 150, h: 38 },
-                    { x: 296, y: 728, w: 244, h: 38 },
-                    { x: 1010, y: 728, w: 140, h: 38 },
-                  ],
-                },
-                quote: {
-                  text: "The cancellation fee feels a bit unclear. I might want to cancel, but I don't know exactly when the fee starts, so I prefer to have more information about that.",
-                  by: "P6",
-                },
-                recs: [
-                  "Design to reduce the pressure from countdown timers, and make the ETA reflect real pickup conditions.",
-                  "Show when cancellation fees apply, explain why they vary, and provide a clear fee breakdown.",
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        heading: "Deliverables",
-        title: "Findings passed to Uber Maps team",
-        paras: [
-          "We worked with Uber's Rendezvous team throughout the study, and presented our results to them at the end: the five major findings, the severity of each, and our recommendations.",
-          "The rendezvous team then passed our findings and recommendations on to the Maps team, who will assess them further and decide which to take forward for potential implementation.",
-        ],
-      },
-      {
-        heading: "Reflection and next steps",
-        title: "Three limits of this study point to what a follow-up should cover",
-        numbered: true,
-        cards: [
-          {
-            title: "Sample diversity",
-            text: "Most participants were 22 to 30 and based mainly in Seattle, which limits the range of rider experiences. A future study should recruit across broader age groups and geographies.",
-          },
-          {
-            title: "Real-time rider-driver interaction",
-            text: "Driver behavior shaped pickup outcomes, but we mostly captured the rider's side. A future study should observe both rider and driver to see where coordination breaks down.",
-          },
-          {
-            title: "Environmental context",
-            text: "Map mistrust and side-of-road confusion depended on the physical setting. A future study should capture street layout, building levels, and pickup infrastructure.",
           },
         ],
       },

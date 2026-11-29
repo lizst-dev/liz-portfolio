@@ -1,44 +1,32 @@
 import type { Metadata } from "next";
-import { Newsreader, Source_Sans_3, Unbounded } from "next/font/google";
-import { CursorLabel } from "./components/CursorLabel";
+import { Inconsolata, Karla } from "next/font/google";
 import "./globals.css";
 
-// Newsreader: all headings (editorial serif).
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+// Karla: headings (brand guide).
+const karla = Karla({
+  variable: "--font-karla",
   subsets: ["latin"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
-// Unbounded: the name only (hero and nav pill).
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Inconsolata: everything people read (brand guide).
+const inconsolata = Inconsolata({
+  variable: "--font-inconsolata",
   subsets: ["latin"],
-  weight: "600",
-  display: "swap",
-});
-
-// Source Sans 3: body and UI text.
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Liz Stolnicki — UX & product designer",
   description:
-    "Portfolio of Liz Stolnicki, a technical UX designer for complex systems. Selected work: Blue Origin, Commit2Fit, Uber.",
+    "Portfolio of Liz Stolnicki, a holistic UX & product designer. Selected work: Blue Origin, Commit2Fit, Uber.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${unbounded.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`}>
       <body>
         {children}
-        <CursorLabel />
       </body>
     </html>
   );

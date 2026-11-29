@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/* Design tokens — "Watercolor" design system, Lavender Field palette (see DESIGN.md). */
+@theme {
+  --color-sand: #f7e3d8;
+  --color-page: #fff9f4;
+  --color-fade: #fcefe7;
+  --color-dusk: #8a5fa0;
+  --color-plum: #61457f;
+  --color-teal: #75549a;
+  /* Primary violet (7.1:1 on the page). The token names are historical: teal now means violet. */
+  --color-teal-deep: #61457f;
+  --color-coral: #e59ab4;
+  /* Accent rose: small highlights. 4.6:1 on the page. */
+  --color-accent: #b0527a;
+  --color-deep: #2d2330;
+  /* The name: dark plum. 12.7:1 on cream; 3:1+ (large text) over the hero sky where the name sits. */
+  --color-name: #3b2a4a;
+  --color-card: #fcefe7;
+  --color-muted: #6c5b62;
+
+  /* Headings: Cormorant Garamond SemiBold. */
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  /* Display: Unbounded SemiBold, used for the name only (hero and nav pill). */
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-body: var(--font-mulish), system-ui, sans-serif;
+  --color-line: #ead9cd;
+  /* Marker bar under **bold** words on pages that opt in (see .hilite-bold below). */
+  --color-highlight: #dbddff;
+
+  --shadow-nav: 0 2px 6px rgb(60 35 45 / 0.15);
+  --shadow-card: 0 1px 1px rgb(60 35 45 / 0.08), 0 4px 6px rgb(60 35 45 / 0.08);
+
+  /* One type scale for headings (body stays 18px, small text 15px). */
+  --text-display: clamp(36px, 5vw, 60px);
+  --text-display--line-height: 1.05;
+  --text-h2: clamp(32px, 4vw, 44px);
+  --text-h2--line-height: 1.08;
+  --text-h3: clamp(28px, 3.2vw, 38px);
+  --text-h3--line-height: 1.1;
+  --text-h4: clamp(20px, 2.4vw, 26px);
+  --text-h4--line-height: 1.15;
+  /* One shadow for every card surface. */
+  --shadow-surface: 0 8px 24px rgb(120 60 70 / 0.12);
+
+  --radius-control: 8px;
+  --radius-card: 16px;
+
+  --container-page: 1200px;
+}
+
+/* Hero scale unit: tracks the smaller of viewport width and height, so the name and the
+   hero card keep the same proportions on short laptop screens as on tall ones. */
+:root {
+  --hu: min(1vw, 1.75svh);
+}
+
+/* Cormorant's default old-style numerals make "Commit2Fit" read as "Commitz Fit"; use lining numerals in every serif text. */
+.font-serif,
+h1, h2, h3 {
+  font-variant-numeric: lining-nums;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+/* Watercolor wash: soft washes of the hero's lavender, blush, peach and gold run down the whole page,
+   over a faint paper grain. The tile is 230vw tall and its edges are flat cream, so it repeats without a seam
+   and joins the hero's fade into --color-page. */
+body {
+  background-color: var(--color-page);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0 0.36 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  color: var(--color-deep);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 3px;
+}
+.on-dusk :focus-visible {
+  outline-color: var(--color-sand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* Scroll-driven motion: progressive enhancement. Content is fully visible where unsupported. */
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes grow-x {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes bar-v {
+  from { transform: scaleY(0); }
+}
+@keyframes bar-h {
+  from { transform: scaleX(0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 40%;
+    }
+    .chart-bar-v {
+      transform-origin: bottom;
+      animation: bar-v linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .chart-bar-h {
+      transform-origin: left;
+      animation: bar-h linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .read-progress {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Striped edge: bars in the image's own color that thin out and lighten downward, so the image seems to dissolve into the page (like the reference). Sits at the top of the content sheet. */
+.stripe-edge {
+  height: 30px;
+  background-image: linear-gradient(to bottom, rgb(var(--stripe-rgb, 121 139 152) / 0.55) 0px 4px, transparent 4px 7px, rgb(var(--stripe-rgb, 121 139 152) / 0.42) 7px 10px, transparent 10px 14px, rgb(var(--stripe-rgb, 121 139 152) / 0.3) 14px 16px, transparent 16px 21px, rgb(var(--stripe-rgb, 121 139 152) / 0.2) 21px 23px, transparent 23px 29px, rgb(var(--stripe-rgb, 121 139 152) / 0.12) 29px 30px);
+}
+@media (min-width: 768px) {
+  /* Match the image's faded left edge. */
+  .stripe-edge {
+    -webkit-mask-image: linear-gradient(to right, transparent 10%, black 30%);
+    mask-image: linear-gradient(to right, transparent 10%, black 30%);
+  }
+}
+
+/* The hero card wraps its content (no wider than it has to be) and stays on the left edge, whichever scene is showing. */
+.hero-card-wrap {
+  container-type: inline-size;
+  /* The wrap covers the whole hero, so it must let clicks through to the toggle underneath. */
+  pointer-events: none;
+}
+.hero-card-wrap > * {
+  pointer-events: auto;
+}
+
+/* The Uber case study uses Uber's Base look: black and white, with Base's blue, green, amber and red as the only color.
+   Scoped to [data-theme="base"], which only that page sets, so no other page changes. */
+[data-theme="base"] {
+  --color-teal: #000;
+  --color-teal-deep: #000;
+  --color-coral: #000;
+  --chart-1: #000;
+  --chart-accent: #276ef1;
+  --chart-3: #afafaf;
+  --chart-4: #e2e2e2;
+  --chart-5: #6b6b6b;
+  --crit-1: #000;
+  --crit-2: #000;
+  --crit-3: #000;
+  --crit-4: #000;
+  --sev-low: #bfe3d0;
+  --sev-med: #ffd98a;
+  --sev-high: #f4a69b;
+  --bubble-from: #eee;
+  --bubble-to: #eee;
+  --bubble-text: #000;
+}
+/* The nav looks the same on every page: keep its coral Contact button out of the black recolor. */
+[data-theme="base"] header {
+  --color-coral: #e59ab4;
+}
+[data-theme="base"] .bubble {
+  box-shadow: none;
+}
+/* Buttons keep the site's own teal and coral, not the black recolor. */
+[data-theme="base"] .site-btn {
+  --color-teal-deep: #61457f;
+  --color-coral: #e59ab4;
+}
+/* Round controls become Base's solid black buttons. */
+[data-theme="base"] [data-ctl] {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+[data-theme="base"] button[data-ctl]:hover:not(:disabled) {
+  background: #333;
+}
+
+/* Base cards are flat: a 1px light-gray outline, solid white, a smaller radius, and no shadow or blur. */
+[data-theme="base"] {
+  --shadow-card: none;
+  --shadow-surface: none;
+  --radius-card: 8px;
+  /* Base is black and white: cards are plain white with a light grey line, not the warm cream used elsewhere. */
+  --color-card: #fff;
+  --color-line: #e2e2e2;
+}
+[data-theme="base"] .backdrop-blur-xl {
+  background-color: #fff;
+  border-color: #e2e2e2;
+  backdrop-filter: none;
+}
+[data-theme="base"] .rounded-card.border-line {
+  border-color: #e2e2e2;
+}
+[data-theme="base"] .shadow-card {
+  --tw-shadow: 0 0 #0000;
+  box-shadow: none;
+}
+
+/* The Uber page's details card: a flat gray panel with small monospace labels and airy lines. */
+[data-theme="base"] .meta-card {
+  background-color: #f3f3f2;
+  border-color: transparent;
+  border-radius: 24px;
+  row-gap: 1.75rem;
+}
+[data-theme="base"] .meta-card dt {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #5d5a54;
+  margin-bottom: 0.4rem;
+}
+[data-theme="base"] .meta-card dd {
+  font-size: 19px;
+  line-height: 1.55;
+  color: #3a3935;
+}
+/* The last row (Context) runs the full width of the card so its text stays on one line. */
+@media (min-width: 640px) {
+  [data-theme="base"] .meta-card > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Pages that opt in (project.highlightBold): **bold** words also get a marker bar across the lower half of the text. */
+.hilite-bold strong {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-highlight);
+  text-decoration-thickness: 0.55em;
+  text-underline-offset: -0.3em;
+  text-decoration-skip-ink: none;
+}
+
+/* Text-message bubbles (the questionnaire exchange): sized to their text, with a short pop-in. */
+.chat-bubble {
+  position: relative;
+  width: fit-content;
+  border-radius: 22px;
+  padding: 0.55rem 1.1rem;
+  font-size: 18px;
+  line-height: 1.35;
+  background: linear-gradient(180deg, var(--bubble-from, #d4d8fa), var(--bubble-to, #bfc6f4));
+  color: var(--bubble-text, #1d2f55);
+  box-shadow: 0 8px 18px -8px rgba(35, 60, 101, 0.4), 0 2px 4px rgba(35, 60, 101, 0.1);
+}
+.chat-bubble--me {
+  justify-self: end;
+  background: var(--color-teal-deep);
+  color: #fff;
+}
+[data-theme="base"] .chat-bubble {
+  box-shadow: none;
+}
+.chat-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.chat-out {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+  animation: typing-bounce 1s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-4px); opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; }
+  .chat-in, .chat-out { transition: none; }
+}
+
+/* Tags: small, quiet outline pills with normal capitalization. Status tags add a tone color (STATUS_TONE in page.tsx). */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border: 1px solid color-mix(in srgb, var(--color-deep) 24%, transparent);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  color: var(--color-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Nav links: a painted stroke grows under the label on hover. */
+.nav-link {
+  background: linear-gradient(90deg, var(--color-coral), #cfc3ea) no-repeat 0 94% / 0 7px;
+  transition: background-size 0.3s ease;
+  border-radius: 3px;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-size: 100% 7px;
+}
+
+/* Nav text: a faint cream glow on light pages. Over a dark header the nav turns light (set by NavAutoHide). */
+#site-header nav {
+  text-shadow: 0 0 9px rgb(255 249 244 / 0.7);
+}
+#site-header[data-light="true"] {
+  --color-deep: #fffdf9;
+  --color-name: #fffdf9;
+}
+#site-header[data-light="true"] nav {
+  text-shadow: none;
+}
+#site-header[data-light="true"] nav a[href="/#contact"]:hover {
+  color: #2d2330;
+}
+
+/* Paper strip behind the nav: only once scrolled, and never over a dark header (where the nav is light). */
+.nav-paper {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+#site-header[data-scrolled="true"]:not([data-light="true"]) .nav-paper {
+  opacity: 1;
+}
+
+/* Plain mode: the browser's own default look. `.plain` resets itself to the browser's initial values and every element
+   inside it reverts to the user-agent stylesheet, so none of the site's colors, fonts, spacing or layout apply.
+   Used by the home page, the nav and the footer while the site is rebuilt from a bare base. */
+.plain {
+  all: initial;
+  display: block;
+}
+.plain * {
+  all: revert;
+}
+body:has(.plain-page) {
+  background: initial;
+  color: initial;
+}
+
+/* The project cards: the only styling on the plain home page. A thin grey box with some padding, the picture across
+   the top, everything else left at the browser's defaults. The `.plain .x` selectors outrank the `.plain *` reset. */
+.plain .project-list {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+  margin: 16px 0 32px;
+}
+.plain .project-card {
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+}
+.plain .project-card img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 320px;
+  height: auto;
+  margin-bottom: 12px;
+}

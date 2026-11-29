@@ -1,0 +1,18 @@
+export const EMAIL = "overbeekliz21@gmail.com";
+export const LINKEDIN = "https://www.linkedin.com/in/liz-stolnicki";
+export const RESUME =
+  "https://drive.google.com/file/d/1WTAm_59H0iy00Cv6AezFGSpuU0OEwf8D/view?usp=sharing";
+
+export const glass = "rounded-card border border-white/80 bg-white/65 shadow-card backdrop-blur-xl";
+
+// Hand-drawn buttons: a wobbly ink outline, no fill until hover, no shadow. Headings font for the label.
+export const btn =
+  "site-btn inline-flex min-h-11 items-center justify-center rounded-[255px_18px_225px_18px/18px_225px_18px_255px] border-[1.5px] border-deep px-6 font-serif text-[21px] font-bold transition-[translate,scale,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 active:translate-y-px active:scale-[0.97] active:duration-75";
+export const btnPrimary = `${btn} bg-transparent hover:bg-[rgb(207_195_234/0.6)]`;
+export const btnSecondary = `${btn} bg-[rgb(243_207_220/0.7)] hover:bg-[rgb(207_195_234/0.7)]`;
+
+// Quiet outline tags (see .tag in globals.css).
+export const pill = "tag";
+
+// One card surface for every card on the home and About pages: cream stock, thin warm border, one radius, one soft shadow.
+export const surface = "rounded-card border border-line bg-card shadow-surface";

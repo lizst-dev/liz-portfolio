@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Mulish, Unbounded } from "next/font/google";
+import "./globals.css";
+
+// Cormorant Garamond: all headings (calligraphic serif). Its small x-height needs larger sizes than the old heading font.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Unbounded: the name only (hero and nav pill).
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: "600",
+  display: "swap",
+});
+
+// Mulish: body and UI text.
+const mulish = Mulish({
+  variable: "--font-mulish",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Liz Stolnicki — UX & product designer",
+  description:
+    "Portfolio of Liz Stolnicki, a technical UX designer for complex systems. Selected work: Blue Origin, Commit2Fit, Uber.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${cormorant.variable} ${unbounded.variable} ${mulish.variable}`}>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}

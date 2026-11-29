@@ -1,0 +1,30 @@
+/** Decorative watercolor washes cropped from the two hero paintings, scattered down the page behind the content.
+ *  They multiply into the cream page so the paper color drops out and only the paint remains. */
+const BLOOMS: { src: string; className: string }[] = [
+  { src: "cloud-d", className: "top-[25%] -left-[8vw] w-[68vw] opacity-100" },
+  { src: "cloud-a", className: "top-[40%] -right-[8vw] w-[72vw] opacity-100" },
+  { src: "cloud-b", className: "top-[52%] -left-[8vw] w-[76vw] opacity-100" },
+  { src: "cloud-c", className: "top-[65%] -right-[6vw] w-[80vw] opacity-100" },
+  { src: "cloud-d", className: "top-[79%] -left-[4vw] w-[64vw] opacity-100" },
+];
+
+const FEATHER = "radial-gradient(ellipse at center, #000 38%, transparent 72%)";
+
+/** `className` can tone the whole layer down on short pages, where the blooms sit closer to the text. */
+export function PaintBlooms({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}>
+      {BLOOMS.map((b, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={i}
+          src={`/images/blooms/${b.src}.jpg`}
+          alt=""
+          loading="lazy"
+          className={`absolute h-auto mix-blend-multiply ${b.className}`}
+          style={{ maskImage: FEATHER, WebkitMaskImage: FEATHER }}
+        />
+      ))}
+    </div>
+  );
+}
