@@ -17,3 +17,10 @@ export const pill = "tag";
 
 // One card surface for every card on the home and About pages: a flat pale sage block with large rounded corners.
 export const surface = "rounded-card bg-card";
+
+/** One palette color per project status, each with text that passes WCAG AA on it. */
+export const STATUS_TONE = {
+  green: "bg-sage text-deep", // Shipped
+  purple: "bg-accent text-white", // Research
+  blue: "bg-coral text-deep", // Concept
+} as const;

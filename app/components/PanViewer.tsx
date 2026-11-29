@@ -62,11 +62,11 @@ export function PanViewer({
             className="absolute left-0 top-0 select-none bg-white"
           />
         </div>
-        <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-bold text-deep/70 shadow-md">
+        <p className="pointer-events-none absolute inset-x-3 bottom-3 mx-auto w-fit text-balance rounded-2xl bg-white/90 text-center px-4 py-1.5 text-[13px] font-bold text-deep/70 shadow-md">
           Drag to pan · pinch or Ctrl/Cmd + scroll to zoom · click to expand
         </p>
       </div>
-      <div data-ctl className="mt-3 flex items-center justify-end gap-2">
+      <div className="mt-3 flex items-center justify-end gap-2">
           <button type="button" aria-label="Zoom out" className={btn} onClick={() => zoom(1 / 1.3)}>−</button>
           <button type="button" aria-label="Zoom in" className={btn} onClick={() => zoom(1.3)}>+</button>
           <button type="button" aria-label="Fit to window" className={`${btn} w-auto px-3 text-[14px]`} onClick={reset}>Fit</button>

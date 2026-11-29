@@ -1,10 +1,10 @@
 /**
- * The sticker peel: one corner folds back along a straight crease, showing the pale backing, while the sticker lifts
- * off the page. Putting it down runs the other way, from lifted to pressed flat. Plain DOM work, so nothing re-renders
+ * The sticker peel: picking a sticker up folds one corner back a little along a straight crease, showing the pale
+ * backing; putting it down lays the corner flat again. Nothing else moves. Plain DOM work, so nothing re-renders
  * while it moves.
  */
 
-/** The elements a peel paints: the whole sticker button, the box holding the art, the printed face and the backing flap. */
+/** The elements a peel paints: the whole sticker, the box holding the art, the printed face and the backing flap. */
 export type PeelParts = { button: HTMLElement; art: HTMLElement; face: HTMLElement; flap: HTMLElement };
 /** The corner being peeled: 0 or 1 across (left, right) and 0 or 1 down (top, bottom). */
 export type Corner = [0 | 1, 0 | 1];
@@ -32,7 +32,7 @@ function cut(points: Point[], side: (p: Point) => number) {
 const polygon = (points: Point[]) =>
   points.length < 3 ? "polygon(0 0, 0 0, 0 0)" : `polygon(${points.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})`;
 
-export function paintPeel({ button, art, face, flap }: PeelParts, corner: Corner, { fold, lift }: Pose, squash = 1) {
+export function paintPeel({ button, art, face, flap }: PeelParts, corner: Corner, { fold, lift }: Pose) {
   const w = art.offsetWidth;
   const h = art.offsetHeight;
   if (fold <= 0.002) {
@@ -59,48 +59,32 @@ export function paintPeel({ button, art, face, flap }: PeelParts, corner: Corner
     const angle = (Math.atan2(d[0], -d[1]) * 180) / Math.PI;
     flap.style.background = `linear-gradient(${angle}deg, #dfe3de ${at - 45}%, #ffffff ${at - 16}%, #f1f3f0 ${at - 7}%, #b9c0b8 ${at}%)`;
   }
-  if (fold <= 0.002 && lift <= 0.002 && squash === 1) {
+  if (fold <= 0.002 && lift <= 0.002) {
     // Flat again: hand the look back to the stylesheet
-    button.style.scale = "";
     button.style.filter = "";
     button.style.transition = "";
   } else {
+    // Only the shadow deepens while the sticker is off the page; its size stays the same
     button.style.transition = "none";
-    button.style.scale = String((1 + 0.14 * lift) * squash);
-    button.style.filter = `drop-shadow(0 ${1 + 3 * lift}px ${1 + 2 * lift}px rgb(3 40 64 / 0.24)) drop-shadow(0 ${7 + 17 * lift}px ${10 + 14 * lift}px rgb(3 40 64 / ${0.16 + 0.1 * lift}))`;
+    button.style.filter = `drop-shadow(0 ${1 + lift}px ${1 + lift}px rgb(3 40 64 / 0.26)) drop-shadow(0 ${7 + 5 * lift}px ${10 + 4 * lift}px rgb(3 40 64 / ${0.16 + 0.04 * lift}))`;
   }
 }
 
 const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-/** How far through the stretch from `from` to `to` the whole animation is, eased. */
-const span = (k: number, from: number, to: number) => ease(Math.min(1, Math.max(0, (k - from) / (to - from))));
 
-/** The curl a held sticker keeps, so it still reads as loose. */
+/** The small curl a held sticker keeps, so it reads as loose. */
 const HELD: Pose = { fold: 0.14, lift: 1 };
 const FLAT: Pose = { fold: 0, lift: 0 };
-/** How far the corner rolls back at most: far enough to read as peeling, with some of the picture still showing. */
-const PEAK = 0.4;
 
-/** Peeling up: the corner rolls well back, then the sticker comes free and floats with a small curl left in it. */
-export const pickUp = (start: Pose) => ({
-  ms: 460,
-  at: (k: number) => ({
-    fold: k < 0.65 ? mix(start.fold, PEAK, span(k, 0, 0.65)) : mix(PEAK, HELD.fold, span(k, 0.65, 1)),
-    lift: mix(start.lift, HELD.lift, ease(k)),
-    squash: 1,
-  }),
+/** Eases from however the sticker is posed now to the target pose. */
+const toward = (target: Pose) => (start: Pose) => ({
+  ms: 200,
+  at: (k: number) => ({ fold: mix(start.fold, target.fold, ease(k)), lift: mix(start.lift, target.lift, ease(k)) }),
 });
 
-/** Pressing down, the reverse: the far edge lands first while the corner is still up, then it is smoothed flat. */
-export const pressDown = (start: Pose) => ({
-  ms: 520,
-  at: (k: number) => ({
-    fold: k < 0.32 ? mix(start.fold, PEAK, span(k, 0, 0.32)) : mix(PEAK, FLAT.fold, span(k, 0.32, 0.9)),
-    lift: mix(start.lift, FLAT.lift, span(k, 0, 0.85)),
-    // A last little push into the page
-    squash: k > 0.82 ? 1 - 0.045 * Math.sin((Math.PI * (k - 0.82)) / 0.18) : 1,
-  }),
-});
+/** Picking up peels the corner back a little; putting down lays it flat. */
+export const pickUp = toward(HELD);
+export const pressDown = toward(FLAT);
 
-export const POSES = { held: HELD, flat: FLAT };
+export const POSES = { flat: FLAT };

@@ -11,7 +11,12 @@ const sceneModule = typeof window !== "undefined" ? import("./printerScene") : n
  * The 3D scene starts mid-action (no opening fade), pauses when scrolled out of view or the tab is hidden, and shows
  * a still frame of the finished part for visitors who prefer reduced motion (or if WebGL isn't available).
  */
-export function PrinterHero({ label, className = "" }: { label: string; className?: string }) {
+export function PrinterHero({ label, className = "", compact = false }: {
+  label: string;
+  className?: string;
+  /** A small window rather than a page header: a finer frame and a lighter vignette. */
+  compact?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -75,7 +80,9 @@ export function PrinterHero({ label, className = "" }: { label: string; classNam
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20"
         style={{
-          boxShadow: "inset 0 0 0 4px #15171a, inset 0 0 0 6px #2a2d32, inset 0 0 120px 24px rgba(0,0,0,.7)",
+          boxShadow: compact
+            ? "inset 0 0 0 3px #15171a, inset 0 0 0 4px #2a2d32, inset 0 0 44px 6px rgba(0,0,0,.6)"
+            : "inset 0 0 0 4px #15171a, inset 0 0 0 6px #2a2d32, inset 0 0 120px 24px rgba(0,0,0,.7)",
           background: "linear-gradient(115deg,transparent 38%,rgba(255,255,255,.035) 45%,transparent 52%), radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.35) 100%)",
         }}
       />

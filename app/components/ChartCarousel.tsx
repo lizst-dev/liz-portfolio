@@ -6,7 +6,7 @@ import { Children, useCallback, useEffect, useRef, useState, type ReactNode } fr
  * A row of cards that scrolls sideways, two at a time on wide screens and one on narrow ones.
  * Arrows page through it; it also scrolls by swipe, trackpad, or the arrow keys once focused.
  */
-export function ChartCarousel({ children, label }: { children: ReactNode; label: string }) {
+export function ChartCarousel({ children, label, wide }: { children: ReactNode; label: string; wide?: boolean[] }) {
   const ref = useRef<HTMLUListElement>(null);
   const items = Children.toArray(children);
   const [view, setView] = useState({ atStart: true, atEnd: false, first: 1, last: Math.min(2, items.length) });
@@ -55,11 +55,14 @@ export function ChartCarousel({ children, label }: { children: ReactNode; label:
         ref={ref}
         tabIndex={0}
         aria-label={label}
-        className="-m-3 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth p-3 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+        className="-m-3 flex items-center snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth p-3 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
       >
         {items.map((child, i) => (
-          <li key={i} className="flex min-w-0 shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-40px)*0.3)]">
-            <div className="w-full [&>*]:h-full">{child}</div>
+          <li
+            key={i}
+            className={`flex min-w-0 shrink-0 basis-[85%] snap-start ${wide?.[i] ? "sm:basis-[calc((100%-40px)*0.4)]" : "sm:basis-[calc((100%-40px)*0.3)]"}`}
+          >
+            <div className="w-full">{child}</div>
           </li>
         ))}
       </ul>

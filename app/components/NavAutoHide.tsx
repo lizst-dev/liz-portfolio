@@ -22,9 +22,12 @@ export function NavAutoHide({ hide = true }: { hide?: boolean }) {
     // Once scrolled off the top, the nav gets a flat backing so it never sits bare on top of page text.
     // A busy photo header (marked data-paper-hero) gets the strip from the start.
     const busy = Boolean(document.querySelector("[data-paper-hero]"));
+    // A header with open sky under the nav (data-clear-hero) stays bare until the content scrolls up to the bar.
+    const sky = document.querySelector<HTMLElement>("[data-clear-hero]");
     // The full name also shrinks to the monogram as soon as the page moves (data-shrunk).
     const mark = () => {
-      header.setAttribute("data-scrolled", String(busy || window.scrollY > 60));
+      const bare = sky ? sky.offsetHeight - 70 : 60;
+      header.setAttribute("data-scrolled", String(busy || window.scrollY > bare));
       header.setAttribute("data-shrunk", String(window.scrollY > 24));
     };
     mark();

@@ -140,6 +140,7 @@ export function PanDialog({
   title,
   onPrevious,
   onNext,
+  unit = "section",
 }: {
   open: boolean;
   onClose: () => void;
@@ -152,6 +153,8 @@ export function PanDialog({
   /** When both are given, previous and next buttons appear, to move to the neighbouring image. */
   onPrevious?: () => void;
   onNext?: () => void;
+  /** What those buttons move between, for their screen reader names. */
+  unit?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { stage, view, dragging, reset, zoom, onKey, stageProps } = usePanZoom({ width, height, active: open });
@@ -204,13 +207,13 @@ export function PanDialog({
       </div>
       <div className="absolute left-4 top-4 flex items-center gap-2">
         {many && (
-          <button type="button" aria-label="Previous section" className={wide} onClick={onPrevious}>
+          <button type="button" aria-label={`Previous ${unit}`} className={wide} onClick={onPrevious}>
             <span aria-hidden="true">←</span> Previous
           </button>
         )}
         {title && <p className="rounded-full bg-white/90 px-4 py-2 text-[15px] font-bold shadow-md">{title}</p>}
         {many && (
-          <button type="button" aria-label="Next section" className={wide} onClick={onNext}>
+          <button type="button" aria-label={`Next ${unit}`} className={wide} onClick={onNext}>
             Next <span aria-hidden="true">→</span>
           </button>
         )}

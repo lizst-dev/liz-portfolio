@@ -39,18 +39,18 @@ type Sticker = {
  */
 const STICKERS: Sticker[] = [
   { src: "sketch-uw.png", alt: "University of Washington W", blurb: "Pumped to put my creative skills to work in grad school", width: 363, height: 263, w: 158, wide: [11, 13], narrow: [13, 7], align: ["start", "center"], tilt: -8, tone: "mauve" },
-  { src: "sketch-coffee.png", alt: "Coffee cup", blurb: "On a mission to try all of Seattle's local coffee shops", width: 188, height: 265, w: 98, wide: [24, 23], narrow: [38, 7], align: ["center", "center"], tilt: -7, tone: "coral" },
-  { src: "sketch-volleyball.png", alt: "Volleyball", blurb: "Did you know you're looking at the portfolio of a 2x Lower Rec League CHAMP?", width: 245, height: 245, w: 118, wide: [36.5, 10], narrow: [60, 7], align: ["center", "center"], tilt: 12, tone: "navy" },
-  { src: "sketch-pastry.png", alt: "Chocolate-drizzled pastry", blurb: "Chocolate croissants are the superior pastry", width: 248, height: 163, w: 140, wide: [63.5, 10], narrow: [20, 21], align: ["start", "center"], tilt: 7, tone: "sage" },
+  { src: "sketch-coffee.png", alt: "Coffee cup", blurb: "On a mission to try all of Seattle's local coffee shops", width: 188, height: 264, w: 98, wide: [24, 23], narrow: [38, 7], align: ["center", "center"], tilt: -7, tone: "coral" },
+  { src: "sketch-volleyball.png", alt: "Volleyball", blurb: "Did you know you're looking at the portfolio of a 2x Lower Rec League CHAMP?", width: 245, height: 246, w: 118, wide: [36.5, 10], narrow: [60, 7], align: ["center", "center"], tilt: 12, tone: "navy" },
+  { src: "sketch-pastry.png", alt: "Chocolate-drizzled pastry", blurb: "Chocolate croissants are the superior pastry", width: 248, height: 164, w: 140, wide: [63.5, 10], narrow: [20, 21], align: ["start", "center"], tilt: 7, tone: "sage" },
   { src: "sketch-seahawks.png", alt: "Seattle Seahawks", blurb: "Hot take: Wouldn't be mad if we got a new QB", width: 433, height: 193, w: 200, wide: [76, 23], narrow: [84, 7], align: ["end", "center"], tilt: 7, tone: "navy" },
-  { src: "sketch-michigan.png", alt: "Map of Michigan with a small heart", blurb: "Grew up in Grand Rapids and miss it every day", width: 305, height: 326, w: 125, wide: [89.5, 13], narrow: [60, 92], align: ["end", "center"], tilt: -8, tone: "sage" },
+  { src: "sketch-michigan.png", alt: "Map of Michigan with a small heart", blurb: "Grew up in Grand Rapids and miss it every day", width: 305, height: 325, w: 125, wide: [89.5, 13], narrow: [60, 92], align: ["end", "center"], tilt: -8, tone: "sage" },
   { src: "sketch-milano.png", alt: "Milano Cortina 2026 Winter Olympics", blurb: "I fulfilled a lifelong dream & traveled to Italy to watch the 2026 Winter Olympic Games!", width: 321, height: 358, w: 140, wide: [87.5, 46], narrow: [50, 21], align: ["center", "center"], tilt: -5, tone: "coral" },
   { src: "sketch-seattle.png", alt: "Space Needle and Mount Rainier", blurb: "Moved to Seattle in 2023 and have been loving it", width: 486, height: 307, w: 215, wide: [69.5, 87.5], narrow: [85.5, 93.5], align: ["end", "center"], tilt: -6, tone: "grey" },
-  { src: "sketch-dog.png", alt: "Sleeping dog", blurb: "My puppy, Ori <3", width: 309, height: 161, w: 165, wide: [85.5, 83.5], narrow: [80, 21], align: ["end", "center"], tilt: -6, tone: "mauve" },
+  { src: "sketch-dog.png", alt: "Sleeping dog", blurb: "My puppy, Ori <3", width: 309, height: 163, w: 165, wide: [85.5, 83.5], narrow: [80, 21], align: ["end", "center"], tilt: -6, tone: "mauve" },
   { src: "sketch-ski.png", alt: "Ski racer rounding a gate", blurb: "Fun fact: I learned to ski and downhill race simultaneously...wouldn't recommend if you like your limbs intact", width: 356, height: 292, w: 172, wide: [48, 87], narrow: [81, 79], align: ["end", "center"], tilt: 6, tone: "navy" },
   { src: "sketch-bookshelf.png", alt: "Shelf of books", blurb: "I have read 70 books so far in 2026, it's my coziest activity", width: 305, height: 258, w: 155, wide: [28, 85.5], narrow: [38, 93], align: ["center", "center"], tilt: -5, tone: "coral" },
   { src: "sketch-dayton.png", alt: "University of Dayton Flyers", blurb: "Go Flyers!", width: 388, height: 259, w: 168, wide: [9.5, 85], narrow: [14, 93], align: ["start", "center"], tilt: 9, tone: "grey" },
-  { src: "sketch-mixer.png", alt: "Stand mixer", blurb: "Baking is my favorite side quest hobby", width: 282, height: 294, w: 120, wide: [16.5, 63], narrow: [50, 79], align: ["center", "center"], tilt: 8, tone: "sage" },
+  { src: "sketch-mixer.png", alt: "Stand mixer", blurb: "Baking is my favorite side quest hobby", width: 282, height: 293, w: 120, wide: [16.5, 63], narrow: [50, 79], align: ["center", "center"], tilt: 8, tone: "sage" },
   { src: "sketch-lions.png", alt: "Detroit Lions", blurb: "Still sad over the playoff loss to the Commanders in 2025...", width: 398, height: 310, w: 182, wide: [9, 40], narrow: [18, 79], align: ["start", "center"], tilt: -10, tone: "navy" },
 ];
 
@@ -67,7 +67,7 @@ const WIDE_ALIGN: Record<Align, string> = {
 };
 
 const RESTING = "[filter:drop-shadow(0_1px_1px_rgb(3_40_64/0.28))_drop-shadow(0_7px_10px_rgb(3_40_64/0.16))]";
-const LIFTED = "scale-110 [filter:drop-shadow(0_2px_2px_rgb(3_40_64/0.25))_drop-shadow(0_14px_16px_rgb(3_40_64/0.2))]";
+const LIFTED = "[filter:drop-shadow(0_2px_2px_rgb(3_40_64/0.25))_drop-shadow(0_14px_16px_rgb(3_40_64/0.2))]";
 
 /** Where a visitor has put a sticker down, in percentages of the hero, plus how its blurb should open from there. */
 type Spot = { x: number; y: number; align: Align; up: boolean };
@@ -82,18 +82,21 @@ const SLOP = 4;
 const HOLD_MS = 220;
 const HOLD_SLOP = 8;
 
-type Props = {
-  sticker: Sticker;
-  shown: boolean;
-  moved?: Moved;
-  setOpen: (src: string | null) => void;
-  onLift: (src: string) => void;
-  onDrop: (src: string, layout: "wide" | "narrow", spot: Spot) => void;
-};
+/** Moved stickers stack in the order they were handled, logos and sketches alike; the latest sits on top. */
+let handled = 1;
+const nextOrder = () => Math.min(29, ++handled);
 
-function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }: Props) {
-  const item = useRef<HTMLLIElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
+/**
+ * Lets a sticker be dragged around the hero: it peels a little as it is picked up and lies flat where it is put down.
+ * `holder` is the element that moves, and `onDrop` receives where its middle ended up on screen.
+ */
+function usePeelDrag<H extends HTMLElement>({ tilt, onLift, onDrop }: {
+  tilt: number;
+  onLift: () => void;
+  onDrop: (to: { x: number; y: number; dx: number; dy: number }, holder: H) => void;
+}) {
+  const holder = useRef<H>(null);
+  const button = useRef<HTMLElement | null>(null);
   const art = useRef<HTMLSpanElement>(null);
   const face = useRef<HTMLSpanElement>(null);
   const flap = useRef<HTMLSpanElement>(null);
@@ -104,6 +107,9 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
   const dragged = useRef(false); // swallows the click that follows a drag
   const release = useRef<() => void>(() => {});
   const [held, setHeld] = useState(false);
+  const setButton = useCallback((el: HTMLElement | null) => {
+    button.current = el;
+  }, []);
 
   const parts = useCallback((): PeelParts | null => {
     if (!button.current || !art.current || !face.current || !flap.current) return null;
@@ -128,9 +134,8 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
       const tick = (now: number) => {
         begin ??= now;
         const k = Math.min(1, (now - begin) / ms);
-        const next = at(k);
-        pose.current = next;
-        paintPeel(el, corner.current, next, k < 1 ? next.squash : 1);
+        pose.current = at(k);
+        paintPeel(el, corner.current, pose.current);
         if (k < 1) frame.current = requestAnimationFrame(tick);
       };
       frame.current = requestAnimationFrame(tick);
@@ -142,7 +147,7 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
   useEffect(() => {
     const el = button.current;
     if (!el) return;
-    const still = (e: TouchEvent) => {
+    const still = (e: Event) => {
       if (holding.current) e.preventDefault();
     };
     el.addEventListener("touchmove", still, { passive: false });
@@ -153,11 +158,11 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
     };
   }, []);
 
-  const press = (down: React.PointerEvent<HTMLButtonElement>) => {
+  const press = (down: React.PointerEvent) => {
     if (down.button !== 0 || !down.isPrimary) return;
     release.current();
     dragged.current = false;
-    const li = item.current!;
+    const li = holder.current!;
     const touch = down.pointerType !== "mouse";
     const startX = down.pageX;
     const startY = down.pageY;
@@ -167,6 +172,8 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
     const section = li.closest("section")!.getBoundingClientRect();
     const half = { x: rect.width / 2, y: rect.height / 2 };
     const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
+    // Any offset it already carries, which the drag adds to
+    const before = li.style.transform;
     let to = from;
     let hold = 0;
 
@@ -174,14 +181,13 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
       holding.current = true;
       dragged.current = true;
       // Peel from whichever corner was grabbed (measured in the sticker's own tilted frame)
-      const turn = (-s.tilt * Math.PI) / 180;
+      const turn = (-tilt * Math.PI) / 180;
       const dx = startX - from.x;
       const dy = startY - from.y;
       corner.current = [dx * Math.cos(turn) - dy * Math.sin(turn) > 0 ? 1 : 0, dx * Math.sin(turn) + dy * Math.cos(turn) > 0 ? 1 : 0];
       document.body.style.userSelect = "none";
-      setOpen(null);
       setHeld(true);
-      onLift(s.src);
+      onLift();
       animate(pickUp);
     };
 
@@ -201,7 +207,7 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
         x: clamp(from.x + dx, half.x, document.documentElement.clientWidth - half.x),
         y: clamp(from.y + dy, section.top + window.scrollY + 64 + half.y, section.bottom + window.scrollY - half.y),
       };
-      li.style.transform = `translate(${to.x - from.x}px, ${to.y - from.y}px)`;
+      li.style.transform = `translate(${to.x - from.x}px, ${to.y - from.y}px) ${before}`;
     };
 
     const end = (e?: PointerEvent) => {
@@ -214,18 +220,12 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
       if (!holding.current) return;
       holding.current = false;
       document.body.style.userSelect = "";
-      const box = li.parentElement!.getBoundingClientRect();
-      const x = ((to.x - window.scrollX - box.left) / box.width) * 100;
-      const y = ((to.y - window.scrollY - box.top) / box.height) * 100;
-      const across = to.x - window.scrollX;
-      const wide = window.matchMedia(WIDE_QUERY).matches;
-      const align: Align = across < 150 ? "start" : across > document.documentElement.clientWidth - 150 ? "end" : "center";
       // Save the new spot and drop the drag offset in the same frame, so it doesn't jump
+      li.style.transform = before;
       flushSync(() => {
-        onDrop(s.src, wide ? "wide" : "narrow", { x, y, align, up: y > 70 });
+        onDrop({ x: to.x - window.scrollX, y: to.y - window.scrollY, dx: to.x - from.x, dy: to.y - from.y }, li);
         setHeld(false);
       });
-      li.style.transform = "";
       animate(pressDown);
     };
 
@@ -235,6 +235,130 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
     release.current = () => end();
     if (touch) hold = window.setTimeout(lift, HOLD_MS);
   };
+
+  /** Whether the click now arriving is the tail end of a drag. */
+  const wasDragged = useCallback(() => {
+    const was = dragged.current;
+    dragged.current = false;
+    return was;
+  }, []);
+
+  return { holder, setButton, art, face, flap, held, wasDragged, press };
+}
+
+/** The art of a sticker, with the backing that shows where it is peeled: its own silhouette, folded over. */
+function Peelable({ art, face, flap, src, children }: {
+  art: React.Ref<HTMLSpanElement>;
+  face: React.Ref<HTMLSpanElement>;
+  flap: React.Ref<HTMLSpanElement>;
+  src: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <span ref={art} className="relative block">
+      <span ref={face} className="block">{children}</span>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 [filter:drop-shadow(0_2px_3px_rgb(3_40_64/0.25))]">
+        <span ref={flap} style={{ maskImage: `url(${src})`, maskSize: "100% 100%" }} className="absolute inset-0 hidden origin-top-left" />
+      </span>
+    </span>
+  );
+}
+
+/** The soft shadow left where a sticker began: its silhouette, in faint navy. */
+function Footprint({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-footprint=""
+      style={{ maskImage: `url(${src})`, maskSize: "100% 100%" }}
+      className={`pointer-events-none block bg-deep/15 ${className}`}
+    />
+  );
+}
+
+/** Where a sticker sits in the hero, shared by the sticker and the shadow it leaves behind. */
+const PLACE = "absolute left-[var(--sx)] top-[var(--sy)] w-[calc(var(--w)*0.48)] -translate-x-1/2 -translate-y-1/2 sm:w-[calc(var(--w)*0.68)] lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[calc(var(--n)*0.68*var(--su))]";
+const placeVars = (s: Sticker, wide: { x: number; y: number }, narrow: { x: number; y: number }) =>
+  ({ "--w": `${s.w}px`, "--n": s.w, "--x": `${wide.x}%`, "--y": `${wide.y}%`, "--sx": `${narrow.x}%`, "--sy": `${narrow.y}%` }) as React.CSSProperties;
+
+/**
+ * A company logo in the "Previously @" line, as a die-cut sticker that can be moved like the ones around it. The
+ * company name is its alt text. `tilt` is in degrees.
+ */
+export function LogoSticker({ name, src, w, h, fit, tilt }: { name: string; src: string; w: number; h: number; fit: string; tilt: number }) {
+  const [spot, setSpot] = useState<{ x: number; y: number; order: number } | null>(null);
+  const { holder, setButton, art, face, flap, held, press } = usePeelDrag<HTMLSpanElement>({
+    tilt,
+    onLift: () => setSpot((s) => ({ x: s?.x ?? 0, y: s?.y ?? 0, order: nextOrder() })),
+    onDrop: ({ dx, dy }) => setSpot((s) => ({ x: (s?.x ?? 0) + dx, y: (s?.y ?? 0) + dy, order: s?.order ?? 1 })),
+  });
+
+  // The offset is in pixels from its place in the line, so a change of window width sends it home.
+  useEffect(() => {
+    let width = window.innerWidth;
+    const home = () => {
+      if (window.innerWidth === width) return; // phones resize in height alone as their toolbars come and go
+      width = window.innerWidth;
+      setSpot(null);
+    };
+    window.addEventListener("resize", home);
+    return () => window.removeEventListener("resize", home);
+  }, []);
+
+  return (
+    <span className="relative block shrink-0">
+      {(held || spot) && (
+        <span style={{ rotate: `${tilt}deg` }} className="absolute inset-0">
+          <Footprint src={src} className="size-full" />
+        </span>
+      )}
+      <span
+        ref={holder}
+        style={{ transform: spot ? `translate(${spot.x}px, ${spot.y}px)` : "", zIndex: held ? 40 : spot?.order }}
+        className="relative block"
+      >
+        <span
+          ref={setButton}
+          onPointerDown={press}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          style={{ rotate: `${tilt}deg` }}
+          className={`block select-none transition-[filter] duration-200 [-webkit-touch-callout:none] ${held ? "cursor-grabbing" : "cursor-grab"} ${RESTING}`}
+        >
+          <Peelable art={art} face={face} flap={flap} src={src}>
+            <Image src={src} alt={name} width={w} height={h} unoptimized draggable={false} className={`block w-auto max-w-none ${fit}`} />
+          </Peelable>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+type Props = {
+  sticker: Sticker;
+  shown: boolean;
+  moved?: Moved;
+  setOpen: (src: string | null) => void;
+  onLift: (src: string) => void;
+  onDrop: (src: string, layout: "wide" | "narrow", spot: Spot) => void;
+};
+
+function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }: Props) {
+  const { holder, setButton, art, face, flap, held, wasDragged, press } = usePeelDrag<HTMLLIElement>({
+    tilt: s.tilt,
+    onLift: () => {
+      setOpen(null);
+      onLift(s.src);
+    },
+    onDrop: ({ x: across, y: down }, li) => {
+      const box = li.parentElement!.getBoundingClientRect();
+      const x = ((across - box.left) / box.width) * 100;
+      const y = ((down - box.top) / box.height) * 100;
+      const wide = window.matchMedia(WIDE_QUERY).matches;
+      const align: Align = across < 150 ? "start" : across > document.documentElement.clientWidth - 150 ? "end" : "center";
+      onDrop(s.src, wide ? "wide" : "narrow", { x, y, align, up: y > 70 });
+    },
+  });
 
   const wide: Spot = moved?.wide ?? { x: s.wide[0], y: s.wide[1], align: s.align[1], up: s.wide[1] > 70 };
   const narrow: Spot = moved?.narrow ?? { x: s.narrow[0], y: s.narrow[1], align: s.align[0], up: false };
@@ -246,12 +370,12 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
 
   return (
     <li
-      ref={item}
-      style={{ "--w": `${s.w}px`, "--n": s.w, "--x": `${wide.x}%`, "--y": `${wide.y}%`, "--sx": `${narrow.x}%`, "--sy": `${narrow.y}%`, zIndex: held ? 40 : shown ? 30 : moved?.order } as React.CSSProperties}
-      className="absolute left-[var(--sx)] top-[var(--sy)] w-[calc(var(--w)*0.48)] -translate-x-1/2 -translate-y-1/2 sm:w-[calc(var(--w)*0.68)] lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[calc(var(--n)*0.68*var(--su))]"
+      ref={holder}
+      style={{ ...placeVars(s, wide, narrow), zIndex: held ? 40 : shown ? 30 : moved?.order }}
+      className={PLACE}
     >
       <button
-        ref={button}
+        ref={setButton}
         type="button"
         data-sticker={s.src}
         aria-describedby={id}
@@ -260,25 +384,18 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
         onPointerEnter={(e) => e.pointerType === "mouse" && e.buttons === 0 && setOpen(s.src)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
         onClick={() => {
-          if (!dragged.current) setOpen(s.src);
-          dragged.current = false;
+          if (!wasDragged()) setOpen(s.src);
         }}
         onFocus={() => setOpen(s.src)}
         onBlur={() => setOpen(null)}
         onContextMenu={(e) => e.preventDefault()}
         onDragStart={(e) => e.preventDefault()}
         style={{ rotate: `${s.tilt}deg` }}
-        className={`pointer-events-auto block w-full select-none transition-[scale,filter] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] [-webkit-touch-callout:none] ${held ? "cursor-grabbing" : "cursor-grab"} ${shown ? LIFTED : RESTING}`}
+        className={`pointer-events-auto block w-full select-none transition-[filter] duration-200 [-webkit-touch-callout:none] ${held ? "cursor-grabbing" : "cursor-grab"} ${shown ? LIFTED : RESTING}`}
       >
-        <span ref={art} className="relative block">
-          <span ref={face} className="block">
-            <Image src={src} alt={s.alt} width={s.width} height={s.height} loading="eager" unoptimized draggable={false} className="h-auto w-full" />
-          </span>
-          {/* The backing that shows where the sticker is peeled: its own silhouette, folded over, with a soft shadow */}
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 [filter:drop-shadow(0_3px_5px_rgb(3_40_64/0.3))]">
-            <span ref={flap} style={{ maskImage: `url(${src})`, maskSize: "100% 100%" }} className="absolute inset-0 hidden origin-top-left" />
-          </span>
-        </span>
+        <Peelable art={art} face={face} flap={flap} src={src}>
+          <Image src={src} alt={s.alt} width={s.width} height={s.height} loading="eager" unoptimized draggable={false} className="h-auto w-full" />
+        </Peelable>
       </button>
       {/* The little pointer stays under the middle of the sticker, however the blurb itself is lined up */}
       <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 -translate-x-1/2 border-x-[7px] border-b-[7px] border-x-transparent ${TONES[s.tone].point} transition-[opacity,visibility] duration-200 ${upNarrow} ${narrow.up ? "mb-1.5 rotate-180" : "mt-1.5"} ${upWide} ${wide.up ? "lg:mb-1.5 lg:rotate-180" : "lg:mb-0 lg:mt-1.5 lg:rotate-0"} ${shown ? "visible opacity-100" : "invisible opacity-0"}`} />
@@ -296,13 +413,12 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
 /**
  * Fills its nearest positioned parent. Only the stickers themselves catch the pointer. A sticker's blurb shows while
  * the mouse is over it or it has keyboard focus; on touch screens a tap shows it and a tap elsewhere puts it away.
- * Visitors can also drag stickers around: each peels up as it is picked up and is pressed flat where it is put down.
- * The new arrangement lasts until the page is reloaded.
+ * Visitors can also drag stickers around: a corner peels back as one is picked up and lies flat where it is put down,
+ * and a soft shadow marks where it began. The new arrangement lasts until the page is reloaded.
  */
 export function HeroStickers() {
   const [open, setOpen] = useState<string | null>(null);
   const [moved, setMoved] = useState<Record<string, Moved>>({});
-  const top = useRef(1);
 
   useEffect(() => {
     if (!open) return;
@@ -321,7 +437,7 @@ export function HeroStickers() {
   }, [open]);
 
   const onLift = useCallback((src: string) => {
-    const order = Math.min(29, ++top.current);
+    const order = nextOrder();
     setMoved((all) => ({ ...all, [src]: { ...all[src], order } }));
   }, []);
   const onDrop = useCallback((src: string, layout: "wide" | "narrow", spot: Spot) => {
@@ -330,6 +446,16 @@ export function HeroStickers() {
 
   return (
     <ul aria-label="Stickers" className="pointer-events-none absolute inset-0">
+      {/* Under every sticker: a shadow where each moved one began */}
+      {STICKERS.filter((s) => moved[s.src]).map((s) => (
+        <li key={`from-${s.src}`} aria-hidden="true" style={placeVars(s, { x: s.wide[0], y: s.wide[1] }, { x: s.narrow[0], y: s.narrow[1] })} className={PLACE}>
+          {/* The art itself, unseen, gives the shadow its exact size */}
+          <span style={{ rotate: `${s.tilt}deg` }} className="relative block">
+            <Image src={`/images/stickers/${s.src}`} alt="" width={s.width} height={s.height} unoptimized className="invisible h-auto w-full" />
+            <Footprint src={`/images/stickers/${s.src}`} className="absolute inset-0" />
+          </span>
+        </li>
+      ))}
       {STICKERS.map((s) => (
         <DraggableSticker key={s.src} sticker={s} shown={open === s.src} moved={moved[s.src]} setOpen={setOpen} onLift={onLift} onDrop={onDrop} />
       ))}

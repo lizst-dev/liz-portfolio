@@ -4,6 +4,7 @@ import { CardDeck } from "./CardDeck";
 import { CardVideo } from "./CardVideo";
 import { HoverVideo } from "./HoverVideo";
 import { PHONE_SCREEN } from "./phone";
+import { STATUS_TONE } from "./ui";
 import type { projects } from "../data/projects";
 
 type Project = (typeof projects)[number];
@@ -17,13 +18,6 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-
-/** One palette color per status, each with text that passes WCAG AA on it. */
-const STATUS_TONE = {
-  green: "bg-sage text-deep", // Shipped
-  purple: "bg-accent text-white", // Research
-  blue: "bg-coral text-deep", // Concept
-} as const;
 
 /**
  * The picture half of a card: Commit2Fit's phone and exercise cards, Uber's phone recording, or a still image that fills

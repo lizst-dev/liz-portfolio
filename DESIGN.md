@@ -9,13 +9,29 @@ Status: complete through the six-step plan (simplify, foundation, hero, project 
 North star: the owner's "portfolio brand guidelines" (a FontPair guide), with **its colors ignored** in favor of the palette below. It replaces the older type, shape and navigation notes further down. Files as they were before: `docs/archive/pre-brand/app-and-design.tgz`.
 
 - **Type:** Karla for headings (extra bold, -2% tracking); Inconsolata for everything people read. Display 64, H1 (`text-h2`) 44, H2 (`text-h3`) 32, H3 (`text-h4`) 22 Inconsolata semibold, body 18/1.6, small 14-15, labels (`.label`) 12 semibold spaced capitals.
-- **Shapes:** pill buttons and filled pill tags; links underlined; flat cards with 20px corners and no borders or shadows; one solid navy block closes each page.
-- **Navigation:** name on the left, plain links on the right, no floating pill. A flat strip appears behind it once scrolled; links turn white over the Blue Origin photo.
-- **Owner's choices on top of the guide:** light pages; the centered home title with stickers (which keep their shadows) on faint coral graph paper; the laser checklist keeps its floating shadows; the Uber page stays black and white (apart from the nav, buttons and "Recommendations" labels, which keep the site colors).
+- **Shapes:** pill buttons and filled pill tags; links underlined; flat cards with 20px corners and no borders or shadows (case study cards are the exception: a sage tint and a soft shadow); pages close with a small row of copyright, email, LinkedIn and resume, with no navy block.
+- **Navigation:** name on the left, plain links on the right, no floating pill. Hovering or focusing Work opens a miniature of the home project cards (only as wide as its longest row, 2px navy outline): a row per case study with its name and status tag, filling navy on hover, sage on the page being read. A version with die-cut stickers was tried and replaced. A flat strip appears behind it once scrolled; links turn white over the Blue Origin photo.
+- **Owner's choices on top of the guide:** light pages; the centered home title with stickers (which keep their shadows) on faint coral graph paper; the laser checklist keeps its floating shadows; the Uber page stays black and white (apart from the nav, buttons, details card and "Recommendations" labels, which keep the site colors).
+
+## Case study details card
+
+Under each TL;DR (`case-study/MetaSheet.tsx`): a navy-outlined sheet like the home project cards, with a "Project details" header and status tag, then "Project Type" across the top on sage in larger type, so it is read first, then the other entries in ruled cells (three in a row, otherwise two by two). Navy on every page, Uber included. A navy bar for the key entry was tried and found heavy and easy to miss.
+
+## Uber header
+
+The street artwork is slid down in its header (`trimBottom` in the project's data pushes the bottom eighth, mostly empty road, out of view), so the car and skyline sit low and the nav rests on the sky with no paper strip until the page content reaches it (`clearSky`).
+
+## Home About section
+
+Two overlapping pinned polaroids (portrait and Olympic rings, `HomeAbout.tsx`) beside the heading, the owner's one-paragraph introduction in larger type, and "Learn more", all directly on the graph paper. Side by side from 1024px; stacked below that.
+
+## Footer
+
+Every page ends with the copyright, a "Last Updated" date (stamped at each build in `next.config.ts`) and the Email, LinkedIn and Resume links. The home page's footer opens with the "I'd love to hear from you!" invitation, shared with the foot of the About page (`HearFromYou.tsx`).
 
 ## Home case study cards
 
-Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline, numbered header with status, picture beside summary, role and outcome in columns, navy "Read case study" bar; 960px wide; wiggle and lift on hover. This is a deliberate exception to the guide's flat, borderless cards. The other options considered are in `docs/archive/card-options/`.
+Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline, numbered header with status, picture beside summary, role and outcome in columns, navy "Read case study" bar; 960px wide; wiggle and lift on hover. This is a deliberate exception to the guide's flat, borderless cards. The other options considered are in `docs/archive/card-options/`. Two later layouts (a picture in a sage tab beside a narrower card, and a tilted picture overlapping the card) were tried on November 29, 2026, and the owner returned to this one.
 
 ## Logo
 
@@ -29,7 +45,17 @@ Die-cut sticker cursors in the palette (coral arrow, sage hands, white edge, sof
 
 The colored-pencil daydreaming girl (`public/images/characters/daydreaming-sketch.png`, cut out with a transparent background) sits on top of the home title. She is part of the page, not a draggable sticker, and the stickers are arranged around her. The "Previously @" logos are the original company logos with a die-cut white edge and sticker shadow (`public/images/logos/sticker-*.png`); they stay put.
 
-Drag a sticker to move it (on touch screens, press and hold, then drag). The grabbed corner peels up and the sticker is pressed flat where it is dropped; a plain click, hover or tap shows its blurb. A reload restores the designed layout. The curl is drawn by `app/components/peel.ts`, with no outside library. A click-to-peel version and the Sticker Forge library were tried and replaced; the click version is in `docs/archive/pre-brand/`.
+Drag a sticker to move it (on touch screens, press and hold, then drag). The grabbed corner peels back a little as it is picked up and lies flat where it is dropped, with no other motion; a soft shadow marks where a moved sticker began. The "Previously @" logos move the same way; a plain click, hover or tap shows its blurb. A reload restores the designed layout. The curl is drawn by `app/components/peel.ts`, with no outside library. A click-to-peel version and the Sticker Forge library were tried and replaced; the click version is in `docs/archive/pre-brand/`.
+
+The girl and the sketch stickers are cut from the owner's colored-in sheet (3500px export, November 29, 2026): stickers get a white die-cut edge, the girl is cut along the drawing.
+
+## Blue Origin "What is AM?"
+
+Under the NDA note, a closed section (`explainer` in the project's data) explains additive manufacturing in the owner's words, with a small, centered window (440px, 16:10) onto the printer animation that was once the page header (`MiniPrinter.tsx`, built only when the section is opened). The full-size header stays parked.
+
+## Blue Origin notebook
+
+The Approach section holds a spiral notebook of the owner's note scans (`app/components/Notebook.tsx`, images in `public/images/blue-origin/notes/`, one PDF page each from the November 29, 2026 `AM NOTES.pdf`, ordered by the page number written on it; the checklist page, with no visible number, follows page 21; the only redactions are the ones in that PDF). Two pages show side by side, one on narrow screens; click, drag, arrow keys or the buttons turn a page, which curls over the wire. Any page opens full size. Reduced motion swaps pages without the curl.
 
 ## Color palette (current)
 
@@ -163,12 +189,19 @@ Serif text uses lining numerals (`font-variant-numeric: lining-nums`), because C
 
 ## About page
 
-Skill cards are paper cards (`card` fill, `line` border, a dashed rule under each heading) instead of glass. The walking-in-a-meadow picture sits in a tilted mounted-print frame (cream mat, soft shadow) instead of the wooden pixel frame. Paint blooms run behind it at half strength (`PaintBlooms className="opacity-50"`), because the page is short and the blooms sit closer to the text.
+The page sits on the same graph paper as the home page. The side column holds six overlapping polaroids (`app/components/PinnedPhotos.tsx`), each with its own pushpin shape in the site colors (heart, blueberry, flower, airplane, American flag, potted plant; `PushPins.tsx`); hovering, tapping or tabbing to one brings it to the front and shows its caption. No corkboard.
+
+## Taped notes
+
+The tilted, taped notes (case studies, including Blue Origin's NDA statement in coral, and About skills) have a soft shadow and a small lifted corner on the bottom edge, alternating ends and sizes (`TapedNote` in `app/components/case-study/blocks.tsx`).
+
+## Case study section edges
+
+An overlapping section shows only a thin line and a very faint shadow along its top, across the content column, with nothing down its sides (`app/components/case-study/Sheet.tsx`).
 
 ## Still pixel art (to be replaced or restyled)
 
 - Project thumbnails and case-study hero images (`*/hero-grid.jpg` and the card decks).
-- The walking-in-a-meadow picture on the About page.
 - The split-flap hero transition is unchanged.
 
 ## Cursor

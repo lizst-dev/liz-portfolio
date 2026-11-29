@@ -36,21 +36,23 @@ export function CaseTracker({ items }: { items: TrackerItem[] }) {
   }, []);
 
   useEffect(() => {
-    const els = items
-      .map((i) => document.getElementById(i.id))
-      .filter((el): el is HTMLElement => el !== null);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length) {
-          const top = visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-          setActive(top.target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -65% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // The current section is the last one to have started above a line a third of the way down the window.
+    const mark = () => {
+      const line = window.innerHeight * 0.35;
+      let current = items[0]?.id;
+      for (const i of items) {
+        const el = document.getElementById(i.id);
+        if (el && el.getBoundingClientRect().top <= line) current = i.id;
+      }
+      setActive(current);
+    };
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
+    return () => {
+      window.removeEventListener("scroll", mark);
+      window.removeEventListener("resize", mark);
+    };
   }, [items]);
 
   return (

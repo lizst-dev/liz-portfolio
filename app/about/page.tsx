@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { TapedNote } from "../components/case-study/blocks";
+import { PinnedPhotos } from "../components/PinnedPhotos";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
 import { ScrollToTop } from "../components/ScrollToTop";
-import {
-  btnPrimary,
-  btnSecondary,
-  EMAIL,
-  RESUME,
-  surface,
-} from "../components/ui";
+import { HearFromYou } from "../components/HearFromYou";
 
 export const metadata: Metadata = {
   title: "About — Liz Stolnicki",
   description:
-    "My path to UX came through my engineering background: several years as a Mechanical and Additive Manufacturing Process Engineer in the medical device and aerospace industry.",
+    "Although I always wanted to go into a creative field, it took a little longer for me to get here. I spent several years as a Mechanical Engineer, working as a Project Manager and Engineer in consumer product, medical device, and aerospace industries.",
 };
 
+/** Each group is a taped note, in the same colors as the notes in the case studies. */
 const skills = [
   {
     label: "Design",
+    tone: "#033f63",
     items: [
       "UX / Product Design",
       "Systems Design",
@@ -30,6 +27,7 @@ const skills = [
   },
   {
     label: "Research",
+    tone: "#f87666",
     items: [
       "User Interviews",
       "Usability Testing",
@@ -40,6 +38,7 @@ const skills = [
   },
   {
     label: "Technical",
+    tone: "#7d4e57",
     items: [
       "React / HTML / CSS",
       "Supabase / Databricks",
@@ -51,6 +50,7 @@ const skills = [
   },
   {
     label: "Additional Tools",
+    tone: "#6c8a60",
     items: [
       "Jira",
       "Confluence",
@@ -65,136 +65,76 @@ const skills = [
   },
 ];
 
+const STAGGER = ["", "sm:mt-9", "lg:mt-3", "sm:mt-9 lg:mt-6"];
+
 export default function AboutPage() {
   return (
     <>
       <ScrollToTop />
       <SiteNav />
-      <main id="top" className="relative mx-auto max-w-page px-6 pb-24 pt-32">
-        <div className="grid gap-12 md:grid-cols-[1fr_340px] md:items-start">
+      <main id="top" data-graph-paper="" className="relative mx-auto max-w-page px-6 pb-24 pt-32">
+        <div className="grid gap-12 md:grid-cols-[1fr_300px] md:items-start lg:grid-cols-[1fr_400px]">
           <div className="max-w-[680px]">
-            <h1 className="mb-6 font-heading font-extrabold text-display">
-              Hi! I’m Liz :)
+            <h1 className="mb-10 font-heading font-extrabold text-display">
+              Hey! I’m so glad you’re here.
             </h1>
+            <h2 className="mb-6 font-heading font-extrabold text-h2">
+              
+            </h2>
             <div className="space-y-8">
               <section>
-                <h2 className="mb-3 font-heading font-extrabold text-h3">
+                <h3 className="mb-3 font-heading font-extrabold text-h3">
                   Mechanical Engineering → UX Design
-                </h2>
+                </h3>
                 <p>
-                  My path to UX came through my engineering background. I spent
-                  several years as a Mechanical Engineer in the medical device and aerospace industries,
-                  working on complex systems. Designing at Blue Origin led me to my formal
-                  education in the UX design space, and I am excited to apply my engineering background
-                  to UX.
+                  Although I always wanted to go into a creative field, it took a little longer for me to get here. I spent several years as a Mechanical Engineer, working as a Project Manager and Engineer in consumer product, medical device, and aerospace industries. I decided to formally pursue UX through the HCDE Masters program at UW after I designed a new manufacturing software at Blue Origin and realized how much I missed the creative process.
                 </p>
               </section>
               <section>
-                <h2 className="mb-3 font-heading font-extrabold text-h3">
-                  Driven by being the user
-                </h2>
+                <h3 className="mb-3 font-heading font-extrabold text-h3">
+                  I like the complex &amp; being the user
+                </h3>
                 <p>
-                  I&apos;m currently completing my UX education at the
-                  University of Washington in the Human Centered Design &amp;
-                  Engineering (HCDE) Masters&apos; Program. I am driven by
-                  knowing that I have been the user and understand the
-                  frustrations. I&apos;ve stood on a loud factory floor trying
-                  to log data through three browser tabs in gloves. I’ve been
-                  looking for information on my health and don’t know where to
-                  find it or how to apply the information I find. I know what it
-                  costs when a system fails the people who depend on it. I also
-                  know how to translate this understanding into developing
-                  something better.
+                  I love working on systems where I have a unique perspective as the user and the designer. Working on enterprise systems design was so fun to me, but I also have an interest in B2C solutions.
                 </p>
               </section>
               <section>
-                <h2 className="mb-3 font-heading font-extrabold text-h3">
-                  Complex systems are super exciting
-                </h2>
+                <h3 className="mb-3 font-heading font-extrabold text-h3">
+                  Outside of work, I love a hobby
+                </h3>
                 <p>
-                  I love challenging myself and working within mobile and web
-                  application development, especially with complex systems. I am
-                  so intrigued by products where the stakes are real, the user
-                  needs are layered, and the design decisions have downstream
-                  impact. I&apos;m drawn to B2B and enterprise contexts, health
-                  and wellness, and anywhere that dense information needs to
-                  become something a person can actually digest and practically
-                  use. I&apos;m looking for work where I can stay, grow, and
-                  contribute to work that matters over time.
+                  For someone so interested in technology design, I spend a lot of my free time offline. I love hiking my way through the national parks, playing volleyball, testing out new baking recipes, knitting, reading, and getting a little too invested in the NFL &amp; the Olympics (Go Lions! Go Seahawks! Go Team USA!). I also love my dog, exploring the PNW with my husband, and traveling the world for the best food.
                 </p>
-              </section>
-              <section>
-                <h2 className="mb-3 font-heading font-extrabold text-h3">
-                  I love a hobby
-                </h2>
-                <p>
-                  Outside of work, I&apos;m interested in baking, biomechanics,
-                  sports performance (especially the Olympics!!), knitting,
-                  drawing, reading, and the intersection of data and physical
-                  wellbeing. I also love my dog, exploring the PNW with my
-                  husband, and traveling the world for the best food.
+                <p className="mt-4">
+                  I am also so interested in biomechanics, sports performance, and biometrics. I have volunteered in the past with organizations supporting the intersection of all these with para-athletes. I’m always on the lookout for new orgs to work with and would love new connections in this space!
                 </p>
               </section>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[340px] rotate-[1.2deg] border border-line bg-white p-3 pb-9 shadow-[0_14px_28px_rgb(3_40_64/0.14)] md:mx-0 md:self-start">
-            <Image
-              src="/images/about-walk.jpg"
-              alt="Pixel art of Liz and a partner walking hand in hand through a wildflower meadow with snowy mountains behind them"
-              width={896}
-              height={1195}
-              quality={90}
-              sizes="(min-width: 768px) 340px, 100vw"
-              className="h-auto w-full"
-            />
-          </div>
+          <PinnedPhotos className="mx-auto md:mx-0" />
         </div>
 
         <section aria-labelledby="skills-h" className="mt-20">
           <h2 id="skills-h" className="mb-10 font-heading font-extrabold text-h2">
             Skills
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skills.map((s) => (
-              <div key={s.label} className={`${surface} p-6`}>
-                <h3 className="mb-3 border-b border-line pb-2 font-heading font-extrabold text-h3">
-                  {s.label}
-                </h3>
-                <ul className="space-y-1">
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+          <div className="grid items-start gap-x-4 gap-y-7 pt-2 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map((s, i) => (
+              <div key={s.label} className={STAGGER[i]}>
+                <TapedNote index={i} tone={s.tone}>
+                  <h3 className="font-body font-semibold text-h4 leading-[1.15]">{s.label}</h3>
+                  <ul className="space-y-2 text-[16px] leading-snug">
+                    {s.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </TapedNote>
               </div>
             ))}
           </div>
         </section>
 
-        <section aria-labelledby="shy-h" className="mt-16 max-w-[680px]">
-          <h2
-            id="shy-h"
-            className="mb-4 font-heading font-extrabold text-h2"
-          >
-            Don’t be shy!
-          </h2>
-          <p className="mb-6">
-            Interested in working together? Have you had the best meal of your life recently? 
-            Want to just say hi? Reach out and I will be in touch shortly. I can’t wait to hear from you!
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a href={`mailto:${EMAIL}`} className={btnPrimary}>
-              Get in touch
-            </a>
-            <a
-              href={RESUME}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={btnSecondary}
-            >
-              Resume
-            </a>
-          </div>
-        </section>
+        <HearFromYou className="mt-16" />
       </main>
       <SiteFooter />
     </>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomeLink } from "./HomeLink";
 import { NavAutoHide } from "./NavAutoHide";
 import { projects } from "../data/projects";
+import { STATUS_TONE } from "./ui";
 
 /**
  * The top bar: the hand-lettered name (a home link, which shrinks to the "LS" monogram once scrolled) on the left, the nav links on the right. The landing page (`landing`) keeps it
@@ -31,19 +32,24 @@ export function SiteNav({ landing = false, currentSlug }: { landing?: boolean; c
         {/* Work: hovering (or keyboard-focusing) it opens a menu of the case studies. Tapping still jumps to the work section. */}
         <div className="group relative">
           <Link href="/#work" className="nav-link">Work</Link>
-          <div className="invisible absolute right-0 top-full z-10 w-max translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">
-            <ul aria-label="Case studies" className="rounded-card border border-line bg-card p-1.5">
+          <div className="invisible absolute -right-12 top-full sm:right-0 z-10 w-max translate-y-1 pt-3 opacity-0 transition-[opacity,translate,visibility] duration-200 motion-reduce:transition-none group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">
+            {/* A miniature of the home page's project cards. It keeps the site's colors and corners over dark headers and on the
+                black-and-white Uber page. */}
+            <ul
+              aria-label="Case studies"
+              className="w-max overflow-hidden rounded-card border-2 border-teal-deep bg-white text-deep [--color-coral:#f87666] [--color-deep:#10232f] [--color-line:#dbe1da] [--color-teal-deep:#033f63] [--radius-card:16px]"
+            >
               {projects.map((p) => {
                 const current = p.slug === currentSlug;
                 return (
-                  <li key={p.slug}>
+                  <li key={p.slug} className="border-t border-line first:border-t-0">
                     <Link
                       href={`/work/${p.slug}`}
                       aria-current={current ? "page" : undefined}
-                      className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[15px] leading-snug transition-colors hover:bg-sand hover:text-dusk focus-visible:bg-sand aria-[current=page]:bg-sand aria-[current=page]:font-bold"
+                      className="flex items-center gap-4 whitespace-nowrap px-3 py-2 text-[15px] font-bold leading-snug hover:bg-teal-deep hover:text-white focus-visible:bg-teal-deep focus-visible:text-white focus-visible:outline-white focus-visible:-outline-offset-4 aria-[current=page]:bg-sand aria-[current=page]:hover:bg-teal-deep aria-[current=page]:focus-visible:bg-teal-deep"
                     >
-                      {p.name}
-                      {current && <span aria-hidden="true" className="size-1.5 rounded-full bg-teal" />}
+                      <span className="mr-auto">{p.name}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</span>
                     </Link>
                   </li>
                 );
@@ -51,7 +57,7 @@ export function SiteNav({ landing = false, currentSlug }: { landing?: boolean; c
             </ul>
           </div>
         </div>
-        <Link href="/#about" className="nav-link">About</Link>
+        <Link href="/about" className="nav-link">About</Link>
         <Link href="/#contact" className="nav-link">Contact</Link>
       </nav>
     </header>

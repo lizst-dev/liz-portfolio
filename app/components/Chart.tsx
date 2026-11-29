@@ -80,6 +80,40 @@ function Rows({ c }: { c: ChartData }) {
   );
 }
 
+function Slanted({ c }: { c: ChartData }) {
+  const max = Math.max(...c.items.map((i) => i.value), 1);
+  // Drawing units. Bars lean 30 degrees from vertical, so text along them is turned 60 degrees from horizontal.
+  const plot = 100, base = 156, left = 34, step = 55, width = 28, gap = 6;
+  const lean = Math.tan(Math.PI / 6);
+  const dx = gap * 0.5, dy = gap * 0.866;
+  return (
+    <svg viewBox="0 0 172 212" className="mx-auto w-full max-w-[190px] text-[13px]" aria-hidden="true">
+      <line x1="0" x2="172" y1={base} y2={base} stroke="currentColor" strokeOpacity="0.7" strokeWidth="2" />
+      {c.items.map((item, i) => {
+        const x = left + i * step;
+        const h = (item.value / max) * plot;
+        const topX = x + h * lean;
+        return (
+          <g key={item.label}>
+            <polygon
+              className="chart-bar-v"
+              style={{ transformBox: "fill-box" }}
+              points={`${x - width / 2},${base} ${x + width / 2},${base} ${topX + width / 2},${base - h} ${topX - width / 2},${base - h}`}
+              fill={item.accent ? "var(--chart-accent, var(--color-coral))" : "var(--chart-1, var(--color-teal))"}
+            />
+            <text transform={`translate(${topX + dx} ${base - h - dy}) rotate(-60)`} dominantBaseline="middle" className="fill-current font-bold">
+              {label(item, c)}
+            </text>
+            <text transform={`translate(${x - dx} ${base + dy}) rotate(-60)`} dominantBaseline="middle" textAnchor="end" className="fill-muted">
+              {item.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 function Pie({ c }: { c: ChartData }) {
   const items = c.items.filter((i) => i.value > 0);
   const sum = items.reduce((s, i) => s + i.value, 0);
@@ -129,6 +163,7 @@ export function ChartCard({ chart: c }: { chart: ChartData }) {
       )}
       {c.kind === "rows" && <Rows c={c} />}
       {c.kind === "pie" && <Pie c={c} />}
+      {c.kind === "slanted" && <Slanted c={c} />}
       {c.legend && (
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px]" aria-hidden="true">
           {c.legend.map((l) => (
@@ -154,7 +189,7 @@ export function ChartGrid({ charts, label = "Charts" }: { charts: ChartData[]; l
     );
   }
   return (
-    <ChartCarousel label={label}>
+    <ChartCarousel label={label} wide={charts.map((c) => !!c.wide)}>
       {charts.map((c) => <ChartCard key={c.title} chart={c} />)}
     </ChartCarousel>
   );
