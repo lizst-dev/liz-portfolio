@@ -18,6 +18,8 @@ const inconsolata = Inconsolata({
 });
 
 export const metadata: Metadata = {
+  // The site's public address, which turns picture and page paths in these tags into full links
+  metadataBase: new URL("https://www.lizstolnicki.com"),
   title: "Liz Stolnicki — UX & product designer",
   description:
     "Portfolio of Liz Stolnicki, a holistic UX & product designer. Selected work: Blue Origin, Commit2Fit, Uber.",

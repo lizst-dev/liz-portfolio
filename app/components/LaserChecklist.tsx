@@ -60,8 +60,8 @@ function Row({ title, done = false, open, children }: { title: React.ReactNode; 
 }
 
 /** The chosen machine, in the one color that ties the choice to the inputs it adds. */
-function Quad({ pulse = false, label = "Quad laser" }: { pulse?: boolean; label?: string }) {
-  return <span className={`inline-block whitespace-nowrap rounded-md bg-highlight px-1.5 transition-[scale,box-shadow] duration-500 ${pulse ? "scale-110 shadow-[0_0_0_3px_var(--color-coral)]" : ""}`}>{label}</span>;
+function Quad({ pulse = false }: { pulse?: boolean }) {
+  return <span className={`inline-block whitespace-nowrap rounded-md bg-highlight px-1.5 transition-[scale,box-shadow] duration-500 ${pulse ? "scale-110 shadow-[0_0_0_3px_var(--color-coral)]" : ""}`}>Quad laser</span>;
 }
 
 function LaserInput({ n, added = false }: { n: number; added?: boolean }) {
@@ -92,7 +92,7 @@ function Checklist({ frame }: { frame: number }) {
   const checked = frame >= CHECKED;
   return (
     <div className="space-y-2">
-      <Row done={checked} open={!checked} title={checked ? <>Machine selected: <Quad pulse={frame === LINKED} label="quad laser" /></> : "Select machine"}>
+      <Row done={checked} open={!checked} title={checked ? <>Machine selected: <Quad pulse={frame === LINKED} /></> : "Select machine"}>
         <div className="grid grid-cols-2 gap-3 border-t border-line p-4">
           {["Dual laser", "Quad laser"].map((name, i) => {
             const on = i === 1 && picked;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "./components/SiteFooter";
 import { ScrollToTop } from "./components/ScrollToTop";
@@ -7,10 +8,30 @@ import { HomeAbout } from "./components/HomeAbout";
 import { ProjectCard } from "./components/ProjectCard";
 import { projects } from "./data/projects";
 
+// A picture of this page, offered to search results (square) and link previews (wide). Remake both if the header changes.
+const SHARE = { url: "/images/share/home.jpg", width: 1200, height: 630, alt: "Liz Stolnicki's home page: a sketch of a girl daydreaming above “Holistic UX & Product Design,” ringed by hand-drawn stickers." };
+const THUMBNAIL = "https://www.lizstolnicki.com/images/share/home-square.jpg";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Liz Stolnicki",
+    title: "Liz Stolnicki — UX & product designer",
+    description: "Portfolio of Liz Stolnicki, a holistic UX & product designer. Selected work: Blue Origin, Commit2Fit, Uber.",
+    images: [SHARE],
+  },
+};
+
+/** Tells search engines which picture stands for this page. */
+const PAGE_DATA = { "@context": "https://schema.org", "@type": "WebPage", url: "https://www.lizstolnicki.com/", primaryImageOfPage: THUMBNAIL };
+
 export default function Home() {
   return (
     <>
-      <ScrollToTop />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PAGE_DATA) }} />
+      <ScrollToTop home />
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:border focus:border-deep focus:bg-card focus:px-4 focus:py-2"

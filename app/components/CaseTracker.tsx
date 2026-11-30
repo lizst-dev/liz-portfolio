@@ -62,7 +62,7 @@ export function CaseTracker({ items }: { items: TrackerItem[] }) {
       style={{ visibility: "hidden" }}
       className="fixed left-8 top-0 z-40 hidden w-48 xl:block"
     >
-      <Link href="/#work" className="mb-6 inline-flex items-center gap-1.5 text-[16px] font-bold underline underline-offset-4 hover:text-dusk">
+      <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-[16px] font-bold underline underline-offset-4 hover:text-dusk">
         <span aria-hidden="true">←</span> Back
       </Link>
       <nav
