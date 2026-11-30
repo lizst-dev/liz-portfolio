@@ -1,9 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import { AirplanePin, BlueberryPin, FlagPin, FlowerPin, HeartPin, PlantPin } from "./PushPins";
 
 /**
- * Polaroids pinned in a loose, overlapping collage. Hovering one (or tapping or tabbing to it) brings it to the front,
- * straightens it and writes its caption in the white strip underneath.
+ * Polaroids pinned in a loose, overlapping collage. Hovering one (or tabbing to it) brings it to the front,
+ * straightens it and writes its caption in the white strip underneath. They aren't clickable.
  *
  * Positions are measured on a board 400 wide and `BOARD_H` tall, and scale with the column.
  */
@@ -57,6 +59,8 @@ export function PinnedPhotos({ className = "" }: { className?: string }) {
         >
           <figure
             tabIndex={0}
+            // Reachable by keyboard for its caption, but a click does nothing: no focus, so it doesn't stay lifted
+            onMouseDown={(e) => e.preventDefault()}
             className={`border border-line bg-white p-[2cqw] pb-0 shadow-[0_2px_4px_rgb(3_40_64/0.10),0_8px_18px_rgb(3_40_64/0.12)] transition-shadow duration-300 group-hover:shadow-[0_4px_8px_rgb(3_40_64/0.12),0_18px_34px_rgb(3_40_64/0.22)]`}
           >
             <p.Pin />
@@ -67,7 +71,8 @@ export function PinnedPhotos({ className = "" }: { className?: string }) {
               height={p.h}
               quality={90}
               sizes="300px"
-              className="h-auto w-full"
+              draggable={false}
+              className="h-auto w-full select-none"
             />
             <figcaption className="flex h-[15cqw] cursor-default items-center justify-center text-balance px-1 text-center text-[clamp(12px,3.5cqw,14px)] font-bold leading-[1.15] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
               {p.caption}

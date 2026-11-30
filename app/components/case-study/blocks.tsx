@@ -4,6 +4,7 @@ import { ZoomImage } from "../ZoomImage";
 import { glass, pill } from "../ui";
 import { type Feature, type Profile, type Section } from "../../data/projects";
 import { Rich } from "./basics";
+import { Acronyms } from "../Acronyms";
 import { LIFT, PhotoRow, Pic } from "./figures";
 
 /** The pinned-note collage: each note's tilt (degrees), how much of its tone is mixed into the paper (%), and which
@@ -67,7 +68,10 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
             if (i % columns.length !== col) return null;
             return (
               <TapedNote key={c.title ?? c.text} index={i} tone={c.tone}>
-                {c.title && <h3 className="font-body font-semibold text-h4 leading-[1.15]">{c.title}</h3>}
+                {c.icon && (
+                  <Image src={c.icon.src} alt={c.icon.alt} width={c.icon.width} height={c.icon.height} quality={90} sizes="112px" className="mx-auto size-24 sm:size-28" />
+                )}
+                {c.title && <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title}</Acronyms></h3>}
                 {c.text.split("\n").map((line) => (
                   // The need sits in a pale inset box, so it stands out from the role.
                   // A note with no title is a single line, set larger.
@@ -75,6 +79,12 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
                     <Rich>{line}</Rich>
                   </p>
                 ))}
+                {c.solution && (
+                  <p className="rounded-[14px] bg-white/70 p-3.5 text-[16px] leading-snug">
+                    <span className="mb-1 block font-bold text-teal-deep">Solution:</span>
+                    <Rich>{c.solution}</Rich>
+                  </p>
+                )}
               </TapedNote>
             );
           })}
@@ -84,29 +94,31 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
   );
 }
 
-export function ProfileView({ profile }: { profile: Profile }) {
+/** A user archetype, ruled like the project cards: a numbered header, the illustration and name on sage, then the needs and behaviors side by side. */
+export function ProfileView({ profile, number }: { profile: Profile; number: number }) {
   return (
-    <article className={`${glass} reveal grid items-start gap-4 p-4 sm:grid-cols-[96px_1fr] sm:gap-5 sm:p-5`}>
-      <Image
-        src={profile.image.src}
-        alt={profile.image.alt}
-        width={profile.image.width}
-        height={profile.image.height}
-        sizes="96px"
-        className="aspect-square w-20 rounded-card object-cover sm:w-24"
-      />
-      <div>
-        <h3 className="mb-2 font-body font-semibold text-h4 leading-[1.2]">{profile.title}</h3>
-        <div className="grid gap-4 md:grid-cols-2">
-          {profile.groups.map((g) => (
-            <div key={g.label}>
-              <p className="mb-1 label text-teal-deep">{g.label}</p>
-              <ul className="list-disc space-y-1 pl-4 text-[15px] leading-snug marker:text-teal">
-                {g.items.map((i) => <li key={i}><Rich>{i}</Rich></li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <article className="reveal overflow-hidden rounded-card border-2 border-teal-deep bg-white">
+      <p className="label border-b-2 border-teal-deep px-5 py-2.5 !text-[11px]">User archetype {String(number).padStart(2, "0")}</p>
+      <div className="flex items-center gap-4 border-b-2 border-teal-deep bg-sand px-5 py-3">
+        <Image
+          src={profile.image.src}
+          alt={profile.image.alt}
+          width={profile.image.width}
+          height={profile.image.height}
+          sizes="80px"
+          className="size-20 shrink-0 rounded-[12px] border border-line bg-white object-cover"
+        />
+        <h3 className="font-heading text-[28px] font-extrabold leading-tight">{profile.title}</h3>
+      </div>
+      <div className="grid sm:grid-cols-2">
+        {profile.groups.map((g, n) => (
+          <div key={g.label} className={`px-5 py-4 ${n ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
+            <p className="label mb-2 !text-[11px] text-muted">{g.label.replace(/:$/, "")}</p>
+            <ul className="list-disc space-y-1.5 pl-4 text-[15px] leading-snug marker:text-teal">
+              {g.items.map((i) => <li key={i}><Rich>{i}</Rich></li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </article>
   );
@@ -192,12 +204,22 @@ export function StatCards({ stats, pills }: { stats: NonNullable<Section["stats"
   );
 }
 
+/** Whether a #rrggbb color is dark enough to need white lettering. */
+const isDark = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+};
+
 export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]> }) {
   return (
     <div className="space-y-5">
       {cards.map((c) => (
         <div key={c.text} className="reveal space-y-4">
-          <h3 className="font-body font-semibold text-h4 leading-[1.2]"><Rich>{c.text}</Rich></h3>
+          {c.large ? (
+            <h3 className="text-balance text-center font-heading font-extrabold text-h3 leading-[1.15] tracking-[-0.02em]"><Rich>{c.text}</Rich></h3>
+          ) : (
+            <h3 className="font-body font-semibold text-h4 leading-[1.2]"><Rich>{c.text}</Rich></h3>
+          )}
           <div className="mx-auto max-w-[600px]">
             <ZoomImage src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height}>
               <Image
@@ -214,6 +236,24 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
           {c.description?.map((d) => (
             <p key={d} className="text-[17px] leading-snug"><Rich>{d}</Rich></p>
           ))}
+          {c.faces && (
+            // The two sides of the card, leaning a little apart
+            <div className="grid gap-6 px-2 py-2 sm:grid-cols-2">
+              {c.faces.map((f, n) => (
+                <div key={f.label} style={{ "--tone": f.tone } as React.CSSProperties} className={`overflow-hidden rounded-card border-2 border-teal-deep bg-white ${n % 2 ? "sm:rotate-2" : "sm:-rotate-2"}`}>
+                  {/* Dark tones take white lettering, light ones the ink, so both stay readable */}
+                  <p style={{ color: isDark(f.tone) ? "#fff" : "var(--color-deep)" }} className="label border-b-2 border-teal-deep bg-[var(--tone)] px-5 py-2 !text-[12px]">{f.label}</p>
+                  <div className="px-5 py-4">
+                    <h3 className="mb-2 text-[20px] font-bold leading-snug">{f.title}</h3>
+                    <ul className="list-disc space-y-1 pl-5 text-[16px] leading-snug marker:text-teal">
+                      {f.points.map((p) => <li key={p}><Rich>{p}</Rich></li>)}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {c.summary && <p className="rounded-card bg-sand px-5 py-4 text-[17px] leading-snug"><Rich>{c.summary}</Rich></p>}
         </div>
       ))}
     </div>

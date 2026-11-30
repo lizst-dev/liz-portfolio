@@ -48,7 +48,7 @@ export function PanViewer({
             if (!moved.current) setOpen(true);
           }}
           {...stageProps}
-          className={`h-[min(75svh,640px)] touch-none overflow-hidden ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
+          className={`h-[clamp(300px,calc(100svh-340px),560px)] touch-none overflow-hidden ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
         >
           {/* A plain <img>: the optimizer would downscale it, and zooming needs the full resolution. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

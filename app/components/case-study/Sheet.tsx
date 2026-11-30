@@ -1,6 +1,7 @@
 import { type Section } from "../../data/projects";
 import { slugify } from "./basics";
 import { Framed } from "./SectionBody";
+import { Acronyms } from "../Acronyms";
 
 /** The page-colored backing of a stacked section, as wide as the content column. */
 const SHEET =
@@ -65,7 +66,7 @@ export function SectionBlock({ s, wide }: { s: Section; wide?: boolean }) {
             <>
               {s.title && <p className="reveal mb-3 label text-teal-deep">{s.heading}</p>}
               <h2 id={`${id}-h`} className={`reveal ${s.outline ? "mb-5" : "mb-8"} font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]`}>
-                {s.title ?? s.heading}
+                <Acronyms>{s.title ?? s.heading}</Acronyms>
               </h2>
             </>
           )}

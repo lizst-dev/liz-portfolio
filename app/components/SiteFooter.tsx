@@ -12,7 +12,7 @@ const lastUpdatedText = lastUpdated.toLocaleDateString("en-US", { month: "long",
 export function SiteFooter({ clearSidebar = false, invite = false }: { clearSidebar?: boolean; invite?: boolean }) {
   return (
     <footer id="contact" className={invite ? "border-t border-line" : undefined}>
-      <div className={`mx-auto max-w-page px-6 pb-8 ${invite ? "pt-24" : "pt-10"} ${clearSidebar ? "xl:pl-56" : ""}`}>
+      <div className={`mx-auto max-w-page px-6 pb-8 ${invite ? "pt-14" : "pt-10"} ${clearSidebar ? "xl:pl-56" : ""}`}>
         {invite && <HearFromYou className="mb-20" />}
         <div className="flex flex-wrap justify-between gap-4 text-sm">
           <p className="flex flex-wrap gap-x-3">
@@ -20,7 +20,7 @@ export function SiteFooter({ clearSidebar = false, invite = false }: { clearSide
             {/* On narrow screens the date drops to its own line, where a dot would dangle */}
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span>
-              Last Updated: <time dateTime={lastUpdated.toISOString()}>{lastUpdatedText}</time>
+              Last Updated: <time dateTime={lastUpdated.toISOString()}>{lastUpdatedText}</time> &lt;3
             </span>
           </p>
           <nav aria-label="Elsewhere" className="flex gap-6 font-bold">

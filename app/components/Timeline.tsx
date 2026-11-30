@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Acronyms } from "./Acronyms";
 
 export type Milestone = { date: string; label: string };
 
@@ -79,7 +80,7 @@ export function Timeline({ milestones }: { milestones: Milestone[] }) {
                 {/* The stem joining the words to their dot */}
                 <span aria-hidden="true" className={`absolute left-1/2 hidden h-4 w-px bg-teal-deep/50 md:block ${above ? "top-full mt-1" : "bottom-full mb-1"}`} />
                 <p className="text-[15px] font-bold leading-snug text-teal-deep">{m.date}</p>
-                <p className="text-[15px] leading-snug">{m.label}</p>
+                <p className="text-[15px] leading-snug"><Acronyms>{m.label}</Acronyms></p>
               </div>
             </li>
           );

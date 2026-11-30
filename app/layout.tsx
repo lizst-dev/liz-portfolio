@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inconsolata, Karla } from "next/font/google";
+import { PageLoader } from "./components/PageLoader";
 import "./globals.css";
 
 // Karla: headings (brand guide).
@@ -24,9 +25,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`}>
+    // The loading animation marks <html> from outside React (instrumentation-client.ts), possibly before it takes over.
+    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`} suppressHydrationWarning>
       <body>
         {children}
+        <PageLoader />
       </body>
     </html>
   );

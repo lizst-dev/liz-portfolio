@@ -60,8 +60,8 @@ export function DocViewer({
     setI((v) => Math.min(last, Math.max(0, v + d)));
     toTop();
   };
-  const nav =
-    "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-4 text-[16px] font-bold shadow-md hover:bg-sand disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white";
+  const side =
+    "fixed top-1/2 z-20 grid size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-line bg-white text-deep shadow-[0_4px_14px_rgb(3_40_64/0.3)] hover:bg-sand disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white";
 
   return (
     <>
@@ -110,16 +110,15 @@ export function DocViewer({
         }}
         className="m-auto max-h-[96svh] max-w-[96vw] overflow-auto rounded-card border-0 bg-white p-3 shadow-2xl backdrop:bg-deep/75 sm:p-4"
       >
-        <div className="sticky top-0 z-10 -mt-3 flex items-center justify-between gap-3 bg-white/95 pb-3 pt-3 sm:-mt-4 sm:pt-4">
-          <div className="flex items-center gap-2">
-            <button type="button" aria-label="Previous page" className={nav} disabled={i === 0} onClick={() => go(-1)}>
-              <span aria-hidden="true" className="text-[22px] leading-none">←</span>
-            </button>
-            <button type="button" aria-label="Next page" className={nav} disabled={i === last} onClick={() => go(1)}>
-              <span aria-hidden="true" className="text-[22px] leading-none">→</span>
-            </button>
-          </div>
-          <p aria-live="polite" className="rounded-full bg-white/90 px-3 text-[15px] font-bold">
+        {/* One arrow on each side of the page, halfway down the screen, staying put as the page scrolls */}
+        <button type="button" aria-label="Previous page" className={`${side} left-[max(8px,calc(50vw-min(45vw,440px)-76px))]`} disabled={i === 0} onClick={() => go(-1)}>
+          <span aria-hidden="true" className="text-[24px] leading-none">←</span>
+        </button>
+        <button type="button" aria-label="Next page" className={`${side} right-[max(8px,calc(50vw-min(45vw,440px)-76px))]`} disabled={i === last} onClick={() => go(1)}>
+          <span aria-hidden="true" className="text-[24px] leading-none">→</span>
+        </button>
+        <div className="sticky top-0 z-10 -mt-3 grid grid-cols-[40px_1fr_40px] items-center gap-3 bg-white pb-3 pt-3 sm:-mt-4 sm:pt-4">
+          <p aria-live="polite" className="col-start-2 justify-self-center rounded-full bg-white/90 px-3 text-[15px] font-bold">
             Page {i + 1} of {pages.length}
           </p>
           <form method="dialog">

@@ -10,11 +10,12 @@ const R = [0, 120, 240, 360, 480, 600];
 const REMINDERS_THEME: DiagramTheme = { line: "#033f63", step: "#d7e3ea", accent: "#033f63", end: "#e3eae0", chip: "#fdfdfb" };
 
 const reminderNodes: DiagramNode[] = [
-  { id: "s", x: C[0], y: R[0], kind: "end", lines: ["Open the", "Exercise tab"] },
-  { id: "a", x: C[1], y: R[0], lines: ["Show weekly exercises", "and progress"] },
+  { id: "s", x: C[0], y: R[0], kind: "end", lines: ["Open the", "exercise tab"] },
+  // Three lines need a taller box, raised to stay level with its row
+  { id: "a", x: C[1], y: R[0] - 8, h: 80, lines: ["Show weekly", "exercises and", "progress"] },
   { id: "d1", x: C[2], y: R[0], kind: "decision", lines: ["Reminder already", "set up?"] },
   { id: "b", x: C[3], y: R[0], lines: ["Show reminder", "details"] },
-  { id: "n", x: C[1], y: R[1], lines: ["Show “Add a", "Reminder” banner"] },
+  { id: "n", x: C[1], y: R[1], lines: ["Show “Add a", "reminder” banner"] },
   { id: "e1", x: C[2], y: R[1], kind: "tag", lines: ["Back to the", "exercise list"] },
   { id: "d2", x: C[3], y: R[1], kind: "decision", lines: ["Stack another", "habit?"] },
   { id: "d3", x: C[1], y: R[2], kind: "decision", lines: ["Want a", "notification?"] },
@@ -60,11 +61,11 @@ const nudgeNodes: DiagramNode[] = [
   { id: "d2", x: C[2], y: nz(1, 64), kind: "decision", lines: ["Snoozed?"] },
   { id: "yn", x: C[3], y: nz(1, 64), kind: "end", lines: ["Notified at the", "chosen time"] },
   { id: "m", x: C[2], y: nz(2, 64), kind: "end", lines: ["Exercise marked", "complete"] },
-  { id: "q1", x: C[1], y: nz(1, 64), lines: ["Autoplay a new session,", "open the first exercise"] },
-  { id: "q2", x: C[1], y: nz(2, 64), lines: ["Complete the exercise", "and session"] },
+  { id: "q1", x: C[1], y: nz(1, 80), h: 80, lines: ["Autoplay a new", "session, open the", "first exercise"] },
+  { id: "q2", x: C[1], y: nz(2, 80), h: 80, lines: ["Complete the", "exercise and", "session"] },
   { id: "q3", x: C[1], y: nz(3, 64), lines: ["Show session", "summary"] },
-  { id: "q4", x: C[2], y: nz(3, 64), lines: ["Open the", "Community page"] },
-  { id: "q5", x: C[3], y: nz(3, 80), h: 80, kind: "end", lines: ["Progress bar grows on", "the Daily Buddy", "Challenge widget"] },
+  { id: "q4", x: C[2], y: nz(3, 64), lines: ["Open the", "community page"] },
+  { id: "q5", x: C[3], y: nz(3, 100), h: 100, kind: "end", lines: ["Progress bar", "grows on the", "daily buddy", "challenge widget"] },
 ];
 
 const nudgeEdges: DiagramEdge[] = [
@@ -85,43 +86,54 @@ const SITE_THEME: DiagramTheme = { line: "#033f63", step: "#d7e3ea", accent: "#0
 const EX = { stroke: "#5f7a58", fill: "#e3eae0" };
 const CM = { stroke: "#c25244", fill: "#fcdbd5" };
 const PR = { stroke: "#7f8a8a", fill: "#e6e9e9" };
-const X = [0, 205, 410, 615, 820];
+/* Columns, the width of a box, and of an indented one under it. The indent leaves each side arrow room to show, and
+   the indented box is wide enough for its longest name. */
+const X = [0, 224, 448, 672, 896];
+const PW = 170;
+const IN = 28;
+const CW = 182;
+const SITE_W = X[4] + IN + CW;
+/** The middle of a column's boxes, where lines drop from. */
+const cx = (col: number) => X[col] + PW / 2;
+/** Where the line down the side of a column runs: just inside it for indented boxes, or in the gap before it. */
+const inner = (col: number) => X[col] + 10;
+const outer = (col: number) => X[col] - 20;
 const SR = [224, 288, 352, 416, 480, 544, 608, 672];
 
 const siteNodes: DiagramNode[] = [
-  { id: "ob", x: X[0], y: 0, kind: "page", stroke: "#6f6f6f", lines: ["Onboarding"] },
-  { id: "hm", x: X[2], y: 0, kind: "tab", lines: ["Home"] },
-  { id: "wg", x: X[3], y: 0, kind: "note", align: "left", stroke: "#033f63", lines: ["On Home", "Alert: new cards imported", "Button: start today’s session", "Widgets: nudge buddy, streak, goal progress"], h: 100 },
+  { id: "ob", x: X[0], y: 0, w: PW, kind: "page", stroke: "#6f6f6f", lines: ["Onboarding"] },
+  { id: "hm", x: X[2], y: 0, w: PW, kind: "tab", lines: ["Home"] },
+  { id: "wg", x: X[3], y: 0, kind: "note", align: "left", stroke: "#033f63", lines: ["On home", "Alert: new cards imported", "Button: start today’s session", "Widgets: nudge buddy, streak, goal progress"], h: 100 },
   // Exercises
-  { id: "ex", x: X[1], y: 150, kind: "tab", fill: EX.fill, stroke: EX.stroke, lines: ["Exercises"] },
-  { id: "nc", x: X[0], y: SR[0], kind: "component", stroke: EX.stroke, lines: ["New cards (modal)"] },
-  { id: "ns", x: X[0], y: SR[1], kind: "page", stroke: EX.stroke, lines: ["New session"] },
-  { id: "ee", x: X[0], y: SR[2], kind: "page", stroke: EX.stroke, lines: ["Exercise"] },
-  { id: "ec", x: X[0], y: SR[3], kind: "page", stroke: EX.stroke, lines: ["Exercise complete"] },
-  { id: "ss", x: X[0], y: SR[4], kind: "page", stroke: EX.stroke, lines: ["Session summary"] },
-  { id: "nw", x: X[1], y: SR[0], kind: "page", stroke: EX.stroke, lines: ["Newest week"] },
-  { id: "pw", x: X[1], y: SR[1], kind: "page", stroke: EX.stroke, lines: ["Past week"] },
-  { id: "ls", x: X[1], y: SR[2], kind: "page", stroke: EX.stroke, lines: ["List of sessions"] },
-  { id: "rm", x: X[2], y: SR[0], kind: "page", stroke: EX.stroke, lines: ["Reminders"] },
-  { id: "ar", x: X[2], y: SR[1], kind: "component", stroke: EX.stroke, lines: ["Add reminder"] },
-  { id: "se", x: X[2], y: SR[2], kind: "page", stroke: EX.stroke, lines: ["Select exercises"] },
-  { id: "sd", x: X[2], y: SR[3], kind: "page", stroke: EX.stroke, lines: ["Select details"] },
+  { id: "ex", x: X[1], y: 150, w: PW, kind: "tab", fill: EX.fill, stroke: EX.stroke, lines: ["Exercises"] },
+  { id: "nc", x: X[0], y: SR[0], w: PW, kind: "component", stroke: EX.stroke, lines: ["New cards (modal)"] },
+  { id: "ns", x: X[0], y: SR[1], w: PW, kind: "page", stroke: EX.stroke, lines: ["New session"] },
+  { id: "ee", x: X[0], y: SR[2], w: PW, kind: "page", stroke: EX.stroke, lines: ["Exercise"] },
+  { id: "ec", x: X[0], y: SR[3], w: PW, kind: "page", stroke: EX.stroke, lines: ["Exercise complete"] },
+  { id: "ss", x: X[0], y: SR[4], w: PW, kind: "page", stroke: EX.stroke, lines: ["Session summary"] },
+  { id: "nw", x: X[1], y: SR[0], w: PW, kind: "page", stroke: EX.stroke, lines: ["Newest week"] },
+  { id: "pw", x: X[1], y: SR[1], w: PW, kind: "page", stroke: EX.stroke, lines: ["Past week"] },
+  { id: "ls", x: X[1], y: SR[2], w: PW, kind: "page", stroke: EX.stroke, lines: ["List of sessions"] },
+  { id: "rm", x: X[2], y: SR[0], w: PW, kind: "page", stroke: EX.stroke, lines: ["Reminders"] },
+  { id: "ar", x: X[2], y: SR[1], w: PW, kind: "component", stroke: EX.stroke, lines: ["Add reminder"] },
+  { id: "se", x: X[2], y: SR[2], w: PW, kind: "page", stroke: EX.stroke, lines: ["Select exercises"] },
+  { id: "sd", x: X[2], y: SR[3], w: PW, kind: "page", stroke: EX.stroke, lines: ["Select details"] },
   // Community
-  { id: "cm", x: X[3], y: 150, kind: "tab", fill: CM.fill, stroke: CM.stroke, lines: ["Community"] },
-  { id: "jg", x: X[3], y: SR[0], kind: "page", stroke: CM.stroke, lines: ["Join group"] },
-  { id: "ch", x: X[3], y: SR[1], kind: "page", stroke: CM.stroke, lines: ["Challenges"] },
-  { id: "db", x: X[3] + 26, y: SR[2], w: 154, kind: "page", stroke: CM.stroke, lines: ["Daily Buddy Challenge"] },
-  { id: "bl", x: X[3] + 26, y: SR[3], w: 154, kind: "page", stroke: CM.stroke, lines: ["Buddy leaderboard"] },
-  { id: "fd", x: X[3], y: SR[4], kind: "page", stroke: CM.stroke, lines: ["Feed"] },
-  { id: "ug", x: X[3] + 26, y: SR[5], w: 154, kind: "page", stroke: CM.stroke, lines: ["User goal"] },
-  { id: "fg", x: X[3] + 26, y: SR[6], w: 154, kind: "page", stroke: CM.stroke, lines: ["Friend’s goals"] },
-  { id: "gf", x: X[3] + 26, y: SR[7], w: 154, kind: "page", stroke: CM.stroke, lines: ["Group feed"] },
+  { id: "cm", x: X[3], y: 150, w: PW, kind: "tab", fill: CM.fill, stroke: CM.stroke, lines: ["Community"] },
+  { id: "jg", x: X[3], y: SR[0], w: PW, kind: "page", stroke: CM.stroke, lines: ["Join group"] },
+  { id: "ch", x: X[3], y: SR[1], w: PW, kind: "page", stroke: CM.stroke, lines: ["Challenges"] },
+  { id: "db", x: X[3] + IN, y: SR[2], w: CW, kind: "page", stroke: CM.stroke, lines: ["Daily buddy challenge"] },
+  { id: "bl", x: X[3] + IN, y: SR[3], w: CW, kind: "page", stroke: CM.stroke, lines: ["Buddy leaderboard"] },
+  { id: "fd", x: X[3], y: SR[4], w: PW, kind: "page", stroke: CM.stroke, lines: ["Feed"] },
+  { id: "ug", x: X[3] + IN, y: SR[5], w: CW, kind: "page", stroke: CM.stroke, lines: ["User goal"] },
+  { id: "fg", x: X[3] + IN, y: SR[6], w: CW, kind: "page", stroke: CM.stroke, lines: ["Friend’s goals"] },
+  { id: "gf", x: X[3] + IN, y: SR[7], w: CW, kind: "page", stroke: CM.stroke, lines: ["Group feed"] },
   // Profile
-  { id: "pr", x: X[4], y: 150, kind: "tab", fill: PR.fill, stroke: PR.stroke, lines: ["User profile"] },
-  { id: "ps", x: X[4], y: SR[0], kind: "page", stroke: PR.stroke, lines: ["Profile settings"] },
-  { id: "nd", x: X[4] + 26, y: SR[1], w: 154, kind: "page", stroke: PR.stroke, lines: ["Name, demographics"] },
-  { id: "go", x: X[4] + 26, y: SR[2], w: 154, kind: "page", stroke: PR.stroke, lines: ["Goals"] },
-  { id: "gr", x: X[4] + 26, y: SR[3], w: 154, kind: "page", stroke: PR.stroke, lines: ["General reminders"] },
+  { id: "pr", x: X[4], y: 150, w: PW, kind: "tab", fill: PR.fill, stroke: PR.stroke, lines: ["User profile"] },
+  { id: "ps", x: X[4], y: SR[0], w: PW, kind: "page", stroke: PR.stroke, lines: ["Profile settings"] },
+  { id: "nd", x: X[4] + IN, y: SR[1], w: CW, kind: "page", stroke: PR.stroke, lines: ["Name, demographics"] },
+  { id: "go", x: X[4] + IN, y: SR[2], w: CW, kind: "page", stroke: PR.stroke, lines: ["Goals"] },
+  { id: "gr", x: X[4] + IN, y: SR[3], w: CW, kind: "page", stroke: PR.stroke, lines: ["General reminders"] },
 ];
 
 /** The y of the middle of a site-map row. */
@@ -130,14 +142,14 @@ const mid = (row: number) => SR[row] + 22;
 const siteEdges: DiagramEdge[] = [
   { from: "ob.r", to: "hm.l" },
   { from: "hm.r", to: "wg.l", dashed: true },
-  { from: "hm.b", to: "ex.t", via: [[X[2] + 90, 125], [X[1] + 90, 125]], color: EX.stroke },
-  { from: "hm.b", to: "cm.t", via: [[X[2] + 90, 125], [X[3] + 90, 125]], color: CM.stroke },
-  { from: "hm.b", to: "pr.t", via: [[X[2] + 90, 125], [X[4] + 90, 125]], color: PR.stroke },
+  { from: "hm.b", to: "ex.t", via: [[cx(2), 125], [cx(1), 125]], color: EX.stroke },
+  { from: "hm.b", to: "cm.t", via: [[cx(2), 125], [cx(3), 125]], color: CM.stroke },
+  { from: "hm.b", to: "pr.t", via: [[cx(2), 125], [cx(4), 125]], color: PR.stroke },
   // Exercises
-  { from: "ex.b", to: "nc.t", via: [[X[1] + 90, 209], [X[0] + 90, 209]], color: EX.stroke },
+  { from: "ex.b", to: "nc.t", via: [[cx(1), 209], [cx(0), 209]], color: EX.stroke },
   { from: "ex.b", to: "nw.t", color: EX.stroke },
-  { from: "ex.b", to: "rm.t", via: [[X[1] + 90, 209], [X[2] + 90, 209]], color: EX.stroke },
-  { from: "ex.b", to: "pw.l", via: [[X[1] + 90, 209], [X[1] - 14, 209], [X[1] - 14, mid(1)]], color: EX.stroke },
+  { from: "ex.b", to: "rm.t", via: [[cx(1), 209], [cx(2), 209]], color: EX.stroke },
+  { from: "ex.b", to: "pw.l", via: [[cx(1), 209], [outer(1), 209], [outer(1), mid(1)]], color: EX.stroke },
   { from: "nc.b", to: "ns.t", color: EX.stroke },
   { from: "ns.b", to: "ee.t", color: EX.stroke },
   { from: "ee.b", to: "ec.t", color: EX.stroke },
@@ -148,18 +160,18 @@ const siteEdges: DiagramEdge[] = [
   { from: "se.b", to: "sd.t", color: EX.stroke },
   // Community
   { from: "cm.b", to: "jg.t", color: CM.stroke },
-  { from: "cm.b", to: "ch.l", via: [[X[3] + 90, 209], [X[3] - 14, 209], [X[3] - 14, mid(1)]], color: CM.stroke },
-  { from: "cm.b", to: "fd.l", via: [[X[3] + 90, 209], [X[3] - 14, 209], [X[3] - 14, mid(4)]], color: CM.stroke },
-  { from: "ch.b", to: "db.t", color: CM.stroke },
-  { from: "ch.b", to: "bl.l", via: [[X[3] + 90, 342], [X[3] + 12, 342], [X[3] + 12, mid(3)]], color: CM.stroke },
-  { from: "fd.b", to: "ug.t", color: CM.stroke },
-  { from: "fd.b", to: "fg.l", via: [[X[3] + 90, 534], [X[3] + 12, 534], [X[3] + 12, mid(6)]], color: CM.stroke },
-  { from: "fd.b", to: "gf.l", via: [[X[3] + 90, 534], [X[3] + 12, 534], [X[3] + 12, mid(7)]], color: CM.stroke },
+  { from: "cm.b", to: "ch.l", via: [[cx(3), 209], [outer(3), 209], [outer(3), mid(1)]], color: CM.stroke },
+  { from: "cm.b", to: "fd.l", via: [[cx(3), 209], [outer(3), 209], [outer(3), mid(4)]], color: CM.stroke },
+  { from: "ch.b", to: "db.t", drop: true, color: CM.stroke },
+  { from: "ch.b", to: "bl.l", via: [[cx(3), 342], [inner(3), 342], [inner(3), mid(3)]], color: CM.stroke },
+  { from: "fd.b", to: "ug.t", drop: true, color: CM.stroke },
+  { from: "fd.b", to: "fg.l", via: [[cx(3), 534], [inner(3), 534], [inner(3), mid(6)]], color: CM.stroke },
+  { from: "fd.b", to: "gf.l", via: [[cx(3), 534], [inner(3), 534], [inner(3), mid(7)]], color: CM.stroke },
   // Profile
   { from: "pr.b", to: "ps.t", color: PR.stroke },
-  { from: "ps.b", to: "nd.t", color: PR.stroke },
-  { from: "ps.b", to: "go.l", via: [[X[4] + 90, 278], [X[4] + 12, 278], [X[4] + 12, mid(2)]], color: PR.stroke },
-  { from: "ps.b", to: "gr.l", via: [[X[4] + 90, 278], [X[4] + 12, 278], [X[4] + 12, mid(3)]], color: PR.stroke },
+  { from: "ps.b", to: "nd.t", drop: true, color: PR.stroke },
+  { from: "ps.b", to: "go.l", via: [[cx(4), 278], [inner(4), 278], [inner(4), mid(2)]], color: PR.stroke },
+  { from: "ps.b", to: "gr.l", via: [[cx(4), 278], [inner(4), 278], [inner(4), mid(3)]], color: PR.stroke },
 ];
 
 function Key() {
@@ -192,10 +204,10 @@ export function DiagramByName({ name, label }: { name: DiagramName; label: strin
     return <Diagram id="d-reminders" width={800} height={664} theme={REMINDERS_THEME} nodes={reminderNodes} edges={reminderEdges} label={label} />;
   }
   if (name === "nudge") {
-    return <Diagram id="d-nudge" width={800} height={470} theme={NUDGE_THEME} nodes={nudgeNodes} edges={nudgeEdges} label={label} />;
+    return <Diagram id="d-nudge" width={800} height={480} theme={NUDGE_THEME} nodes={nudgeNodes} edges={nudgeEdges} label={label} />;
   }
   return (
-    <Diagram id="d-site" width={1000} height={752} theme={SITE_THEME} nodes={siteNodes} edges={siteEdges} label={label}>
+    <Diagram id="d-site" width={SITE_W} height={752} theme={SITE_THEME} nodes={siteNodes} edges={siteEdges} label={label}>
       <Key />
     </Diagram>
   );

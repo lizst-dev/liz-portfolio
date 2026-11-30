@@ -48,7 +48,7 @@ export default function Home() {
         </section>
 
         {/* Work */}
-        <section id="work" aria-labelledby="work-h" className="mx-auto max-w-page px-6 pb-24 pt-6">
+        <section id="work" aria-labelledby="work-h" className="mx-auto max-w-page px-6 pb-14 pt-6">
           {/* Named for screen readers only; the cards speak for themselves on screen */}
           <h2 id="work-h" className="sr-only">
             Selected work

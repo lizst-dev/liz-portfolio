@@ -54,8 +54,7 @@ export type Feature = {
 
 /**
  * Text in a section (paragraphs, bullets, card text, solutions, findings, quotes, TL;DR) can mark words
- * bold with double asterisks, e.g. "Only **30-50%** stick to their plan". On projects with
- * `highlightBold` set, those words also get a marker bar under the lower half of the text.
+ * bold with double asterisks, e.g. "Only **30-50%** stick to their plan".
  */
 export type Section = {
   heading: string;
@@ -65,8 +64,10 @@ export type Section = {
   media?: string[];
   /** A spiral notebook of page images that can be turned through, shown after the section's text. */
   notebook?: NotebookData;
-  /** An animated web of users growing, shown after the section's text. `label` describes it to screen readers. */
+  /** An animated web of users growing, shown after the section's text. `label` describes it to screen readers. A group that starts at 0 joins as the web grows. */
   userGrowth?: { label: string; groups: { name: string; tone: string; start: number; end: number }[] };
+  /** An animated anomaly screen working through six named steps, shown after the section's cards. */
+  flow?: { steps: string[] };
   /** An animated timeline of milestones, shown after the section's text. */
   timeline?: { date: string; label: string }[];
   /** Real images shown before the paragraphs. */
@@ -111,7 +112,7 @@ export type Section = {
   /** A small window for flipping through individual images (prev/next, thumbnails, full screen). */
   sketchViewer?: { title: string; images: Img[] };
   /** A header-font line of text with one big floating image underneath. */
-  imageCards?: { text: string; image: Img; /** Paragraphs shown under the image. */ description?: string[] }[];
+  imageCards?: { text: string; image: Img; /** Set the title as large as a section heading, centered. */ large?: boolean; /** Paragraphs shown under the image. */ description?: string[]; /** The sides of a card, drawn as cards under the image, each with a colored top (`tone`). */ faces?: { label: string; title: string; points: string[]; tone: string }[]; /** A short note in a sage box under the faces. */ summary?: string }[];
   /** The heading becomes a small label and the first paragraph becomes the section title. */
   statement?: boolean;
   /** As a subsection: show the heading only as a small label, with no big heading under it. */
@@ -273,14 +274,16 @@ export type Project = {
   cardVideo?: { src: string; poster?: string; mask?: string; width: number; height: number; alt: string; /** CSS background behind the phone. */ background: string };
   /** A YouTube video shown right after the TL;DR, as a poster that loads the player only when clicked. */
   showcase?: { id: string; title: string; label: string; /** The video's thumbnail, saved with the site. */ poster: string };
+  /** Put the homepage card's picture on the right of its text on wide screens. Phones still show it on top. */
+  cardFlip?: boolean;
+  /** The anomaly screen playing inside a tablet, shown on the homepage card in place of `heroImage`. */
+  homeTablet?: { alt: string };
   heroImage?: { src: string; width: number; height: number; alt: string; /** CSS object-position used when the image is cropped to a homepage card, e.g. "70% 50%". */ focus?: string; /** Space-separated r g b of the image's bottom edge, used to tint the striped transition. */ stripeRgb: string };
   name: string;
   /** Optional logo shown in place of the dot and name on the case study page. */
   logo?: { src: string; width: number; height: number };
   kicker: string;
   headline: string;
-  /** Put a marker bar (#FDD5CF) under the lower half of **bold** words on this project's page. */
-  highlightBold?: boolean;
   /** Let paragraphs run the full width of the content area. */
   wideText?: boolean;
   /** Real image shown right under the title block. */
@@ -298,6 +301,8 @@ export type Project = {
   /** Hide the stat cards under the meta card. */
   hideStats?: boolean;
   note?: string;
+  /** Acronym → meaning. When set, each one on the page shows its meaning in a blurb on hover, focus or tap. */
+  acronyms?: Record<string, string>;
   /** A section under the note that opens on request: paragraphs, numbered steps, a closing line, then the printer animation. `animation` describes it to screen readers. */
   explainer?: { title: string; paras: string[]; steps: string[]; outro: string; animation: string };
   tldr: { label: string; text: string; href?: string }[];

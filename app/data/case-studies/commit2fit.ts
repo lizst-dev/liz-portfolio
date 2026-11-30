@@ -32,7 +32,7 @@ export const commit2fit: Project = {
     src: "/images/commit2fit/hero-gemini.jpg",
     width: 1280,
     height: 832,
-    alt: "Pixel-art illustration of four people trail running single file along a hillside path in warm sunset light, above a river valley with a small village.",
+    alt: "Pixel-art illustration of 4 people trail running single file along a hillside path in warm sunset light, above a river valley with a small village.",
     stripeRgb: "50 36 33",
     focus: "72% 50%",
   },
@@ -68,7 +68,7 @@ export const commit2fit: Project = {
     mask: "/images/commit2fit/wix/phone-mask-titanium.png",
     width: 732,
     height: 1358,
-    alt: "Screen recording of the Commit2Fit mid-fidelity prototype, starting on the welcome screen and moving through the app.",
+    alt: "Screen recording of the Commit2Fit mid-fidelity prototype, starting on the dashboard and moving through the app.",
     background: "linear-gradient(160deg, #eef2eb, #d3ded0 55%, #fbd0c9)",
   },
   headerImage: {
@@ -83,13 +83,12 @@ export const commit2fit: Project = {
   name: "Commit2Fit",
   kicker: "UX case study · Health and wellness",
   headline:
-    "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community accountability.",
-  result: "A concept for the 30–50% of adults who stop their at-home therapy routines.",
+    "Habit-stacking cards and an app that help adults stick to at-home physical therapy through community accountability",
+  result: "A concept for the 50–70% of adults who stop their at-home therapy routines.",
   status: { label: "Concept", tone: "blue" },
   tags: ["Mobile app", "Health and wellness"],
   role: "UX designer and researcher · 10 weeks",
   wideText: true,
-  highlightBold: true,
   cardSummary:
     "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community accountability.",
   stats: [
@@ -101,9 +100,9 @@ export const commit2fit: Project = {
   hideStats: true,
   meta: [
     { label: "Role", value: ["UX designer", "Researcher"] },
-    { label: "Duration", value: "Fall 2025 — 10 Weeks" },
     { label: "Team", value: ["Raquel Eisele", "Molly Dicke", "Liz Stolnicki", "Hayley Stout"] },
-    { label: "Project Type", value: "4-Person Group Project (UW HCDE)" },
+    { label: "Timeline", value: ["10 weeks", "September - December 2025"] },
+    { label: "Project type", value: "Mobile app concept" },
   ],
   tldr: [
     {
@@ -114,32 +113,33 @@ export const commit2fit: Project = {
     {
       label: "Solution",
       href: "#design-solution",
-      text: "Commit2Fit leverages the power of habit stacking and community accountability through a set of cards and companion app.",
+      text: "Commit2Fit leverages the power of habit stacking and community accountability through a set of cards and a companion app.",
     },
     {
       label: "Impact",
-      text: "By improving consistency and motivation outside the clinic, Commit2Fit will enhance adherence to at-home physical therapy plans and ultimately support faster, more effective recovery.",
+      href: "#reflection",
+      text: "By improving consistency and motivation outside the clinic, Commit2Fit is designed to enhance adherence to at-home physical therapy plans and ultimately support faster, more effective recovery.",
     },
   ],
   sections: [
     {
       heading: "Problem",
-      title: "Up to 70% of adults don't do their at-home PT exercises",
+      title: "50-70% of adults don't do their at-home PT exercises",
       numbered: true,
       cardCols: 3,
       intro: "Our secondary research found:",
       cards: [
         {
-          title: "Going to PT ≠ Improvement",
+          title: "Going to PT ≠ improvement",
           text: "Adults experiencing physical limitations often turn to physical therapists to help them improve their physical capabilities. However, many patients have difficulties transitioning from their first appointment with a physical therapist to experiencing the improvement that they seek.",
         },
         {
-          title: "Recovery can be Lonely",
-          text: "It’s not often that someone with an injury in need of rehabilitation has connections with others going through the same experiences at the same time. This can lead to frustration and uncertainty in the way they are progressing.",
+          title: "Recovery can be lonely",
+          text: "It’s not often that someone with an injury in need of rehabilitation has connections with others going through the same experiences at the same time. This can lead to frustration and uncertainty about how they are progressing.",
         },
         {
-          title: "Changing Routine is Hard",
-          text: "For many, the issue is finding the motivation to get started and to continue doing their exercises consistently. There are no PT-specific resources to assist in reducing the mental load of implementing the exercises into an existing routine.",
+          title: "Changing routine is hard",
+          text: "For many, the issue is finding the motivation to get started and to continue doing their exercises consistently. There are no PT-specific resources to assist in reducing the mental load of fitting the exercises into an existing routine.",
         },
       ],
     },
@@ -147,35 +147,39 @@ export const commit2fit: Project = {
       heading: "Design Question",
       statement: true,
       paras: [
-        "How might we help adults effectively complete at home therapy routines to achieve their desired outcomes?",
+        "How might we help adults effectively complete at-home therapy routines to achieve their desired outcomes?",
       ],
     },
     {
       heading: "Research",
-      title: "5 semi-structured interviews + a 29 respondent survey",
+      title: "5 semi-structured interviews & a 29-respondent survey",
       cardCols: 3,
+      pinned: true,
       paras: [
         "We conducted semi-structured interviews with 2 physical therapists and 3 former physical therapy patients.",
-        "Three themes pointed us to a solution. By connecting the findings below, we aimed to lessen the resistance of working exercises into routines and make the path to reaching goals easier.",
+        "3 themes pointed us to a solution. By connecting the findings below, we aimed to lessen the resistance to working exercises into routines and make the path to reaching goals easier.",
       ],
       cards: [
         {
-          title: "Lack of Motivation",
+          title: "Lack of motivation",
+          tone: "#033f63",
           icon: c2f("finding-motivation.png", 280, 280, "Illustration of two hilltops with winding paths up to flags."),
-          text: "It is clear that lack of motivation is a common thread throughout those in Physical Therapy who have Home Exercise Plans assigned to them.",
+          text: "It is clear that a lack of motivation is a common thread among physical therapy patients who have been assigned home exercise plans.",
           solution: "Implement habit stacking & community accountability to assist with motivation",
         },
         {
-          title: "Working towards Goals",
+          title: "Working towards goals",
+          tone: "#f87666",
           icon: c2f("finding-goals.png", 280, 280, "Illustration of a folded map with a dotted route."),
-          text: "Setting and working towards goals and clear exercise expectations were mentioned many times as being a motivating factor.",
+          text: "Setting and working towards goals and clear exercise expectations were mentioned many times as motivating factors.",
           solution: "Encourage the setting & tracking of milestones and progress towards personal goals",
         },
         {
-          title: "How & Why Matters",
+          title: "How & why matters",
+          tone: "#6c8a60",
           icon: c2f("finding-how-why.png", 280, 280, "Illustration of a head in profile with a question mark."),
-          text: "Knowing how to do their assigned exercises and why they are doing each specific movement is motivating because they know how it makes a difference.",
-          solution: "Include directions for how to complete exercises presented via multiple modalities",
+          text: "Knowing how to do their assigned exercises and why they are doing each specific movement is motivating because patients know how it makes a difference.",
+          solution: "Include directions for completing exercises, presented via multiple modalities",
         },
       ],
     },
@@ -184,7 +188,7 @@ export const commit2fit: Project = {
       galleryMid: {
         cols: 1,
         items: [
-          c2f("ideation-board.webp", 2000, 790, "A board of brainstorm sketches grouped into ten themes: Calibrator, Strava, Pain, Bracelets, Cards, Digital tutor, Creating environment, Virtual Community, Physical Community, and Physical reminders."),
+          c2f("ideation-board.webp", 2000, 790, "A board of brainstorm sketches grouped into 10 themes: Calibrator, Strava, Pain, Bracelets, Cards, Digital tutor, Creating environment, Virtual Community, Physical Community, and Physical reminders."),
         ],
       },
       sketchViewer: {
@@ -194,7 +198,7 @@ export const commit2fit: Project = {
           idea("sketch-02.jpg", 1573, 2028, "Sketch: Community Park and PT collab, with a pull-up frame for strength, a balance bowl, and a rack of resistance bands."),
           idea("sketch-03.jpg", 1153, 2048, "Sketch: a screen of leg lifts above a digital friend that encourages the patient and tracks their exercises."),
           idea("sketch-04.jpg", 2048, 1433, "Sketch: a TV with a person exercising and arrows to follow, noted as similar to Wii Fit or Kinect."),
-          idea("sketch-05.jpg", 1783, 1588, "Four-panel storyboard sketch: a reminder to go outside, a prompt asking how you will make it there, and a message on a screen."),
+          idea("sketch-05.jpg", 1783, 1588, "4-panel storyboard sketch: a reminder to go outside, a prompt asking how you will make it there, and a message on a screen."),
           idea("sketch-06.jpg", 1427, 2048, "Sketch: a card deck to motivate, with Day 1 create your environment, Day 2 your trigger, Day 3 visualize your goal, and Day 4."),
           idea("sketch-07.jpg", 2048, 1374, "Sketch: a stack of flashcards; one side shows the exercise and the other shows what it will lead to."),
           idea("sketch-08.jpg", 2048, 1351, "Sketch: a bracelet with a marquee message from other patients or the PT, and haptic feedback notifications."),
@@ -203,7 +207,7 @@ export const commit2fit: Project = {
           idea("sketch-11.jpg", 1520, 2048, "Sketch: a gingerbread-shaped body outline for tracking pain, with notes about PT programs."),
           idea("sketch-12.jpg", 1354, 863, "Sketch: Strava 4 PT, an app on a phone that logs what you did."),
           idea("sketch-13.jpg", 1356, 2048, "Sketch: a watch whose bands grow as you do your reps, leading to a Today's Summary with progress rings."),
-          idea("sketch-14.jpg", 1874, 1539, "Two-frame storyboard sketch: a stick figure at a table, then the same figure lifting a framed picture."),
+          idea("sketch-14.jpg", 1874, 1539, "2-frame storyboard sketch: a stick figure at a table, then the same figure lifting a framed picture."),
           idea("sketch-15.jpg", 1354, 738, "Sketch: the PT Ghoul, a figure that vibrates and makes noise when you pass by, and only turns off once you've completed your PT for the day."),
           idea("sketch-16.jpg", 2048, 1310, "Sketch: a touch point on a target zone that corresponds to information in an app."),
           idea("sketch-17.jpg", 1728, 1573, "Sketch: stick figures moving around and a pair interacting in the foreground."),
@@ -223,28 +227,31 @@ export const commit2fit: Project = {
         ],
       },
       paras: [
-        "As a group we held a quick brainstorming session where we challenged ourselves to sketch solutions that could address our research findings and goals.",
+        "As a group, we held a quick brainstorming session where we challenged ourselves to sketch solutions that could address our research findings and goals.",
         "From those initial sketches, we were able to identify 10 key themes across the 30 ideas.",
       ],
       intro: "After reviewing our goals for this solution, we decided to focus on",
       imageCards: [
         {
-          text: "A card that could educate and connect to existing technology.",
+          text: "A card that could educate and connect to existing technology",
+          large: true,
           image: idea("direction-1.png", 2048, 1535, "Sketch of the card concept: a watch and education cards that connect through NFC, with a workout tracker and motivation cards."),
-          description: [
-            "This idea consists of a deck of flashcards, with one side pointing to a specific muscle group & exercise and the other side showing examples of the types of activities these exercises will empower you to do (could be digital). These cards could have categories of either exercise type or intensity, with physical therapists using them to build a plan (ex. This week complete #2 and #9). Like cue cards, users can hang them up in their home where they plan to do their physical therapy exercises. There would also be colors associated with each muscle group or type of exercise. The cards would be equipped with NFC technology and would transfer the exercise information, instructions, and data to your smartwatch. This makes it so that the smartwatch (or other wearable) could track your movements & provide haptic and visual feedback on whether the exercises were performed correctly, as well as track reps for each exercise. When your activity was complete, the application would display a summary of your session and progress towards your overall goal.",
+          faces: [
+            { label: "Front", title: "The exercise", points: ["One muscle group and movement", "Color-coded by group or type"], tone: "#033f63" },
+            { label: "Back", title: "The reason to do it", points: ["Examples of the activities this exercise will empower you to do"], tone: "#f87666" },
           ],
+          summary: "**In use:** a physical therapist picks the week’s cards, you hang them where you exercise, and NFC sends each one to a smartwatch for rep tracking, form feedback, and a session summary.",
         },
       ],
       subsections: [
         {
-          heading: "Pivot - Alternate Use Cases Considered",
+          heading: "Pivot - alternate use cases considered",
           collapsible: true,
           /** Shown without its own heading or divider, right under the card concept image. */
           noHeading: true,
           collapseLabel: "Alternate paths considered",
           paras: [
-            "Although we pivoted away from these initial concepts, we gained many valuable insights from exploring these use cases. All features demonstrated ended up reappearing in our final product. We didn't choose to pursue these directions because they were not as effective at addressing our research findings and goals.",
+            "Although we pivoted away from these initial concepts, we gained many valuable insights from exploring these use cases. All the features demonstrated ended up reappearing in our final product. We didn't choose to pursue these directions because they were not as effective at addressing our research findings and goals.",
           ],
           gallery: {
             cols: 2,
@@ -255,73 +262,73 @@ export const commit2fit: Project = {
               c2f("usecase-4.png", 2400, 1313, "Use case 4 of 4: a sketched scenario with its caption."),
             ],
           },
-          intro: "We also explored two other product directions: an alarm clock and a light.",
+          intro: "We also explored 2 other product directions: an alarm clock and a light.",
           introFirst: true,
           imageCards: [
             {
-              text: "An alarm clock that could alert the patient in their environment.",
+              text: "An alarm clock that could alert the patient in their environment",
               image: idea("direction-2.jpg", 2048, 1535, "Storyboard sketch of the alarm clock concept: a bedside alarm, a phone, an exercise in the home, a backyard stretch, and a smartwatch with a goal."),
               description: [
-                "This idea consists of a smart alarm clock. In the morning, it gives a wake up alarm and gives the direction that, “you have 5 minutes to go outside”. It then gives recommendations of different exercises to do on the way out. This idea seeks to build upon the need for external motivation and help with creating habits. It does this by scheduling a time for the exercise in a consistent location. This design is intended to get the ball rolling. By habit stacking and creating a consistent environment, this design helps to eliminate mental blocks that may come from knowing you have to force yourself to exercise - you just have to get outside. After an exercise is complete an image of a custom goal is displayed reinforcing that the habit they are building is more valuable than the actions alone.",
+                "This idea consists of a smart alarm clock. In the morning, it gives a wake-up alarm and the direction, “You have 5 minutes to go outside.” It then recommends different exercises to do on the way out. This idea seeks to build upon the need for external motivation and help with creating habits. It does this by scheduling a time for the exercise in a consistent location. This design is intended to get the ball rolling. By habit stacking and creating a consistent environment, this design helps to eliminate mental blocks that may come from knowing you have to force yourself to exercise – you just have to get outside. After an exercise is complete, an image of a custom goal is displayed, reinforcing that the habit they are building is more valuable than the actions alone.",
               ],
             },
             {
-              text: "A light that could connect communities of patients.",
+              text: "A light that could connect communities of patients",
               image: idea("direction-3.png", 1226, 1622, "Sketch of the Silicon Light Community concept: a dome of friends’ lights, a wearable rep counter, and handwritten notes on how it works."),
               description: [
-                "This design consists of a dome shaped device that has bulbs that light up to represent each of your friends. When you finish your physical therapy routine for the day, you push a button and that button then lights up for you and your friends. If one of your community members sees that your button is not lit, they could send you a reminder to complete the activity for the day. This idea covered several of the user needs we found in our research, such as desire for community or group activities, being held accountable by the physical presence of someone, or someone knowing that you haven’t done your exercises, and a need for a reminder to do your exercises in a specific environment. It is more geared towards our “community seeker” archetype.",
+                "This design consists of a dome-shaped device that has bulbs that light up to represent each of your friends. When you finish your physical therapy routine for the day, you push a button, and that button then lights up for you and your friends. If one of your community members sees that your button is not lit, they could send you a reminder to complete the activity for the day. This idea covered several of the user needs we found in our research, such as a desire for community or group activities, accountability from someone’s physical presence or from someone knowing that you haven’t done your exercises, and a need for a reminder to do your exercises in a specific environment. It is more geared towards our “community seeker” archetype.",
               ],
             },
           ],
         },
         {
-          heading: "User Archetypes",
+          heading: "User archetypes",
           labelOnly: true,
           profiles: [
             {
-              title: "“Goal Motivated”",
+              title: "“Goal motivated”",
               image: c2f("archetype-goal.jpg", 2400, 2400, "Illustration of the Goal Motivated archetype."),
               groups: [
                 {
-                  label: "Core Needs:",
+                  label: "Core needs:",
                   items: [
-                    "Need a goal to work towards, and a process to do so (tracking, taking notes, etc.)",
-                    "Success to them is seeing a metric improve or increase.",
+                    "Needs a goal to work towards, and a process to do so (tracking, taking notes, etc.)",
+                    "Success to them is seeing a metric improve or increase",
                     "It is important to them to be able to measure their progress and see improvement",
                   ],
                 },
                 {
                   label: "Behaviors:",
                   items: [
-                    "Always thinking of the “big picture” or end results to work towards in their lives.",
-                    "Breaking down larger goals into smaller, attainable steps.",
+                    "Always thinking of the “big picture” or end results to work towards in their lives",
+                    "Breaking down larger goals into smaller, attainable steps",
                     "Struggles with fitting all of their goals into their day",
                     "Has a smartwatch and loves music as a form of motivation",
-                    "Is willing to follow a plan or treatment that will ultimately help them in their efforts to reach their goals.",
+                    "Is willing to follow a plan or treatment that will ultimately help them in their efforts to reach their goals",
                   ],
                 },
               ],
             },
             {
-              title: "“Community Seeker”",
+              title: "“Community seeker”",
               image: c2f("archetype-community.jpg", 2400, 2400, "Illustration of the Community Seeker archetype."),
               groups: [
                 {
-                  label: "Core Needs:",
+                  label: "Core needs:",
                   items: [
                     "Wants more fun and silliness in their exercise",
-                    "To return to full health so that they can exercise with their friends again",
-                    "Needs a connection and trust with their PT in order to be motivated to keep going back",
+                    "Wants to return to full health so they can exercise with friends again",
+                    "Needs connection and trust with their PT in order to be motivated to keep going back",
                   ],
                 },
                 {
                   label: "Behaviors:",
                   items: [
-                    "Chooses group activities over solo, such as group exercise classes, hikes with friends, etc.",
+                    "Chooses group activities over solo ones, such as group exercise classes, hikes with friends, etc.",
                     "Is more likely to stick to meaningful habits or activities if they are in community",
                     "Gravitates towards group therapy or apps to help them motivate themselves",
                     "May stop going to physical therapy if they don’t trust their therapist or don’t feel they are being listened to",
-                    "Struggles with self-motivation, and needs external support to get started",
+                    "Struggles with self-motivation and needs external support to get started",
                   ],
                 },
               ],
@@ -334,17 +341,17 @@ export const commit2fit: Project = {
       heading: "Design",
       subsections: [
         {
-          heading: "User Flows",
+          heading: "User flows",
           noHeading: true,
           gallery: {
             cols: 1,
             items: [
               c2f("userflow-1-clean.png", 2036, 959, "User flow diagram for setting up habit stacking in the companion app. A patient opens the Exercise tab and sees their weekly exercises. If a reminder is already set up, the app shows its details and asks whether to stack another habit; if not, it shows an Add a Reminder banner and asks whether they want a notification. They then select exercises and a start date, choose a time or, for location-based reminders, enable location sharing and pick a location, add an optional early reminder or repeat, and save.", { bare: true, diagram: "reminders",
-                label: "User Flow 1",
-                heading: "Set up habit stacking on companion app",
+                label: "User flow 1",
+                heading: "Set up habit stacking on the companion app",
               }),
-              c2f("userflow-2-clean.png", 1599, 802, "User flow diagram for planning exercises based on social connectivity. A buddy sends a nudge. If the patient wants to do today's exercise, a new session autoplays, they complete it, see the session summary, and land on the Community page where the Daily Buddy Challenge progress bar grows. If not, they long-press the notification to mark it complete or snooze it for 15, 30 or 60 minutes; a snooze brings a notification at the chosen time, otherwise the exercise is marked complete.", { bare: true, diagram: "nudge",
-                label: "User Flow 2",
+              c2f("userflow-2-clean.png", 1599, 802, "User flow diagram for planning exercises based on social connectivity. A buddy sends a nudge. If the patient wants to do today's exercise, a new session autoplays, they complete it, see the session summary, and land on the Community page where the daily buddy challenge progress bar grows. If not, they long-press the notification to mark it complete or snooze it for 15, 30 or 60 minutes; a snooze brings a notification at the chosen time, otherwise the exercise is marked complete.", { bare: true, diagram: "nudge",
+                label: "User flow 2",
                 heading: "Planning exercises based on social connectivity",
               }),
             ],
@@ -352,7 +359,7 @@ export const commit2fit: Project = {
         },
         {
           heading: "Prototypes",
-          title: "From paper to mid-fidelity in four stages",
+          title: "From paper to mid-fidelity in 4 stages",
           stages: [
             {
               name: "Paper prototype",
@@ -361,7 +368,7 @@ export const commit2fit: Project = {
                 paper("paper-2.jpg", 1800, 2400, "Paper prototype: a home screen on sticky notes with a notification that the PT uploaded exercises, an accountability group prompt, and a tab bar."),
                 paper("paper-3.jpg", 1800, 2400, "Paper prototype: a Calf Raises tutorial screen with a video placeholder and step-by-step directions."),
                 paper("paper-4.jpg", 1800, 2400, "Paper prototype: a progress screen with a goal, rep counts, a progress chart, and a November calendar."),
-                paper("paper-5.jpg", 1800, 2400, "Paper prototype: six notification strips, such as congratulating a friend on completing their exercises or sending a reminder."),
+                paper("paper-5.jpg", 1800, 2400, "Paper prototype: 6 notification strips, such as congratulating a friend on completing their exercises or sending a reminder."),
                 paper("paper-6.jpg", 2400, 1800, "Paper prototype: Feed, Dashboard, and Leaderboard screens drawn on orange paper."),
               ],
             },
@@ -384,7 +391,7 @@ export const commit2fit: Project = {
                 mask: "/images/commit2fit/wix/phone-mask.png",
                 width: 732,
                 height: 1358,
-                alt: "Screen recording of the low-fidelity prototype, starting on an onboarding screen that reads Plan: set up times that your exercises will fit in your life.",
+                alt: "Screen recording of the low-fidelity prototype, starting on the dashboard that welcomes Sara and moving through the app.",
               },
             },
             {
@@ -395,37 +402,37 @@ export const commit2fit: Project = {
                 mask: "/images/commit2fit/wix/phone-mask-titanium.png",
                 width: 732,
                 height: 1358,
-                alt: "Screen recording of the mid-fidelity prototype, starting on the Commit2Fit welcome screen with a Get Started button and moving through the app.",
+                alt: "Screen recording of the mid-fidelity prototype, starting on the dashboard that welcomes Sara and moving through the app.",
               },
             },
           ],
         },
         {
-          heading: "Information Architecture",
+          heading: "Information architecture",
           labelOnly: true,
           gallery: {
             cols: 1,
-            items: [c2f("info-architecture.png", 1861, 1139, "Information architecture diagram of the Commit2Fit companion app. After onboarding, the Home screen leads to three main tabs: Exercises (new cards, sessions, weekly lists and reminders), Community (groups, challenges and the feed) and User profile (settings, goals and general reminders). Home also holds an alert, a start-session button and widgets for the buddy nudge, streak and goal progress.", { bare: true, diagram: "sitemap" })],
+            items: [c2f("info-architecture.png", 1861, 1139, "Information architecture diagram of the Commit2Fit companion app. After onboarding, the Home screen leads to 3 main tabs: Exercises (new cards, sessions, weekly lists and reminders), Community (groups, challenges and the feed) and User profile (settings, goals and general reminders). Home also holds an alert, a start-session button and widgets for the buddy nudge, streak and goal progress.", { bare: true, diagram: "sitemap" })],
           },
         },
         {
-          heading: "Style Guide",
+          heading: "Style guide",
           labelOnly: true,
           gallery: {
             cols: 2,
             items: [
               c2f("style-palette.jpg", 2400, 1896, "Color palette with primary, secondary, and accent colors, each labeled with its name, hex code, and CMYK value.", {
-             heading: "Color Palette",
-             caption: "Color Name · Hex Code (digital) · CMYK (for print)",
+             heading: "Color palette",
+             caption: "Color name\nHex code (digital)\nCMYK (for print)",
            }),
-              c2f("style-variations.jpg", 2400, 1896, "Variations of each primary and accent color.", { heading: "Color Variations" }),
+              c2f("style-variations.jpg", 2400, 1896, "Variations of each primary and accent color.", { heading: "Color variations" }),
             ],
           },
         },
         {
-          heading: "Color Coordinated Cards",
+          heading: "Color-coordinated cards",
           paras: [
-            "Each accent color and its variations is associated with a different main muscle group targeted by the exercise.",
+            "Each accent color and its variations are associated with a different main muscle group targeted by the exercise.",
           ],
           gallery: {
             layout: "dock",
@@ -443,11 +450,11 @@ export const commit2fit: Project = {
     },
     {
       heading: "Design Solution",
-      title: "Cards + Companion App was the solution",
+      title: "Cards + a companion app were the solution",
       paras: [
         "A set of cards and a companion app that leverage the power of habit stacking and community accountability to help adults adhere to their at-home physical therapy plans.",
       ],
-      intro: "Key Features",
+      intro: "Key features",
       bullets: [
         "Habit stacking guidance",
         "Online PT community",
@@ -462,59 +469,59 @@ export const commit2fit: Project = {
       },
       features: [
         {
-          heading: "Adapting Exercises into Existing Routines",
+          heading: "Adapting exercises into existing routines",
           paras: [
             "Habit stacking is a method to create new habits by linking them to existing ones. Patients are more likely to complete their exercises if they are **reminded in a time of transition** between activities or before/during/after an **existing habit** such as brushing their teeth, coming home from work, or brewing their morning coffee.",
-            "With this feature, patients have fewer barriers in introducing new exercises into their existing routine.",
+            "With this feature, patients have fewer barriers to introducing new exercises into their existing routine.",
           ],
           chips: true,
           imageWide: true,
           listLabel: "Opt-in notifications",
           listIntro: "Completely customizable by:",
-          list: ["Exercise(s)", "Time-based OR Location-based", "Repetition", "Early reminder"],
+          list: ["Exercise(s)", "Time-based OR location-based", "Repetition", "Early reminder"],
           image: c2f("solution-habit-stacking-tight.png", 2156, 2066, "Companion app screens for setting up habit stacking and opt-in notifications.", { bare: true }),
         },
         {
-          heading: "Building Accountability through Online Community",
+          heading: "Building accountability through online community",
           paras: [
-            "Personalized, **community-driven** support groups that connect people navigating similar physical therapy journeys - motivating them through shared accountability, friendly competition, and encouragement to complete their exercises more consistently. Patients can opt in to these features.",
+            "Personalized, **community-driven** support groups that connect people navigating similar physical therapy journeys – motivating them through shared accountability, friendly competition, and encouragement to complete their exercises more consistently. Patients can opt in to these features.",
           ],
           chips: true,
           list: [
-            "PT Focused Group Participation",
-            "Daily Buddy Challenges",
-            "Daily Leaderboard",
-            "Community Encouragement Feed",
-            "Progress & Goal Sharing",
+            "PT-focused group participation",
+            "Daily buddy challenges",
+            "Daily leaderboard",
+            "Community encouragement feed",
+            "Progress & goal sharing",
           ],
           image: c2f("solution-community-tight.png", 951, 910, "Companion app community screens with a buddy challenge, a daily leaderboard, and an encouragement feed.", { bare: true }),
         },
         {
-          heading: "Increasing Confidence through Education",
+          heading: "Increasing confidence through education",
           paras: [
-            "Simple, **instructive physical and digital exercise cards** designed for PT patients, delivered in small, manageable sets to serve as effective reminders. When paired with the companion app videos, the system builds confidence, clarifies purpose, and reinforces that exercises are achievable and meaningful.",
+            "Simple, **instructive physical and digital exercise cards** are designed for PT patients and delivered in small, manageable sets to serve as effective reminders. When paired with the companion app videos, the system builds confidence, clarifies purpose, and reinforces that exercises are achievable and meaningful.",
           ],
           list: [
-            "Incremental distribution of cards by PT to prevent overwhelm and guide progression",
+            "Incremental distribution of cards by the PT to prevent overwhelm and guide progression",
             "Form improvement tips",
             "QR code on card opens digital version in app",
-            "Step-by-Step written, video, and audio guidance",
+            "Step-by-step written, video, and audio guidance",
             "Frequency and duration guidance",
             "Muscle group color coding for immediate focus",
           ],
           image: c2f("solution-education-tight.png", 1342, 1655, "Physical exercise cards beside the companion app’s digital exercise guidance.", { bare: true }),
         },
         {
-          heading: "Helping Motivate through Prioritizing Personal Goals",
+          heading: "Helping motivate by prioritizing personal goals",
           paras: [
-            "Having a personal goal outside of your Physical Therapy achievements can **help with motivation** because it is valuable to the individual patient. Recovery progress can be linked to an activity they previously enjoyed that they want to be able to partake in again.",
+            "Having a personal goal outside of your physical therapy achievements can **help with motivation** because it is valuable to the individual patient. Recovery progress can be linked to an activity they previously enjoyed that they want to be able to partake in again.",
           ],
           list: [
-            "Lifetime Statistics Tracked",
-            "Progress bar shown around goal icon and adjusts daily",
+            "Lifetime statistics tracked",
+            "Progress bar around the goal icon adjusts daily",
             "Goals can be adjusted at any time",
-            "Milestones can break down long term goals into achievable short-term targets",
-            "Seeing friend's goals adds interest and a level of humanity to recovery",
+            "Milestones can break down long-term goals into achievable short-term targets",
+            "Seeing friends' goals adds interest and a level of humanity to recovery",
           ],
           image: c2f("solution-goals-tight.png", 657, 1322, "Companion app goal screens with a daily progress ring, lifetime statistics, and milestones.", { bare: true }),
         },
@@ -530,7 +537,7 @@ export const commit2fit: Project = {
       cards: [
         {
           title: "What worked",
-          text: "Tying every feature back to a research finding kept the project focused. Sketching 29 ideas and then pivoting from an alarm clock and a light to cards plus an app gave us a stronger direction than any single early idea.",
+          text: "Tying every feature back to a research finding kept the project focused. Sketching 30 ideas and then pivoting from an alarm clock and a light to cards plus an app gave us a stronger direction than any single early idea.",
         },
         {
           title: "What I'd do differently",

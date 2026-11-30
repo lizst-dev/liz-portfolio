@@ -1,57 +1,84 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useFrames } from "./useFrames";
 
 /**
- * The animation, one frame at a time: how many of the six rows are showing, which machine is selected, and how long
- * the frame lasts in ms. The open section is row 4: it arrives on the dual-laser machine, switches to the quad-laser
- * one, and then the last two rows follow.
+ * The animation, one frame at a time, as how long each lasts in ms:
+ * 0 the machine step is open · 1 the quad laser is picked · 2 the step is checked off · 3 Laser power opens with two inputs ·
+ * 4 the chosen machine is called out · 5 two more inputs unfold.
  */
-const FRAMES = [
-  { shown: 0, machine: 0, wait: 500 },
-  { shown: 1, machine: 0, wait: 500 },
-  { shown: 2, machine: 0, wait: 500 },
-  { shown: 3, machine: 0, wait: 500 },
-  { shown: 4, machine: 0, wait: 2000 },
-  { shown: 4, machine: 1, wait: 1500 },
-  { shown: 5, machine: 1, wait: 500 },
-  { shown: 6, machine: 1, wait: 4000 },
-];
-const ROWS = 6;
+const WAITS = [1400, 900, 1200, 1700, 1100, 4500] as const;
+const PICKED = 1;
+const CHECKED = 2;
+const OPENED = 3;
+const LINKED = 4;
+const FOUR = 5;
 
-/** Fades and lifts a row into place when its turn comes. It keeps its space while hidden, so nothing jumps. */
-function Step({ show, children }: { show: boolean; children: React.ReactNode }) {
+/** Opens and closes a block by its height. */
+function Fold({ open, children }: { open: boolean; children: React.ReactNode }) {
   return (
-    <div inert={!show} className={`transition-[opacity,translate] duration-500 ease-out ${show ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
-      {children}
+    <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+      <div className="overflow-hidden">{children}</div>
     </div>
   );
 }
 
-const MACHINES = [
-  { name: "Dual Laser", lasers: 2 },
-  { name: "Quad Laser", lasers: 4 },
-] as const;
-
 function Chevron({ open = false }: { open?: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={`size-4 shrink-0 ${open ? "rotate-90" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className={`size-4 shrink-0 transition-[rotate] duration-300 ${open ? "rotate-90" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="m9 6 6 6-6 6" />
     </svg>
   );
 }
 
-/** A collapsed section of the checklist: a box, a line standing in for its name, and a closed chevron. */
-function CollapsedRow({ done, width }: { done: boolean; width: string }) {
+/** A checklist box whose check draws itself in. */
+function Box({ done }: { done: boolean }) {
   return (
-    <div aria-hidden="true" className={`flex h-8 items-center gap-3 rounded-md border border-line/70 bg-white px-4 text-teal-deep/50 shadow-[0_3px_8px_rgb(3_40_64/0.08)] ${done ? "" : "opacity-50"}`}>
-      <span className="relative size-4 shrink-0 rounded-[4px] border-2 border-teal-deep">
-        {done && (
-          <svg viewBox="0 0 24 24" className="absolute -top-1 left-0 size-[18px] text-[#5f7a58]" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m4 13 5 5L21 4" />
-          </svg>
-        )}
-      </span>
+    <span className="relative size-5 shrink-0 rounded-[5px] border-2 border-teal-deep">
+      <svg viewBox="0 0 24 24" className="absolute -top-1.5 left-0 size-[23px] text-[#5f7a58]" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m4 13 5 5L21 4" pathLength={1} strokeDasharray="1 1" className={`transition-[stroke-dashoffset,opacity] duration-500 ${done ? "opacity-100 [stroke-dashoffset:0]" : "opacity-0 [stroke-dashoffset:1]"}`} />
+      </svg>
+    </span>
+  );
+}
+
+/** One section of the checklist: its box, its name and, when open, its contents. */
+function Row({ title, done = false, open, children }: { title: React.ReactNode; done?: boolean; open: boolean; children: React.ReactNode }) {
+  return (
+    <div className={`rounded-lg border bg-white transition-[border-color,box-shadow] duration-500 ${open ? "border-teal-deep/25 shadow-[0_14px_32px_rgb(3_40_64/0.14)]" : "border-line shadow-[0_3px_8px_rgb(3_40_64/0.08)]"}`}>
+      <div className="flex min-h-12 items-center gap-3 px-4 py-2">
+        <Box done={done} />
+        <p className="min-w-0 flex-1 font-semibold leading-snug">{title}</p>
+        <span className="text-teal-deep">
+          <Chevron open={open} />
+        </span>
+      </div>
+      <Fold open={open}>{children}</Fold>
+    </div>
+  );
+}
+
+/** The chosen machine, in the one color that ties the choice to the inputs it adds. */
+function Quad({ pulse = false, label = "Quad laser" }: { pulse?: boolean; label?: string }) {
+  return <span className={`inline-block whitespace-nowrap rounded-md bg-highlight px-1.5 transition-[scale,box-shadow] duration-500 ${pulse ? "scale-110 shadow-[0_0_0_3px_var(--color-coral)]" : ""}`}>{label}</span>;
+}
+
+function LaserInput({ n, added = false }: { n: number; added?: boolean }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="w-16 shrink-0 text-[15px] font-semibold">Laser {n}</span>
+      <span className={`h-9 min-w-0 flex-1 rounded-md border-2 ${added ? "border-coral bg-highlight/40" : "border-deep/20 bg-white"}`} />
+      <span className="w-4 shrink-0 text-[15px] font-semibold text-muted">W</span>
+    </div>
+  );
+}
+
+/** A section not reached yet: faded, with a line standing in for its name. */
+function LaterRow({ width }: { width: string }) {
+  return (
+    <div className="flex h-9 items-center gap-3 rounded-lg border border-line bg-white px-4 text-teal-deep opacity-45">
+      <span className="size-5 shrink-0 rounded-[5px] border-2 border-teal-deep" />
       <span className="h-1.5 rounded-full bg-teal-deep/30" style={{ width }} />
       <span className="ml-auto">
         <Chevron />
@@ -60,156 +87,74 @@ function CollapsedRow({ done, width }: { done: boolean; width: string }) {
   );
 }
 
-function LaserInput({ n }: { n: number }) {
+function Checklist({ frame }: { frame: number }) {
+  const picked = frame >= PICKED;
+  const checked = frame >= CHECKED;
   return (
-    <div className="flex items-center gap-3">
-      <span className="w-16 shrink-0 text-[15px] font-semibold">Laser {n}</span>
-      <span aria-hidden="true" className="h-10 min-w-0 flex-1 rounded-md border border-deep/30 bg-white" />
-      {/* The unit, drawn as a closed dropdown */}
-      <span className="flex h-10 shrink-0 items-center gap-1 rounded-md border border-deep/30 bg-card px-2.5 text-[15px] font-semibold">
-        W
-        <span className="text-muted">
-          <Chevron open />
-        </span>
-      </span>
+    <div className="space-y-2">
+      <Row done={checked} open={!checked} title={checked ? <>Machine selected: <Quad pulse={frame === LINKED} label="quad laser" /></> : "Select machine"}>
+        <div className="grid grid-cols-2 gap-3 border-t border-line p-4">
+          {["Dual laser", "Quad laser"].map((name, i) => {
+            const on = i === 1 && picked;
+            return (
+              <span key={name} className={`relative flex items-center gap-2.5 rounded-md border-2 px-3 py-2 text-[15px] font-semibold transition-colors duration-300 ${on ? "border-coral bg-highlight" : "border-deep/20 bg-white"}`}>
+                <span className={`size-4 shrink-0 rounded-full border-2 transition-[border-width,border-color] duration-300 ${on ? "border-[5px] border-teal-deep" : "border-deep/35"}`} />
+                {name}
+                {/* The tap that picks it */}
+                {i === 1 && <span className={`absolute right-5 top-1/2 size-7 -translate-y-1/2 rounded-full bg-deep/25 transition-[scale,opacity] duration-700 ${frame === 0 ? "scale-50 opacity-100" : "scale-[1.8] opacity-0"}`} />}
+              </span>
+            );
+          })}
+        </div>
+      </Row>
+
+      <Row open={frame >= OPENED} title="Laser power">
+        <div className="border-t border-line p-4">
+          {/* Says why the number of inputs is about to change */}
+          <Fold open={frame >= LINKED}>
+            {/* The padding leaves room for the pulse ring, which the fold would otherwise clip */}
+            <p className="mb-2 py-1 text-center text-[15px] font-semibold leading-relaxed">
+              <Quad pulse={frame === LINKED} /> <span aria-hidden="true">→</span> 4 laser inputs
+            </p>
+          </Fold>
+          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+            <LaserInput n={1} />
+            <LaserInput n={2} />
+          </div>
+          <Fold open={frame >= FOUR}>
+            <div className="grid gap-x-6 gap-y-3 pt-3 sm:grid-cols-2">
+              <LaserInput n={3} added />
+              <LaserInput n={4} added />
+            </div>
+          </Fold>
+        </div>
+      </Row>
+
+      <LaterRow width="38%" />
+      <LaterRow width="50%" />
     </div>
   );
 }
 
 /**
- * An illustration of the operator checklist adapting to the machine: finished sections stay collapsed, and the open
- * "Machine Selection & Laser Power" section shows one power input per laser. While on screen the rows arrive one after
- * another, with the machine switching along the way, and the sequence repeats. Once the visitor picks a machine, every
- * row stays put on their choice. Visitors who prefer reduced motion see it complete and still.
+ * An illustration of the operator checklist adapting to the machine: picking a quad laser machine checks off that step,
+ * and the Laser power step goes from two inputs to four. It loops while on screen; visitors who prefer reduced motion
+ * see it complete and still.
  */
 export function LaserChecklist() {
   const ref = useRef<HTMLDivElement>(null);
-  const [frame, setFrame] = useState<number | null>(null); // null: not animating, everything shown
-  const [choice, setChoice] = useState(0); // the visitor's machine, once they pick one
-  const [taken, setTaken] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [hovering, setHovering] = useState(false); // hold still while the pointer is on the switch
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || taken || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.4) {
-          setFrame((f) => f ?? 0);
-          setPlaying(true);
-        }
-        else if (!entry.isIntersecting) {
-          // Fully out of view: rewind, so it starts from the top next time
-          setPlaying(false);
-          setFrame(0);
-        }
-      },
-      { threshold: [0, 0.4] },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [taken]);
-
-  useEffect(() => {
-    if (!playing || hovering || frame === null) return;
-    const timer = setTimeout(() => setFrame((frame + 1) % FRAMES.length), FRAMES[frame].wait);
-    return () => clearTimeout(timer);
-  }, [playing, hovering, frame]);
-
-  const shown = frame === null ? ROWS : FRAMES[frame].shown;
-  const selected = frame === null ? choice : FRAMES[frame].machine;
-  const dual = MACHINES[selected].lasers === 2;
-  const pick = (i: number) => {
-    setTaken(true);
-    setPlaying(false);
-    setChoice(i);
-    setFrame(null);
-  };
-  const label = (i: number) => (
-    <button
-      type="button"
-      aria-pressed={selected === i}
-      onClick={() => pick(i)}
-      className={`min-h-10 cursor-pointer text-[15px] font-semibold transition-colors duration-500 ${selected === i ? "text-deep" : "text-muted"}`}
-    >
-      {MACHINES[i].name}
-    </button>
-  );
-  const slide = "grid transition-[grid-template-rows,opacity] duration-500 ease-in-out";
+  const { frame } = useFrames(ref, WAITS);
 
   return (
-    <div ref={ref} className={`mx-auto py-2 sm:w-3/4`}>
-      <div className="space-y-1.5">
-        <Step show={shown >= 1}>
-          <CollapsedRow done width="46%" />
-        </Step>
-        <Step show={shown >= 2}>
-          <CollapsedRow done width="32%" />
-        </Step>
-        <Step show={shown >= 3}>
-          <CollapsedRow done width="54%" />
-        </Step>
-
-        <Step show={shown >= 4}>
-          <div className="rounded-lg border border-teal-deep/15 bg-white shadow-[0_14px_32px_rgb(3_40_64/0.14)]">
-            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
-              <span aria-hidden="true" className="size-5 shrink-0 rounded-[5px] border-2 border-teal-deep" />
-              <p className="min-w-0 flex-1 font-semibold leading-snug">Machine Selection &amp; Laser Power</p>
-              <span className="text-teal-deep">
-                <Chevron open />
-              </span>
-            </div>
-            <div className="p-4">
-              <div role="group" aria-label="Machine selection" onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)} onPointerLeave={() => setHovering(false)} className="group relative mx-auto mb-3 flex w-fit items-center gap-2.5">
-                <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-deep px-3 py-1 text-[13px] font-semibold text-white opacity-0 shadow-surface transition-[opacity,translate] duration-200 after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-x-[6px] after:border-t-[6px] after:border-x-transparent after:border-t-deep group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">
-                  click me!
-                </span>
-                {label(0)}
-                {/* The switch: knob on the left for the first machine, on the right for the second */}
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={selected === 1}
-                  aria-label={MACHINES[1].name}
-                  onClick={() => pick(selected === 1 ? 0 : 1)}
-                  className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full bg-[linear-gradient(160deg,var(--color-coral),var(--color-dusk))]"
-                >
-                  <span aria-hidden="true" className={`absolute left-[3px] top-[3px] size-[18px] rounded-full bg-white shadow-[1px_2px_4px_rgb(3_40_64/0.3)] transition-[translate] duration-500 ease-in-out ${selected === 1 ? "translate-x-5" : "translate-x-0"}`} />
-                </button>
-                {label(1)}
-              </div>
-              <div className="grid gap-x-6 sm:grid-cols-2">
-                <LaserInput n={1} />
-                <div className="mt-3 sm:mt-0">
-                  <LaserInput n={2} />
-                </div>
-              </div>
-              {/* Lasers 3 and 4 fold away on the dual-laser machine */}
-              <div inert={dual} className={`${slide} ${dual ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"}`}>
-                <div className="overflow-hidden">
-                  <div className="grid gap-3 pt-3 sm:grid-cols-2 sm:gap-x-6">
-                    <LaserInput n={3} />
-                    <LaserInput n={4} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Step>
-
-        <Step show={shown >= 5}>
-          <CollapsedRow done={false} width="38%" />
-        </Step>
-        <Step show={shown >= 6}>
-          <CollapsedRow done={false} width="50%" />
-        </Step>
-      </div>
-      {/* Takes back the height lasers 3 and 4 give up, so the page below never jumps while this loops */}
-      <div aria-hidden="true" className={`${slide} ${dual ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden">
-          <div className="h-[104px] sm:h-[52px]" />
+    <div ref={ref} role="img" aria-label="A checklist: the quad laser machine is selected and that step is checked off. Because the machine is a quad laser, the Laser power step changes from 2 power inputs to 4." className="mx-auto grid py-2 sm:w-3/4">
+      {/* Unseen copies of the tallest moments hold the space, so the page below never jumps while this loops */}
+      {[0, FOUR].map((f) => (
+        <div key={f} inert className="invisible [grid-area:1/1]">
+          <Checklist frame={f} />
         </div>
+      ))}
+      <div className="[grid-area:1/1]">
+        <Checklist frame={frame} />
       </div>
     </div>
   );

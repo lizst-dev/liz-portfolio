@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { shown } from "./shown";
 
 /**
  * Hides the top bar (`#site-header`) while scrolling down and brings it back on a small scroll up,
@@ -14,16 +15,16 @@ export function NavAutoHide({ hide = true }: { hide?: boolean }) {
     const TOP = 80; // always visible this close to the top
     const STEP = 6; // ignore tiny scroll jitters
     // Over a dark case-study header the nav turns light, until the content scrolls up over that header.
-    const dark = document.querySelector<HTMLElement>("[data-dark-hero]");
+    const dark = shown("[data-dark-hero]")[0];
     const tint = () => { if (dark) header.setAttribute("data-light", String(window.scrollY < dark.offsetHeight - 70)); };
     tint();
     let last = window.scrollY;
     const set = (hidden: boolean) => header.setAttribute("data-hidden", String(hidden));
     // Once scrolled off the top, the nav gets a flat backing so it never sits bare on top of page text.
     // A busy photo header (marked data-paper-hero) gets the strip from the start.
-    const busy = Boolean(document.querySelector("[data-paper-hero]"));
+    const busy = shown("[data-paper-hero]").length > 0;
     // A header with open sky under the nav (data-clear-hero) stays bare until the content scrolls up to the bar.
-    const sky = document.querySelector<HTMLElement>("[data-clear-hero]");
+    const sky = shown("[data-clear-hero]")[0];
     // The full name also shrinks to the monogram as soon as the page moves (data-shrunk).
     const mark = () => {
       const bare = sky ? sky.offsetHeight - 70 : 60;

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AnomalyTablet } from "./AnomalyTablet";
 import { CardDeck } from "./CardDeck";
 import { CardVideo } from "./CardVideo";
 import { HoverVideo } from "./HoverVideo";
@@ -20,10 +21,20 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The picture half of a card: Commit2Fit's phone and exercise cards, Uber's phone recording, or a still image that fills
- * the space. Phones are drawn a little small to suit the compact card.
+ * The picture half of a card: Blue Origin's tablet, Commit2Fit's phone and exercise cards, Uber's phone recording, or a
+ * still image that fills the space. Phones are drawn a little small to suit the compact card.
  */
 function Visual({ project: p }: { project: Project }) {
+  if (p.homeTablet)
+    return (
+      <div className="relative size-full px-3 pb-7 pt-3">
+        {/* A size container, so the tablet can be as big as fits both ways */}
+        <div className="flex size-full items-center justify-center [container-type:size]">
+          <AnomalyTablet label={p.homeTablet.alt} />
+        </div>
+        <p className="absolute bottom-2 left-3 text-[12px] leading-none text-muted">*Representation only</p>
+      </div>
+    );
   if (p.homeDeck)
     return (
       <div className="flex size-full items-center justify-center overflow-hidden p-4">
@@ -63,7 +74,7 @@ function Visual({ project: p }: { project: Project }) {
 
 /**
  * A case study on the home page, ruled like a drawing sheet: a numbered header with the status, the picture beside the
- * summary, role and outcome in columns, and a "Read case study" bar. The whole card is the link, and it wiggles and
+ * summary (on its left, or its right with `cardFlip`), role and outcome in columns, and a "Read case study" bar. The whole card is the link, and it wiggles and
  * lifts on hover (see .lift-card).
  */
 export function ProjectCard({ project: p, number }: { project: Project; number: number }) {
@@ -77,12 +88,12 @@ export function ProjectCard({ project: p, number }: { project: Project; number: 
       </div>
       <div className="grid md:grid-cols-2">
         {/* The picture fills whatever height the text gives it, so a tall animation can't stretch the card */}
-        <div className="relative min-h-[270px] bg-sand">
+        <div className={`relative min-h-[270px] bg-sand ${p.cardFlip ? "md:order-last" : ""}`}>
           <div className="absolute inset-0">
             <Visual project={p} />
           </div>
         </div>
-        <article className="flex flex-col border-t-2 border-teal-deep md:border-l-2 md:border-t-0">
+        <article className={`flex flex-col border-t-2 border-teal-deep md:border-t-0 ${p.cardFlip ? "md:border-r-2" : "md:border-l-2"}`}>
           <div className="flex-1 px-6 py-4">
             <h3 className="mb-1.5 font-heading text-[28px] font-extrabold leading-tight">
               <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">

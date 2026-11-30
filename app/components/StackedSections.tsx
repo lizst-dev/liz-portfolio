@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { shown } from "./shown";
 
 /**
  * Makes each section of a case study slide up over the one before it, the way the page slides over the header.
@@ -11,7 +12,7 @@ import { useEffect } from "react";
  */
 export function StackedSections() {
   useEffect(() => {
-    const sheets = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
+    const sheets = shown("[data-stack]");
     if (!sheets.length) return;
     /** Where a section really sits on screen, and how far below that it is currently being held. */
     const real = (sheet: HTMLElement) => sheet.previousElementSibling!.getBoundingClientRect().top;

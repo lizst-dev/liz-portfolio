@@ -34,6 +34,8 @@ export type DiagramEdge = {
   at?: [number, number];
   dashed?: boolean;
   color?: string;
+  /** Run straight down: end under the starting point, not at the middle of the box below. */
+  drop?: boolean;
 };
 
 export type DiagramTheme = {
@@ -72,7 +74,7 @@ function anchor(n: Required<Pick<DiagramNode, "x" | "y" | "w" | "h">>, side: str
 }
 
 /** A polyline with softly rounded corners. */
-function roundedPath(pts: [number, number][], r = 12) {
+function roundedPath(pts: [number, number][], r = 8) {
   let d = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length - 1; i++) {
     const [px, py] = pts[i - 1];
@@ -80,7 +82,8 @@ function roundedPath(pts: [number, number][], r = 12) {
     const [nx, ny] = pts[i + 1];
     const l1 = Math.hypot(cx - px, cy - py);
     const l2 = Math.hypot(nx - cx, ny - cy);
-    const rr = Math.min(r, l1 / 2, l2 / 2);
+    // A corner never takes much of the stretch that follows, so a short run into a box keeps room for its arrowhead
+    const rr = Math.min(r, l1 / 2, l2 * 0.4);
     const ax = cx - ((cx - px) / l1) * rr;
     const ay = cy - ((cy - py) / l1) * rr;
     const bx = cx + ((nx - cx) / l2) * rr;
@@ -112,7 +115,7 @@ export function Diagram({
   /** Extra SVG drawn on top (a key). */
   children?: ReactNode;
 }) {
-  const pad = 6;
+  const pad = 12;
   const sized = new Map(
     nodes.map((n) => {
       const kind = n.kind ?? "step";
@@ -126,7 +129,9 @@ export function Diagram({
     const [ta, ts] = e.to.split(".");
     const a = sized.get(fa)!;
     const b = sized.get(ta)!;
-    const pts: [number, number][] = [anchor(a, fs), ...(e.via ?? []), anchor(b, ts)];
+    const start = anchor(a, fs);
+    const finish = anchor(b, ts);
+    const pts: [number, number][] = [start, ...(e.via ?? []), e.drop ? [start[0], finish[1]] : finish];
     const color = e.color ?? theme.line;
     const seg: [[number, number], [number, number]] = [pts[0], pts[1]];
     const at = e.at ?? ([(seg[0][0] + seg[1][0]) / 2, (seg[0][1] + seg[1][1]) / 2] as [number, number]);
@@ -159,7 +164,8 @@ export function Diagram({
   const nodeEls = Array.from(sized.values()).map((n) => {
     const { x, y, w, h, kind } = n;
     const pill = kind === "decision" || kind === "end";
-    const rx = pill ? h / 2 : kind === "note" ? 12 : 10;
+    // Tall pills keep gentler ends, so their top and bottom lines have room
+    const rx = pill ? Math.min(h / 2, 32) : kind === "note" ? 12 : 10;
     let fill = PAPER;
     let stroke = n.stroke ?? theme.line;
     let text = INK;
@@ -240,8 +246,10 @@ export function Diagram({
             viewBox="0 0 10 10"
             refX={8}
             refY={5}
-            markerWidth={9}
-            markerHeight={9}
+            // A fixed size, the same in every diagram, whatever the line's weight
+            markerUnits="userSpaceOnUse"
+            markerWidth={12}
+            markerHeight={12}
             orient="auto-start-reverse"
           >
             <path d="M1.5 1.5 L8 5 L1.5 8.5" fill="none" stroke={c} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />

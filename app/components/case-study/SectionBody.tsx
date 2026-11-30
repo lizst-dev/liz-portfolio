@@ -5,8 +5,10 @@ import { ChartCard, ChartGrid } from "../Chart";
 import { glass } from "../ui";
 import { Timeline } from "../Timeline";
 import { LaserChecklist } from "../LaserChecklist";
+import { Acronyms } from "../Acronyms";
 import { Notebook } from "../Notebook";
 import { UserGrowthWeb } from "../UserGrowthWeb";
+import { AnomalyFlow } from "../AnomalyFlow";
 import { type Section } from "../../data/projects";
 import { Bubble, Media, Quote, Rich, SEVERITY_TONE, SeverityBadge, SpeechBubble, slugify } from "./basics";
 import { Collapse, Fig, GalleryView } from "./figures";
@@ -107,7 +109,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
               <span aria-hidden="true" className="font-heading font-extrabold text-[28px] leading-none text-teal-deep">
                 {String(n + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-body font-semibold text-h4 leading-[1.15]">{c.title}</h3>
+              <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
               <p className="text-[16px] leading-snug"><Rich>{c.text}</Rich></p>
             </li>
           ))}
@@ -137,7 +139,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                   className="mx-auto size-24 sm:size-28"
                 />
               )}
-              <h3 className="font-body font-semibold text-h4 leading-[1.15]">{c.title}</h3>
+              <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
               <p className="whitespace-pre-line text-[16px] leading-snug"><Rich>{c.text}</Rich></p>
               {c.solution && (
                 <p className="mt-auto border-t border-line pt-3 text-[16px] leading-snug">
@@ -160,7 +162,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
               </span>
               <div className={`min-w-0 flex-1 ${c.aside ? "flex flex-col gap-6 md:flex-row md:items-start md:gap-10" : ""}`}>
               <div className={`${c.aside ? "min-w-0 flex-1" : ""} ${wide || c.figure ? "" : "max-w-[56ch]"}`}>
-                <h3 className="mb-1 font-body font-semibold text-h4 leading-[1.2]">{c.title}</h3>
+                <h3 className="mb-1 font-body font-semibold text-h4 leading-[1.2]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
                 {c.text && (
                   <div className="space-y-1.5">
                     {c.text.split("\n").map((line) => <p key={line}><Rich>{line}</Rich></p>)}
@@ -235,7 +237,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {s.cards.map((c) => (
             <div key={c.title ?? c.text} className={`${glass} reveal p-5`}>
-              {c.title && <h3 className="mb-2 text-[19px] font-bold leading-snug">{c.title}</h3>}
+              {c.title && <h3 className="mb-2 text-[19px] font-bold leading-snug"><Acronyms>{c.title}</Acronyms></h3>}
               <p className={c.title ? "text-[17px]" : "text-[20px] leading-snug"}><Rich>{c.text}</Rich></p>
               {c.solution && (
                 <p className="mt-2 text-[17px]">
@@ -248,7 +250,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         </div>
       )}
 
-      {s.profiles?.map((pr) => <ProfileView key={pr.title} profile={pr} />)}
+      {s.profiles?.map((pr, n) => <ProfileView key={pr.title} profile={pr} number={n + 1} />)}
 
       {s.features && (
         <div className="space-y-14">
@@ -357,6 +359,8 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
 
       {s.userGrowth && <UserGrowthWeb {...s.userGrowth} />}
 
+      {s.flow && <AnomalyFlow {...s.flow} />}
+
       {s.media?.map((md) => <Media key={md} label={md} />)}
 
       {s.notebook && <Notebook {...s.notebook} />}
@@ -402,7 +406,7 @@ function SubSection({ s, wide }: { s: Section; wide?: boolean }) {
       {!s.noHeading && !s.labelOnly && (
         <>
           {s.title && <p className="reveal mb-3 label text-teal-deep">{s.heading}</p>}
-          <h3 className="reveal mb-6 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]">
+          <h3 className="reveal mb-6 font-heading font-extrabold text-h3 leading-[1.15] tracking-[-0.02em]">
             {s.title ?? s.heading}
           </h3>
         </>

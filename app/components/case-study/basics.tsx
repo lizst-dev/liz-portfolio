@@ -1,3 +1,4 @@
+import { Acronyms } from "../Acronyms";
 export const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -5,11 +6,17 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** Renders `**double-asterisk**` words as bold; any other text is shown as is. Pages that set `highlightBold` also put a marker bar under them (see `.hilite-bold` in globals.css). */
+/** Renders `**double-asterisk**` words as bold; any other text is shown as is. */
 export function Rich({ children }: { children: string }) {
   return (
     <>
-      {children.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-bold">{part}</strong> : part))}
+      {children.split("**").map((part, i) =>
+        i % 2 ? (
+          <strong key={i} className="font-bold"><Acronyms>{part}</Acronyms></strong>
+        ) : (
+          <Acronyms key={i}>{part}</Acronyms>
+        ),
+      )}
     </>
   );
 }

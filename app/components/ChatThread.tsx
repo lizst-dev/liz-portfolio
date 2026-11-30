@@ -62,7 +62,7 @@ export function ChatThread({ messages, label }: { messages: ChatMessage[]; label
   }, [started, shown, messages]);
 
   return (
-    <ul ref={root} aria-label={label} className="mx-auto mt-5 max-w-[520px] space-y-4">
+    <ul ref={root} aria-label={label} className="chat-thread mx-auto mt-5 max-w-[520px] space-y-1">
       {messages.map((m, i) => {
         const mine = m.from === "participant";
         const sent = i < shown;
@@ -72,7 +72,7 @@ export function ChatThread({ messages, label }: { messages: ChatMessage[]; label
           <li key={m.text} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
             <span
               aria-hidden="true"
-              className={`mb-1 px-3 text-[13px] font-bold text-muted transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}
+              className={`px-3 text-[12px] font-semibold leading-snug text-muted transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}
             >
               {m.name}
             </span>

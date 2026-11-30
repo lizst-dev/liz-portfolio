@@ -19,6 +19,7 @@ import { SectionBlock, Sheet } from "../../components/case-study/Sheet";
 import { Collapse, Pic } from "../../components/case-study/figures";
 import { TapedNote } from "../../components/case-study/blocks";
 import { MiniPrinter } from "../../components/MiniPrinter";
+import { AcronymProvider, Acronyms } from "../../components/Acronyms";
 import { MetaSheet } from "../../components/case-study/MetaSheet";
 
 export function generateStaticParams() {
@@ -67,7 +68,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <SiteNav currentSlug={slug} />
       <CaseTracker items={tracker} />
 
-      <main id="top" className={`${project.highlightBold ? "hilite-bold" : ""} relative overflow-x-clip bg-[linear-gradient(to_bottom,var(--color-fade),transparent_520px)] ${hero ? "" : "pt-28"}`}>
+      <AcronymProvider terms={project.acronyms}>
+      <main id="top" className={`relative overflow-x-clip bg-[linear-gradient(to_bottom,var(--color-fade),transparent_520px)] ${hero ? "" : "pt-28"}`}>
         {/* Header: full bleed and pinned to the top of the page; the content below scrolls up and over it. */}
         {hero && (
           <div data-dark-hero={scene || project.headerImage?.dark ? "" : undefined} data-paper-hero={!scene && project.headerImage?.paper ? "solid" : slug === "commit2fit" ? "" : undefined} data-clear-hero={!scene && project.headerImage?.clearSky ? "" : undefined} className={`sticky top-0 z-0 h-[clamp(240px,44svh,440px)] md:h-[clamp(300px,min(55svh,calc(58.5vw)),820px)] ${trim ? "overflow-hidden" : ""}`}>
@@ -149,7 +151,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           {/* TL;DR */}
           <Sheet edge={false} id="tldr" labelledBy="tldr-h" className="pb-14">
-            <h2 id="tldr-h" className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]">TL;DR</h2>
+            <h2 id="tldr-h" className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]"><Acronyms>TL;DR</Acronyms></h2>
             <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : ""}`}>
                 <dl className="reveal space-y-4">
                   {project.tldr.map((t) => (
@@ -201,24 +203,25 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {project.note && (
               <div className="mt-9">
                 <TapedNote index={4} tone="#f87666">
-                  <p className="text-[15px] font-bold">{project.note}</p>
+                  <p className="text-[15px] font-bold"><Acronyms>{project.note}</Acronyms></p>
                 </TapedNote>
               </div>
             )}
 
+            {/* Pale navy, to stand apart from the sage and coral around it */}
             {project.explainer && (
-              <div className="mt-8">
-                <Collapse label={project.explainer.title}>
+              <div className="mt-8 [--color-card:#d7e3ea]">
+                <Collapse label={<Acronyms>{project.explainer.title}</Acronyms>}>
                   <div className="space-y-4">
                     {project.explainer.paras.map((p) => (
-                      <p key={p}>{p}</p>
+                      <p key={p}><Acronyms>{p}</Acronyms></p>
                     ))}
                     <ol className="list-decimal space-y-2 pl-6 marker:font-bold marker:text-teal-deep">
                       {project.explainer.steps.map((step) => (
-                        <li key={step}>{step}</li>
+                        <li key={step}><Acronyms>{step}</Acronyms></li>
                       ))}
                     </ol>
-                    <p>{project.explainer.outro}</p>
+                    <p><Acronyms>{project.explainer.outro}</Acronyms></p>
                     <div>
                       <MiniPrinter label={project.explainer.animation} />
                     </div>
@@ -255,6 +258,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
         </div>
       </main>
+      </AcronymProvider>
       <SiteFooter clearSidebar />
     </div>
   );

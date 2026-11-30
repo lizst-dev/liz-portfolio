@@ -24,7 +24,6 @@
   --font-heading: var(--font-karla), system-ui, sans-serif;
   --font-body: var(--font-inconsolata), ui-monospace, monospace;
   --color-line: #dbe1da;
-  /* Marker bar under **bold** words on pages that opt in (see .hilite-bold below). */
   --color-sage: #b4c4ae;
   --color-grey: #a2abab;
   --color-highlight: #fdd5cf;
@@ -107,8 +106,9 @@ body {
 }
 
 /* Graph paper, on the home and About pages (they mark themselves with data-graph-paper): a white sheet ruled into small, even
-   squares with very faint coral (#f87666) lines. The grid is centered across the page, so both margins match. */
-body:has([data-graph-paper]) {
+   squares with very faint coral (#f87666) lines. The grid is centered across the page, so both margins match.
+   Pages you leave stay in the document, hidden, so these rules count only a page that is showing. */
+body:has([data-graph-paper]:not([style*="display: none"], [style*="display: none"] *)) {
   --grid-line: rgb(248 118 102 / 0.13);
   background-color: #fff;
   background-image:
@@ -281,22 +281,17 @@ body:has([data-graph-paper]) {
   background: #eee;
 }
 
-/* Pages that opt in (project.highlightBold): **bold** words also get a marker bar across the lower half of the text. */
-.hilite-bold strong {
-  text-decoration-line: underline;
-  text-decoration-color: var(--color-highlight);
-  text-decoration-thickness: 0.55em;
-  text-underline-offset: -0.3em;
-  text-decoration-skip-ink: none;
-}
-
 /* Text-message bubbles (the questionnaire exchange): sized to their text, with a short pop-in. */
+/* Text messages are set like a phone's: the device's own sans serif (San Francisco on Apple devices). */
+.chat-thread {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
 .chat-bubble {
   position: relative;
   width: fit-content;
   border-radius: 22px;
   padding: 0.55rem 1.1rem;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.35;
   background: linear-gradient(180deg, var(--bubble-from, #e3eae0), var(--bubble-to, #ccd8c7));
   color: var(--bubble-text, #10232f);
@@ -376,6 +371,48 @@ body:has([data-graph-paper]) {
     translate: none;
     scale: none;
   }
+}
+
+/* The loading animation: the daydreaming girl sways gently while stars drift and twinkle around her. It shows while
+   <html> is marked data-loading (set in instrumentation-client.ts). */
+.page-loader {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+html[data-loading] .page-loader {
+  visibility: visible;
+  opacity: 1;
+}
+html[data-loading] .loader-girl {
+  animation: loader-sway 3s ease-in-out infinite;
+}
+html[data-loading] .loader-star {
+  animation: loader-twinkle 2.1s ease-in-out infinite;
+}
+@keyframes loader-sway {
+  0%, 100% { translate: 0 0; rotate: -1deg; }
+  50% { translate: 0 -8px; rotate: 1deg; }
+}
+@keyframes loader-twinkle {
+  0%, 100% { scale: 0.55; rotate: 0deg; opacity: 0.45; margin-top: 0; }
+  50% { scale: 1.1; rotate: 18deg; opacity: 1; margin-top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-loading] .loader-girl,
+  html[data-loading] .loader-star { animation: none; }
+}
+
+/* The anomaly screen: a submitted page tumbles down into the Unassigned tab (centered on it by these translates). */
+.anomaly-drop {
+  animation: anomaly-drop 1.45s cubic-bezier(0.45, 0, 0.6, 1) both;
+}
+@keyframes anomaly-drop {
+  0% { translate: -50% calc(-50% - 88px); rotate: -16deg; opacity: 0; }
+  18% { opacity: 1; }
+  45% { translate: -50% calc(-50% - 56px); rotate: 10deg; }
+  75% { translate: -50% calc(-50% - 14px); rotate: -4deg; scale: 1; opacity: 1; }
+  100% { translate: -50% -50%; rotate: 0deg; scale: 0.15; opacity: 0; }
 }
 
 /* Tags: flat filled pills. Status tags take a stronger fill (STATUS_TONE in page.tsx). */
@@ -481,11 +518,11 @@ body:has([data-graph-paper]) {
 }
 
 /* Over a dark but busy photo header the see-through nav strip is too faint for its dark text, so it turns nearly solid. */
-body:has([data-paper-hero="solid"]) #site-header .nav-paper {
+body:has([data-paper-hero="solid"]:not([style*="display: none"] *)) #site-header .nav-paper {
   background-color: rgb(250 250 247 / 0.92);
 }
 /* The graph paper pages are white, so their strip is white. */
-body:has([data-graph-paper]) #site-header .nav-paper {
+body:has([data-graph-paper]:not([style*="display: none"], [style*="display: none"] *)) #site-header .nav-paper {
   background-color: #fff;
 }
 

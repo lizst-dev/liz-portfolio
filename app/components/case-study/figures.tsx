@@ -174,7 +174,7 @@ export function Pic({
       {((!bare && img.title) || img.caption) && (
         <figcaption className="px-1 pt-2 text-[15px]">
           {!bare && img.title && <span className="block font-bold">{img.title}</span>}
-          {img.caption && <span className="block text-muted">{img.caption}</span>}
+          {img.caption && <span className="block whitespace-pre-line text-muted">{img.caption}</span>}
         </figcaption>
       )}
     </figure>
@@ -190,7 +190,7 @@ const gridCols: Record<Gallery["cols"], string> = {
 };
 
 /** A bordered show/hide control. Native <details>, so it works without JavaScript. */
-export function Collapse({ label, children }: { label: string; children: React.ReactNode }) {
+export function Collapse({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
   return (
     <details className="group reveal rounded-card bg-card">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-[18px] font-bold [&::-webkit-details-marker]:hidden">

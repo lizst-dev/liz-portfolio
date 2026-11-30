@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 /**
  * A YouTube video that stays a plain poster until someone clicks play. The poster is the video's own
@@ -18,6 +18,9 @@ export function YouTubeEmbed({
   poster: string;
 }) {
   const [playing, setPlaying] = useState(false);
+  // Pages you leave are only hidden, not thrown away (see Next's "preserving UI state"), and a player left in one starts
+  // up again on its own. This runs as the page is hidden, and puts the poster back.
+  useLayoutEffect(() => () => setPlaying(false), []);
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-card border border-line bg-deep shadow-card">
