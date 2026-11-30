@@ -1,5 +1,6 @@
 // Next runs this in the browser before the page comes alive. It decides when the loading animation
-// (app/components/PageLoader.tsx) is on screen, which it does by marking <html> with data-loading.
+// (app/components/PageLoader.tsx) is on screen, which it does by marking <html> with data-loading. It also marks <html>
+// with data-traversed during a back or forward move, for app/components/ScrollToTop.tsx.
 
 /** How long a page may take before the animation appears, and the least time it then stays, so it never just flickers. */
 const PATIENCE = 300;
@@ -25,6 +26,7 @@ const finish = () => {
 };
 
 export function onRouterTransitionStart(url: string, type: "push" | "replace" | "traverse") {
+  document.documentElement.toggleAttribute("data-traversed", type === "traverse");
   const from = window.location.pathname;
   // Back and forward return to a page already in hand, and a jump within the same page has nothing to load
   if (type === "traverse" || new URL(url, window.location.href).pathname === from) return finish();

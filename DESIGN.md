@@ -45,7 +45,7 @@ The polaroids (About page and home About section) are held by the owner's colore
 
 ## Footer
 
-Every page ends with the copyright, a "Last Updated" date followed by "<3" (stamped at each build in `next.config.ts`) and the Email, LinkedIn and Resume links. The home page's footer opens with the "I'd love to hear from you!" invitation, shared with the foot of the About page (`HearFromYou.tsx`).
+Every page ends with the copyright, a "Last Updated" date followed by "<3" (stamped at each build in `next.config.ts`) and the Email, LinkedIn and Resume links. The home and About footers open with the "I'd love to hear from you!" invitation (`HearFromYou.tsx`) beside a lighthouse drawing; see below.
 
 ## Home case study cards
 
@@ -241,9 +241,13 @@ The browser's default cursor for now. The old pixel arrow (`public/cursors/arrow
 
 ## Case-study section list
 
+The home page title reads "Liz Stolnicki (Overbeek) — UX & product designer" so searches for either name find it; the owner wants "Overbeek" nowhere in the page content, and link previews and other pages leave it out.
+
+The home and About footers open with the invitation to get in touch over the owner's lighthouse drawing (`public/images/footer/lighthouse.webp`, trimmed from the 11:00 November 30, 2026 art; `SiteFooter invite`). The water meets both edges of the page and the pier the right one; the drawing is multiplied into the graph paper. From 768px up the text is centered vertically between the top of the lighthouse and the top of the water; on phones the drawing follows the text. Past 1500px wide the drawing stops growing and `water.webp` (its own leftmost water beside a mirrored copy) carries the water to the left edge.
+
 Search and sharing: the browser and search icon is the black "LS" monogram (`app/favicon.ico`, `icon.svg`, `apple-icon.png`, and a 192px white-backed `icon1.png`, since Google does not list SVG). The home page offers screenshots of its own header as its picture (`public/images/share/`: wide for link previews, square for search thumbnails); remake them if the header changes.
 
-The home page always opens at its top (`ScrollToTop home`), by the logo, the case study "Back" link (which points at `/`) or the browser's back button. The nav's Work and Contact links still go to their sections, without passing through the bottom first.
+Every page opens at its top, by any link or the browser's back and forward buttons (`ScrollToTop`); the case study "Back" link points at `/`. Links to a part of a page, such as Work and Contact, go straight to it. `<html data-scroll-behavior="smooth">` is required: without it Next animates its own scrolling between pages, which slid the About page down to the bottom.
 
 The list beside each case study (a Back link and the sections) no longer has a pixel marker next to the current section (the dumbbell, the rocket and the car were removed). The current section is shown by bold text and a violet rule only. The previous version is in `docs/archive/components/CaseTracker.tsx.txt`.
 

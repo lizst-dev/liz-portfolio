@@ -13,6 +13,9 @@ const SHARE = { url: "/images/share/home.jpg", width: 1200, height: 630, alt: "L
 const THUMBNAIL = "https://www.lizstolnicki.com/images/share/home-square.jpg";
 
 export const metadata: Metadata = {
+  // The second surname is here on purpose,so a search for it finds the site. It shows in search results and the
+  // browser tab, not on the page, and link previews (openGraph below) leave it out.
+  title: "Liz Stolnicki (Overbeek) — UX & product designer",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -31,7 +34,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PAGE_DATA) }} />
-      <ScrollToTop home />
+      <ScrollToTop />
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:border focus:border-deep focus:bg-card focus:px-4 focus:py-2"

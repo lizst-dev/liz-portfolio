@@ -4,7 +4,6 @@ import { PinnedPhotos } from "../components/PinnedPhotos";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
 import { ScrollToTop } from "../components/ScrollToTop";
-import { HearFromYou } from "../components/HearFromYou";
 
 export const metadata: Metadata = {
   title: "About — Liz Stolnicki",
@@ -72,7 +71,7 @@ export default function AboutPage() {
     <>
       <ScrollToTop />
       <SiteNav />
-      <main id="top" data-graph-paper="" className="relative mx-auto max-w-page px-6 pb-24 pt-32">
+      <main id="top" data-graph-paper="" className="relative mx-auto max-w-page px-6 pb-14 pt-32">
         <div className="grid gap-12 md:grid-cols-[1fr_300px] md:items-start lg:grid-cols-[1fr_400px]">
           <div className="max-w-[680px]">
             <h1 className="mb-10 font-heading font-extrabold text-display">
@@ -133,10 +132,8 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
-
-        <HearFromYou className="mt-16" />
       </main>
-      <SiteFooter />
+      <SiteFooter invite />
     </>
   );
 }

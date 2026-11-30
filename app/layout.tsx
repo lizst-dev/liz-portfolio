@@ -28,7 +28,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The loading animation marks <html> from outside React (instrumentation-client.ts), possibly before it takes over.
-    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior tells Next to turn smooth scrolling off while it moves between pages. Without it, a new page
+    // could open at the top and then slide down.
+    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         {children}
         <PageLoader />

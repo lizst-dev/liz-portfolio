@@ -1,6 +1,6 @@
 import { btnPrimary, btnSecondary, EMAIL, RESUME } from "./ui";
 
-/** The invitation to get in touch: at the foot of the About page, and in the home page's footer. */
+/** The invitation to get in touch, in the footer of the home and About pages. */
 export function HearFromYou({ className = "" }: { className?: string }) {
   return (
     <section aria-labelledby="shy-h" className={`max-w-[680px] ${className}`}>
