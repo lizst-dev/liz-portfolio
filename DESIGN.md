@@ -15,7 +15,7 @@ North star: the owner's "portfolio brand guidelines" (a FontPair guide), with **
 
 ## Case study details card
 
-Under each TL;DR (`case-study/MetaSheet.tsx`): a navy-outlined sheet like the home project cards, with a "Project details" header and status tag, then "Project Type" across the top on sage in larger type, so it is read first, then the other entries in ruled cells (three in a row, otherwise two by two). Navy on every page, Uber included. A navy bar for the key entry was tried and found heavy and easy to miss.
+Under each TL;DR (`case-study/MetaSheet.tsx`): a navy-outlined sheet like the home project cards, with a "Project details" header and status tag, then "Project type" across the top on sage in larger type, so it is read first, then the other entries in ruled cells (three in a row, otherwise two by two). Navy on every page, Uber included. A navy bar for the key entry was tried and found heavy and easy to miss.
 
 ## Uber header
 
@@ -25,9 +25,27 @@ The street artwork is slid down in its header (`trimBottom` in the project's dat
 
 Two overlapping pinned polaroids (portrait and Olympic rings, `HomeAbout.tsx`) beside the heading, the owner's one-paragraph introduction in larger type, and "Learn more", all directly on the graph paper. Side by side from 1024px; stacked below that.
 
+## Text messages, viewers and research notes
+
+The animated interview exchanges use the device's own sans serif (San Francisco on Apple devices) with messages set close together. In the participant instructions viewer, the previous and next arrows sit on either side of the page, halfway down. The interaction map window is sized so its section fits a laptop screen. Commit2Fit's research themes are taped notes (navy, coral, sage) with each solution in a pale inset, like Blue Origin's user notes. The About page polaroids respond to hover and keyboard focus but not clicks.
+
+## Commit2Fit page details
+
+- **Bold words** are the same ink color as the text around them on every case study.
+- **Case study copy:** section names (the `heading` fields, shown in the side list) are in Title Case; everything else (titles, subheadings, card titles, labels, diagram and animation text) is in sentence case. Headings, card titles and list items end without periods; sentences and paragraphs keep them. Counts of two or more are digits ("zero" and "one" stay words in phrases). Subsection titles are set at `text-h3`, one size under section titles.
+- **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top) and a one-line "In use" note, in place of a long paragraph.
+- **User archetypes:** drawing-sheet cards with a numbered header, illustration and name on sage, needs and behaviors side by side.
+- **Flow charts and site map** (`Diagram.tsx`, `diagrams.tsx`): arrowheads are one fixed size, side arrows keep a straight run into their box, and text sits clear of every box edge. When editing node text, keep lines to about 18 characters or widen the box.
+- **Prototype videos:** the low- and mid-fidelity recordings start on the dashboard (onboarding trimmed off), and the low-fidelity one stops before the recording tool's cursor and editing outline appeared at its end; the untrimmed files are in Git history.
+- **Hidden pages:** Next keeps pages you leave in the document, hidden. The YouTube player is removed when its page is left, so it can't start again, and page-wide styles and queries count only the page showing (`components/shown.ts`, the `:not([style*="display: none"])` rules in `globals.css`). Do the same for any new player or page-wide selector.
+
+## Photo stickers
+
+The polaroids (About page and home About section) are held by the owner's colored pencil drawings: heart, blueberry, flower, airplane, flag and potted plant (`public/images/pins/`, 168px squares with a 10px white die-cut edge, cut from the bottom-left corner of `Untitled_Artwork 3.png`; `PushPins.tsx`). Each is scaled to the same visual weight and shares the home stickers' soft shadow. They replaced drawn SVG pushpins and are not draggable.
+
 ## Footer
 
-Every page ends with the copyright, a "Last Updated" date (stamped at each build in `next.config.ts`) and the Email, LinkedIn and Resume links. The home page's footer opens with the "I'd love to hear from you!" invitation, shared with the foot of the About page (`HearFromYou.tsx`).
+Every page ends with the copyright, a "Last Updated" date followed by "<3" (stamped at each build in `next.config.ts`) and the Email, LinkedIn and Resume links. The home page's footer opens with the "I'd love to hear from you!" invitation, shared with the foot of the About page (`HearFromYou.tsx`).
 
 ## Home case study cards
 
@@ -53,7 +71,15 @@ The girl and the sketch stickers are cut from the owner's colored-in sheet (3500
 
 Under the NDA note, a closed section (`explainer` in the project's data) explains additive manufacturing in the owner's words, with a small, centered window (440px, 16:10) onto the printer animation that was once the page header (`MiniPrinter.tsx`, built only when the section is opened). The full-size header stays parked.
 
+## Acronym blurbs
+
+On the Blue Origin page, each acronym listed under `acronyms` in its data is dotted underneath and shows its meaning in a navy blurb like the stickers' (hover, keyboard focus or tap; `Acronyms.tsx`). There is no blurb right after the spelled-out words, as in "root cause analysis (RCA)", and everyday ones (IT, PM, UX) are left off the list. To add blurbs to another case study, give it its own list; to cover new text, wrap it in `<Acronyms>` (anything shown through `Rich` already is). The "What is additive manufacturing (AM)?" box is pale navy to stand apart from the sage around it.
+
 ## Blue Origin notebook
+
+Blue Origin's illustrations (nothing in them shows the shipped design). The operator checklist (`LaserChecklist.tsx`) loops: the quad laser is picked, that step is checked off and renamed "Machine selected: quad laser", then Laser power opens with two inputs and grows to four, with the chosen machine called out in coral so the cause is plain; it has no controls. The anomaly flow (`AnomalyFlow.tsx`, step names in `flow`) plays on a screen laid out like the notebook sketches (page 13, with the maintenance-ticket button from page 20): team tabs, a New anomalies table with Team and Owner menus, and the opened record, under a progress bar for Anomaly submission, Triage to team, Owner assignment, Containment, RCA and Close. A little page drops into Unassigned; the owner picked is the made-up "Jane Doe"; the ticket is linked during Owner assignment. The record opens, on the A&P tab, as the team is chosen at triage; the ticket button reads "Create maintenance ticket" until pressed. Choosing a step jumps to it and carries on from there (under reduced motion it shows that step, still). Other entered text is drawn as grey lines, a caption says it is representational, and nothing redacted in the sketches appears. On wide screens the Uber home card is mirrored (`cardFlip`): text on the left, phone on the right. On the home page the Blue Origin card plays the same screen, without the step bar, inside the owner's tablet mockup turned landscape (`AnomalyTablet.tsx`, frame in `public/images/tablet-frame.png` with its backdrop and screen made see-through; `homeTablet` in the data). It is laid out at 800px wide and shrunk to fit, replaces the pixel-art floor image there. Like the other cards it plays only while the card is hovered or focused, resting on the finished screen (also what touch screens and reduced motion see), with "*Representation only" in the lower left corner. The user web (`UserGrowthWeb.tsx`) shows 150 user dots around six large labeled dots from the outset; once in view, new dots are added as the count climbs from 150 to "1000+" as Design engineers, Lunar and Engines join at the edges; the split by group is illustrative, and each of the first six stays larger than any later one. All three show finished and still under reduced motion.
+
+Moving to a page that takes more than 300ms shows the daydreaming girl with floating stars (`PageLoader.tsx`, timed in `instrumentation-client.ts`) for at least half a second. It does not cover a first visit or back and forward. `?loader` on any address holds it on screen.
 
 The Approach section holds a spiral notebook of the owner's note scans (`app/components/Notebook.tsx`, images in `public/images/blue-origin/notes/`, one PDF page each from the November 29, 2026 `AM NOTES.pdf`, ordered by the page number written on it; the checklist page, with no visible number, follows page 21; the only redactions are the ones in that PDF). Two pages show side by side, one on narrow screens; click, drag, arrow keys or the buttons turn a page, which curls over the wire. Any page opens full size. Reduced motion swaps pages without the curl.
 
