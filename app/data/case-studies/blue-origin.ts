@@ -38,13 +38,13 @@ export const blueOrigin: Project = {
   tags: ["Systems design", "Manufacturing", "Web app"],
   role: "Technical product designer & PM · 10 months",
   cardSummary:
-    "I led a 3-person design team in building an additive manufacturing management software system. It shipped on time with zero production downtime and now serves 1000+ users.",
+    "I led a 3-person team in building an additive manufacturing management software system. It shipped on time with zero production downtime and now serves 1000+ users.",
   result: "Zero production downtime at launch, 1000+ users today.",
   stats: [],
   hideStats: true,
   meta: [
-    { label: "Role", value: ["UX designer", "Product manager", "Project manager"] },
-    { label: "Team", value: ["Software engineer", "Machine programmer", "Product designer & PM (me)"] },
+    { label: "Role", value: ["Technical product designer", "Product manager", "Project manager"] },
+    { label: "Team", value: ["Software engineer", "Machine programmer", "Technical product designer & PM (me)"] },
     { label: "Timeline", value: ["10 months", "September 2024 - July 2025"] },
     { label: "Project type", value: ["Enterprise", "Systems design"] },
   ],
@@ -80,6 +80,12 @@ export const blueOrigin: Project = {
     outro: "See below for a quick animation of how it works!",
     animation: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
   },
+  highlights: [
+    { value: "10 months", label: "to build from scratch" },
+    { value: "Zero", label: "production downtime at launch" },
+    { value: "150 → 1000+", label: "users since launch" },
+  ],
+  tldrDemo: "laser-checklist",
   tldr: [
     {
       label: "Situation",
@@ -276,7 +282,7 @@ export const blueOrigin: Project = {
       bullets: [
         "Zero production downtime",
         "Rollout completed on time",
-        "Scaled from 150 to 1000+ daily users across departments",
+        "Scaled from 150 to 1000+ users across departments",
         "Better data: standardized, QA-compliant checklists, fewer manual entry errors, and improved anomaly traceability",
         "Increased productivity: reduced engineering RCA time and maintenance redundancy",
         "Reduced lead time for part production: increased speed and reliability mean that parts can be produced more efficiently",

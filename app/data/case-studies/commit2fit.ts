@@ -84,7 +84,8 @@ export const commit2fit: Project = {
   kicker: "UX case study · Health and wellness",
   headline:
     "Habit-stacking cards and an app that help adults stick to at-home physical therapy through community accountability",
-  result: "A concept for the 50–70% of adults who stop their at-home therapy routines.",
+  resultLabel: "Goal",
+  result: "Help the 50–70% of adults who don't do their at-home PT exercises.",
   status: { label: "Concept", tone: "blue" },
   tags: ["Mobile app", "Health and wellness"],
   role: "UX designer and researcher · 10 weeks",
@@ -93,7 +94,7 @@ export const commit2fit: Project = {
     "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community accountability.",
   stats: [
     { value: "50M+", label: "U.S. adults in PT each year" },
-    { value: "30–50%", label: "stick to at-home exercises" },
+    { value: "50–70%", label: "don't do their at-home exercises" },
     { value: "10 weeks", label: "Fall 2025" },
     { value: "4", label: "person team" },
   ],
@@ -108,7 +109,7 @@ export const commit2fit: Project = {
     {
       label: "Problem",
       href: "#problem",
-      text: "Over 50 million adults in the U.S. go to physical therapy each year, and only about 30-50% adhere to their at-home exercise routines, leading to reduced recovery outcomes.",
+      text: "Over 50 million adults in the U.S. go to physical therapy each year, and about 50–70% don't do their at-home PT exercises, leading to reduced recovery outcomes.",
     },
     {
       label: "Solution",
@@ -116,7 +117,7 @@ export const commit2fit: Project = {
       text: "Commit2Fit leverages the power of habit stacking and community accountability through a set of cards and a companion app.",
     },
     {
-      label: "Impact",
+      label: "Goal",
       href: "#reflection",
       text: "By improving consistency and motivation outside the clinic, Commit2Fit is designed to enhance adherence to at-home physical therapy plans and ultimately support faster, more effective recovery.",
     },
@@ -124,7 +125,7 @@ export const commit2fit: Project = {
   sections: [
     {
       heading: "Problem",
-      title: "50-70% of adults don't do their at-home PT exercises",
+      title: "50–70% of adults don't do their at-home PT exercises",
       numbered: true,
       cardCols: 3,
       intro: "Our secondary research found:",
@@ -250,6 +251,7 @@ export const commit2fit: Project = {
           /** Shown without its own heading or divider, right under the card concept image. */
           noHeading: true,
           collapseLabel: "Alternate paths considered",
+          collapseTone: "coral",
           paras: [
             "Although we pivoted away from these initial concepts, we gained many valuable insights from exploring these use cases. All the features demonstrated ended up reappearing in our final product. We didn't choose to pursue these directions because they were not as effective at addressing our research findings and goals.",
           ],

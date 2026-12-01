@@ -5,7 +5,7 @@ import { DocViewer } from "../DocViewer";
 import { PanViewer } from "../PanViewer";
 import { ZoomImage } from "../ZoomImage";
 import { DiagramFrame } from "../DiagramFrame";
-import { DiagramByName } from "../diagrams";
+import { DiagramByName, NarrowDiagram } from "../diagrams";
 import { glass } from "../ui";
 import { type Figure, type Gallery, type Img } from "../../data/projects";
 
@@ -150,9 +150,17 @@ export function Pic({
         <p className="mb-2 text-center font-body font-semibold text-h4 leading-[1.2]">{img.title}</p>
       )}
       {img.diagram ? (
-        <DiagramFrame label={img.alt} wide={img.diagram === "sitemap"} minWidth={img.diagram === "sitemap" ? 0 : 640} zoomWidth={img.diagram === "sitemap" ? 1300 : 1000}>
-          <DiagramByName name={img.diagram} label={img.alt} />
-        </DiagramFrame>
+        // The wide drawing where its text stays readable, and a narrow version below that: the site map needs more room
+        <>
+          <div className={img.diagram === "sitemap" ? "mx-auto max-w-[460px] lg:hidden" : "-mx-3 min-[484px]:mx-auto min-[484px]:max-w-[460px] min-[700px]:hidden"}>
+            <NarrowDiagram name={img.diagram} label={img.alt} />
+          </div>
+          <div className={img.diagram === "sitemap" ? "hidden lg:block" : "hidden min-[700px]:block"}>
+            <DiagramFrame label={img.alt} wide={img.diagram === "sitemap"} minWidth={img.diagram === "sitemap" ? 0 : 640} zoomWidth={img.diagram === "sitemap" ? 1300 : 1000}>
+              <DiagramByName name={img.diagram} label={img.alt} />
+            </DiagramFrame>
+          </div>
+        </>
       ) : (
       <ZoomImage src={img.src} alt={img.alt} width={img.width} height={img.height} group={group} index={index}>
         <div
@@ -190,10 +198,10 @@ const gridCols: Record<Gallery["cols"], string> = {
 };
 
 /** A bordered show/hide control. Native <details>, so it works without JavaScript. */
-export function Collapse({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
+export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens keeps the card color. */ tone?: "coral"; children: React.ReactNode }) {
   return (
     <details className="group reveal rounded-card bg-card">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-[18px] font-bold [&::-webkit-details-marker]:hidden">
+      <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-[18px] font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : ""}`}>
         <span>{label}</span>
         <span aria-hidden="true" className="text-[28px] leading-none text-teal-deep group-open:hidden">+</span>
         <span aria-hidden="true" className="hidden text-[28px] leading-none text-teal-deep group-open:inline">−</span>

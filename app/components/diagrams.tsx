@@ -49,6 +49,65 @@ const reminderEdges: DiagramEdge[] = [
   { from: "x.l", to: "z.r" },
 ];
 
+/* Phone versions of the flow charts: the same steps in 2 columns, so the text stays readable without scrolling sideways.
+   Keep their wording in step with the wide charts: each takes its text from them and only moves the boxes. */
+const NW = 156;
+/** Left and right columns, and the line that runs up the right-hand side. */
+const L = 0;
+const RT = NW + 42;
+const SIDE = RT + NW + 22;
+const NARROW_W = SIDE + 8;
+
+/** The wide chart's nodes, moved to new places: [column, row center] for each. */
+function moved(nodes: DiagramNode[], places: Record<string, [number, number]>): DiagramNode[] {
+  return nodes.map((n) => {
+    const [x, mid] = places[n.id];
+    return { ...n, x, y: mid - (n.h ?? 64) / 2, w: NW };
+  });
+}
+
+/** Row middles for the first flow. */
+const r = (row: number) => 40 + row * 108;
+const reminderNarrowNodes = moved(reminderNodes, {
+  s: [L, r(0)],
+  a: [L, r(1)],
+  e1: [RT, r(1)],
+  d1: [L, r(2)],
+  b: [RT, r(2)],
+  n: [L, r(3)],
+  d2: [RT, r(3)],
+  d3: [L, r(4)],
+  c: [RT, r(4)],
+  p: [RT, r(5)],
+  d4: [RT, r(6)],
+  l1: [L, r(6)],
+  t: [RT, r(7)],
+  l2: [L, r(7)],
+  x: [L, r(8)],
+  z: [L, r(9)],
+});
+/** Labels on sideways arrows sit just above the line, in the gap between the columns. */
+const GAP = NW + 21;
+const reminderNarrowEdges: DiagramEdge[] = [
+  { from: "s.b", to: "a.t" },
+  { from: "a.b", to: "d1.t" },
+  { from: "d1.r", to: "b.l", label: "Yes", at: [GAP, r(2) - 14] },
+  { from: "b.b", to: "d2.t" },
+  { from: "d1.b", to: "n.t", label: "No" },
+  { from: "d2.r", to: "e1.r", via: [[SIDE, r(3)], [SIDE, r(1)]], label: "No", at: [SIDE - 4, r(2)] },
+  { from: "d2.b", to: "c.t", label: "Yes" },
+  { from: "n.b", to: "d3.t" },
+  { from: "d3.r", to: "c.l", label: "Yes", at: [GAP, r(4) - 14] },
+  { from: "c.b", to: "p.t" },
+  { from: "p.b", to: "d4.t" },
+  { from: "d4.l", to: "l1.r", label: "Yes", at: [GAP, r(6) - 14] },
+  { from: "d4.b", to: "t.t", label: "No" },
+  { from: "l1.b", to: "l2.t" },
+  { from: "l2.b", to: "x.t" },
+  { from: "t.b", to: "x.r", via: [[RT + NW / 2, r(8)]] },
+  { from: "x.b", to: "z.t" },
+];
+
 /** User flow 2: planning exercises through a buddy's nudge. Coral. */
 const NUDGE_THEME: DiagramTheme = { line: "#c25244", step: "#fcdbd5", accent: "#c25244", end: "#e3eae0", chip: "#fdfdfb" };
 const NR = [0, 130, 260, 390];
@@ -79,6 +138,34 @@ const nudgeEdges: DiagramEdge[] = [
   { from: "q2.b", to: "q3.t" },
   { from: "q3.r", to: "q4.l" },
   { from: "q4.r", to: "q5.l" },
+];
+
+/** Row middles for the second flow. */
+const q = (row: number) => 50 + row * 116;
+const nudgeNarrowNodes = moved(nudgeNodes, {
+  s: [L, q(0)],
+  d1: [L, q(1)],
+  n1: [RT, q(1)],
+  d2: [RT, q(2)],
+  yn: [RT, q(3)],
+  m: [RT, q(4)],
+  q1: [L, q(2)],
+  q2: [L, q(3)],
+  q3: [L, q(4)],
+  q4: [L, q(5)],
+  q5: [L, q(6)],
+});
+const nudgeNarrowEdges: DiagramEdge[] = [
+  { from: "s.b", to: "d1.t" },
+  { from: "d1.r", to: "n1.l", label: "No", at: [GAP, q(1) - 14] },
+  { from: "d1.b", to: "q1.t", label: "Yes" },
+  { from: "n1.b", to: "d2.t" },
+  { from: "d2.b", to: "yn.t", label: "Yes" },
+  { from: "d2.r", to: "m.r", via: [[SIDE, q(2)], [SIDE, q(4)]], label: "No", at: [SIDE - 4, q(3)] },
+  { from: "q1.b", to: "q2.t" },
+  { from: "q2.b", to: "q3.t" },
+  { from: "q3.b", to: "q4.t" },
+  { from: "q4.b", to: "q5.t" },
 ];
 
 /** Information architecture. One color per branch: navy Home, sage Exercises, coral Community, grey Profile. */
@@ -197,6 +284,117 @@ function Key() {
       ))}
     </g>
   );
+}
+
+/* The site map on narrow screens: an indented outline in real text. Keep it in step with siteNodes above. */
+type Page = {
+  name: string;
+  /** A component on a page (dashed), as in the wide map's key. */
+  part?: boolean;
+  /** Pages that follow this one in order, shown under it with a down arrow. */
+  next?: Page[];
+  /** Pages inside this one, indented. */
+  under?: Page[];
+};
+
+const SITE_OUTLINE: { name: string; fill: string; stroke: string; pages: Page[] }[] = [
+  {
+    name: "Exercises",
+    ...EX,
+    pages: [
+      { name: "New cards (modal)", part: true, next: [{ name: "New session" }, { name: "Exercise" }, { name: "Exercise complete" }, { name: "Session summary" }] },
+      { name: "Newest week" },
+      { name: "Past week", under: [{ name: "List of sessions" }] },
+      { name: "Reminders", next: [{ name: "Add reminder", part: true }, { name: "Select exercises" }, { name: "Select details" }] },
+    ],
+  },
+  {
+    name: "Community",
+    ...CM,
+    pages: [
+      { name: "Join group" },
+      { name: "Challenges", under: [{ name: "Daily buddy challenge" }, { name: "Buddy leaderboard" }] },
+      { name: "Feed", under: [{ name: "User goal" }, { name: "Friend’s goals" }, { name: "Group feed" }] },
+    ],
+  },
+  {
+    name: "User profile",
+    ...PR,
+    pages: [{ name: "Profile settings", under: [{ name: "Name, demographics" }, { name: "Goals" }, { name: "General reminders" }] }],
+  },
+];
+
+function PageBox({ page, stroke }: { page: Page; stroke: string }) {
+  return (
+    <span className={`block rounded-[10px] border-[1.75px] px-3 py-2 text-[15px] leading-snug ${page.part ? "border-dashed" : "bg-white"}`} style={{ borderColor: stroke }}>
+      {page.name}
+      {page.part && <span className="sr-only"> (component on a page)</span>}
+    </span>
+  );
+}
+
+function SiteOutline({ label }: { label: string }) {
+  const tab = "rounded-[10px] border-[1.75px] px-3 py-2 text-center text-[16px] font-bold";
+  return (
+    <div role="group" aria-label={label} className="text-deep">
+      <p className="rounded-[10px] border-[1.75px] border-[#6f6f6f] bg-white px-3 py-2 text-center text-[15px]">Onboarding</p>
+      <p aria-hidden="true" className="text-center leading-6 text-teal-deep">↓</p>
+      <p className={`${tab} border-teal-deep bg-[#d7e3ea]`}>Home</p>
+      <div className="mt-2 rounded-[12px] border-[1.75px] border-dashed border-teal-deep px-3 py-2 text-[14px] leading-snug">
+        <p className="font-bold">On home</p>
+        <p>Alert: new cards imported</p>
+        <p>Button: start today’s session</p>
+        <p>Widgets: nudge buddy, streak, goal progress</p>
+      </div>
+      {SITE_OUTLINE.map((branch) => (
+        <div key={branch.name} className="mt-5">
+          <p className={tab} style={{ background: branch.fill, borderColor: branch.stroke }}>
+            {branch.name}
+          </p>
+          <ul className="ml-2 mt-2 grid gap-2 border-l-2 pl-3" style={{ borderColor: branch.stroke }}>
+            {branch.pages.map((page) => (
+              <li key={page.name}>
+                <PageBox page={page} stroke={branch.stroke} />
+                {page.next && (
+                  <ol>
+                    {page.next.map((step) => (
+                      <li key={step.name}>
+                        <span aria-hidden="true" className="block text-center leading-6" style={{ color: branch.stroke }}>
+                          ↓
+                        </span>
+                        <PageBox page={step} stroke={branch.stroke} />
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {page.under && (
+                  <ul className="ml-2 mt-2 grid gap-2 border-l-2 pl-3" style={{ borderColor: branch.stroke }}>
+                    {page.under.map((child) => (
+                      <li key={child.name}>
+                        <PageBox page={child} stroke={branch.stroke} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p className="mt-5 text-[14px]">A dashed box is a component on a page.</p>
+    </div>
+  );
+}
+
+/** What a diagram shows where the screen is too narrow for the wide drawing (see Pic for where each one switches). */
+export function NarrowDiagram({ name, label }: { name: DiagramName; label: string }) {
+  if (name === "reminders") {
+    return <Diagram id="d-reminders-narrow" width={NARROW_W} height={r(9) + 40} theme={REMINDERS_THEME} nodes={reminderNarrowNodes} edges={reminderNarrowEdges} label={label} />;
+  }
+  if (name === "nudge") {
+    return <Diagram id="d-nudge-narrow" width={NARROW_W} height={q(6) + 60} theme={NUDGE_THEME} nodes={nudgeNarrowNodes} edges={nudgeNarrowEdges} label={label} />;
+  }
+  return <SiteOutline label={label} />;
 }
 
 export function DiagramByName({ name, label }: { name: DiagramName; label: string }) {

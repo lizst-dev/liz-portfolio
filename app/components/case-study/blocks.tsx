@@ -94,20 +94,23 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
   );
 }
 
-/** A user archetype, ruled like the project cards: a numbered header, the illustration and name on sage, then the needs and behaviors side by side. */
+/** A user archetype, ruled like the project cards: a numbered header, the illustration and name on pale blue, then the needs and behaviors side by side. */
 export function ProfileView({ profile, number }: { profile: Profile; number: number }) {
   return (
     <article className="reveal overflow-hidden rounded-card border-2 border-teal-deep bg-white">
       <p className="label border-b-2 border-teal-deep px-5 py-2.5 !text-[11px]">User archetype {String(number).padStart(2, "0")}</p>
-      <div className="flex items-center gap-4 border-b-2 border-teal-deep bg-sand px-5 py-3">
-        <Image
-          src={profile.image.src}
-          alt={profile.image.alt}
-          width={profile.image.width}
-          height={profile.image.height}
-          sizes="80px"
-          className="size-20 shrink-0 rounded-[12px] border border-line bg-white object-cover"
-        />
+      <div className="flex items-center gap-4 border-b-2 border-teal-deep bg-[#dcebf5] px-5 py-3">
+        {/* The drawing is a circle on a white square: clip to the circle, a hair inside its edge so no white shows */}
+        <span className="block size-20 shrink-0 overflow-hidden rounded-full">
+          <Image
+            src={profile.image.src}
+            alt={profile.image.alt}
+            width={profile.image.width}
+            height={profile.image.height}
+            sizes="80px"
+            className="size-full scale-[1.02] object-cover"
+          />
+        </span>
         <h3 className="font-heading text-[28px] font-extrabold leading-tight">{profile.title}</h3>
       </div>
       <div className="grid sm:grid-cols-2">

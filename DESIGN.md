@@ -23,7 +23,7 @@ The street artwork is slid down in its header (`trimBottom` in the project's dat
 
 ## Home About section
 
-Two overlapping pinned polaroids (portrait and Olympic rings, `HomeAbout.tsx`) beside the heading, the owner's one-paragraph introduction in larger type, and "Learn more", all directly on the graph paper. Side by side from 1024px; stacked below that.
+Two overlapping pinned polaroids (portrait and Olympic rings, `HomeAbout.tsx`) beside the heading, the owner's one-paragraph introduction at the ordinary body size, and "Learn more", all directly on the graph paper. Side by side from 1024px; stacked below that.
 
 ## Text messages, viewers and research notes
 
@@ -33,8 +33,8 @@ The animated interview exchanges use the device's own sans serif (San Francisco 
 
 - **Bold words** are the same ink color as the text around them on every case study.
 - **Case study copy:** section names (the `heading` fields, shown in the side list) are in Title Case; everything else (titles, subheadings, card titles, labels, diagram and animation text) is in sentence case. Headings, card titles and list items end without periods; sentences and paragraphs keep them. Counts of two or more are digits ("zero" and "one" stay words in phrases). Subsection titles are set at `text-h3`, one size under section titles.
-- **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top) and a one-line "In use" note, in place of a long paragraph.
-- **User archetypes:** drawing-sheet cards with a numbered header, illustration and name on sage, needs and behaviors side by side.
+- **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top) and a one-line "In use" note on sage, in place of a long paragraph. The "Alternate paths considered" control under it is pale coral, so the two read apart.
+- **User archetypes:** drawing-sheet cards with a numbered header, circular illustration (clipped, with no square behind it) and name on pale blue `#dcebf5`, needs and behaviors side by side.
 - **Flow charts and site map** (`Diagram.tsx`, `diagrams.tsx`): arrowheads are one fixed size, side arrows keep a straight run into their box, and text sits clear of every box edge. When editing node text, keep lines to about 18 characters or widen the box.
 - **Prototype videos:** the low- and mid-fidelity recordings start on the dashboard (onboarding trimmed off), and the low-fidelity one stops before the recording tool's cursor and editing outline appeared at its end; the untrimmed files are in Git history.
 - **Hidden pages:** Next keeps pages you leave in the document, hidden. The YouTube player is removed when its page is left, so it can't start again, and page-wide styles and queries count only the page showing (`components/shown.ts`, the `:not([style*="display: none"])` rules in `globals.css`). Do the same for any new player or page-wide selector.
@@ -50,6 +50,24 @@ Every page ends with the copyright, a "Last Updated" date followed by "<3" (stam
 ## Home case study cards
 
 Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline, numbered header with status, picture beside summary, role and outcome in columns, navy "Read case study" bar; 960px wide; wiggle and lift on hover. This is a deliberate exception to the guide's flat, borderless cards. The other options considered are in `docs/archive/card-options/`. Two later layouts (a picture in a sage tab beside a narrower card, and a tilted picture overlapping the card) were tried on November 29, 2026, and the owner returned to this one.
+
+## Header line, photo shade, narrow diagrams and concept cards (November 30, 2026)
+
+- **Home header:** the headline is the page's `h1`, with "MS HCDE, UW 2027 · Mechanical Engineer turned UX Designer" under it (two lines on phones). A few large-screen stickers moved slightly to make room. The link preview pictures in `public/images/share/` were taken before this line was added.
+- **Dark photo headers** (`headerImage.dark`, Blue Origin) are shaded along the top so the white nav links reach 4.5:1.
+- **Diagrams on narrow screens** (`NarrowDiagram` in `diagrams.tsx`): below 700px the flow charts are redrawn in two columns, taking their text from the wide charts; below 1024px the site map is an indented outline, which has its own list (`SITE_OUTLINE`) to keep in step with `siteNodes`.
+- **Concept projects** show "Goal", not "Outcome", on the home card (`resultLabel` in the data) and in the TL;DR.
+
+## Results first on Blue Origin and Uber (November 30, 2026)
+
+- **Blue Origin:** 3 large figures on sage sit above the TL;DR heading (`highlights`), and the laser checklist plays beside the TL;DR text, marked "Representation only" (`tldrDemo`). It also stays in the Solution section.
+- **Uber:** "Findings at a glance" under the TL;DR lists all findings, highest severity first, each linking to its finding (`findingsGlance`, built from the Findings section, ruled like the details card).
+- **Headers:** lower ones were tried (with a pale wash on Uber), and the owner returned to the earlier heights.
+- **Uber home card:** plays the P6 campus pickup recording, captions included (the one in English).
+
+## About page header colors (November 30, 2026)
+
+The headline and "Skills" are navy; the 3 section headings are mauve, deep coral `#c25244` and deep sage `#6c8a60`, in that order (the paler coral and sage are too light for text). Karla paragraphs on the case studies and About page were tried, and the owner returned to the brand guide's fonts.
 
 ## Logo
 

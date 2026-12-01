@@ -108,7 +108,7 @@ export function ProjectCard({ project: p, number }: { project: Project; number: 
               <dd className="text-[14px] font-semibold leading-snug">{p.role.split(" · ")[0]}</dd>
             </div>
             <div className="border-t border-line px-6 py-3 sm:border-t-0">
-              <dt className="label mb-0.5 !text-[11px] text-muted">Outcome</dt>
+              <dt className="label mb-0.5 !text-[11px] text-muted">{p.resultLabel ?? "Outcome"}</dt>
               <dd className="text-[14px] font-semibold leading-snug">{p.result}</dd>
             </div>
           </dl>

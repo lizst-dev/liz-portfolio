@@ -74,7 +74,7 @@ export default function AboutPage() {
       <main id="top" data-graph-paper="" className="relative mx-auto max-w-page px-6 pb-14 pt-32">
         <div className="grid gap-12 md:grid-cols-[1fr_300px] md:items-start lg:grid-cols-[1fr_400px]">
           <div className="max-w-[680px]">
-            <h1 className="mb-10 font-heading font-extrabold text-display">
+            <h1 className="mb-10 font-heading font-extrabold text-display text-teal-deep">
               Hey! I’m so glad you’re here.
             </h1>
             <h2 className="mb-6 font-heading font-extrabold text-h2">
@@ -82,7 +82,7 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-8">
               <section>
-                <h3 className="mb-3 font-heading font-extrabold text-h3">
+                <h3 className="mb-3 font-heading font-extrabold text-h3 text-accent">
                   Mechanical Engineering → UX Design
                 </h3>
                 <p>
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 </p>
               </section>
               <section>
-                <h3 className="mb-3 font-heading font-extrabold text-h3">
+                <h3 className="mb-3 font-heading font-extrabold text-h3 text-[#c25244]">
                   I like the complex &amp; being the user
                 </h3>
                 <p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
                 </p>
               </section>
               <section>
-                <h3 className="mb-3 font-heading font-extrabold text-h3">
+                <h3 className="mb-3 font-heading font-extrabold text-h3 text-[#6c8a60]">
                   Outside of work, I love a hobby
                 </h3>
                 <p>
@@ -114,7 +114,7 @@ export default function AboutPage() {
         </div>
 
         <section aria-labelledby="skills-h" className="mt-20">
-          <h2 id="skills-h" className="mb-10 font-heading font-extrabold text-h2">
+          <h2 id="skills-h" className="mb-10 font-heading font-extrabold text-h2 text-teal-deep">
             Skills
           </h2>
           <div className="grid items-start gap-x-4 gap-y-7 pt-2 sm:grid-cols-2 lg:grid-cols-4">

@@ -117,12 +117,12 @@ function Checklist({ frame }: { frame: number }) {
               <Quad pulse={frame === LINKED} /> <span aria-hidden="true">→</span> 4 laser inputs
             </p>
           </Fold>
-          <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          <div className="grid gap-x-6 gap-y-3 @[400px]:grid-cols-2">
             <LaserInput n={1} />
             <LaserInput n={2} />
           </div>
           <Fold open={frame >= FOUR}>
-            <div className="grid gap-x-6 gap-y-3 pt-3 sm:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-3 pt-3 @[400px]:grid-cols-2">
               <LaserInput n={3} added />
               <LaserInput n={4} added />
             </div>
@@ -139,14 +139,14 @@ function Checklist({ frame }: { frame: number }) {
 /**
  * An illustration of the operator checklist adapting to the machine: picking a quad laser machine checks off that step,
  * and the Laser power step goes from two inputs to four. It loops while on screen; visitors who prefer reduced motion
- * see it complete and still.
+ * see it complete and still. It fills a narrow column when `compact`, and the laser inputs pair up where there is room.
  */
-export function LaserChecklist() {
+export function LaserChecklist({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { frame } = useFrames(ref, WAITS);
 
   return (
-    <div ref={ref} role="img" aria-label="A checklist: the quad laser machine is selected and that step is checked off. Because the machine is a quad laser, the Laser power step changes from 2 power inputs to 4." className="mx-auto grid py-2 sm:w-3/4">
+    <div ref={ref} role="img" aria-label="A checklist: the quad laser machine is selected and that step is checked off. Because the machine is a quad laser, the Laser power step changes from 2 power inputs to 4." className={`@container mx-auto grid w-full py-2 ${compact ? "max-w-[420px] text-[16px]" : "sm:w-3/4"}`}>
       {/* Unseen copies of the tallest moments hold the space, so the page below never jumps while this loops */}
       {[0, FOUR].map((f) => (
         <div key={f} inert className="invisible [grid-area:1/1]">

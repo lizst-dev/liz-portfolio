@@ -122,6 +122,8 @@ export type Section = {
   /** Content sits behind a show/hide control. */
   collapsible?: boolean;
   collapseLabel?: string;
+  /** Fill color for the show/hide control, when it should stand apart from the cards around it. */
+  collapseTone?: "coral";
   /** Desaturated image the section content is laid over. */
   backdrop?: Img;
   /** Nested sections, shown under this one with smaller headings. */
@@ -293,7 +295,9 @@ export type Project = {
   tags: string[];
   role: string;
   cardSummary: string;
-  /** One line stating the outcome, shown under the summary on the home page card. Uses only facts already on the case study. */
+  /** Heading over `result` on the home page card; "Outcome" unless set. A concept has a goal, not an outcome. */
+  resultLabel?: string;
+  /** One line stating the outcome (or goal), shown under the summary on the home page card. Uses only facts already on the case study. */
   result: string;
   stats: { value: string; label: string }[];
   /** A list value is shown one item per line. */
@@ -306,6 +310,12 @@ export type Project = {
   /** A section under the note that opens on request: paragraphs, numbered steps, a closing line, then the printer animation. `animation` describes it to screen readers. */
   explainer?: { title: string; paras: string[]; steps: string[]; outro: string; animation: string };
   tldr: { label: string; text: string; href?: string }[];
+  /** Up to 3 large figures above the TL;DR heading. Uses only facts already on the case study. */
+  highlights?: { value: string; label: string }[];
+  /** An animated demo beside the TL;DR text, marked as representational. */
+  tldrDemo?: "laser-checklist";
+  /** Lists every finding with its severity under the TL;DR, highest first, each linking to the finding. */
+  findingsGlance?: boolean;
   sections: Section[];
   inProgress?: boolean;
 };

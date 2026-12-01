@@ -18,6 +18,8 @@ import { Media, Rich, slugify } from "../../components/case-study/basics";
 import { SectionBlock, Sheet } from "../../components/case-study/Sheet";
 import { Collapse, Pic } from "../../components/case-study/figures";
 import { TapedNote } from "../../components/case-study/blocks";
+import { FindingsGlance } from "../../components/case-study/findings";
+import { LaserChecklist } from "../../components/LaserChecklist";
 import { MiniPrinter } from "../../components/MiniPrinter";
 import { AcronymProvider, Acronyms } from "../../components/Acronyms";
 import { MetaSheet } from "../../components/case-study/MetaSheet";
@@ -89,6 +91,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               />
               )}
               {project.headerVideo && <HeaderVideo {...project.headerVideo} />}
+              {/* Under a nav with white links: shade the top of the photo so they stay readable */}
+              {!scene && project.headerImage?.dark && (
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-[linear-gradient(to_bottom,rgb(16_35_47/0.5),rgb(16_35_47/0.3)_40%,transparent)]" />
+              )}
               {!scene && project.headerImage?.credit && (
                 <p className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[13px] leading-tight text-white">
                   {project.headerImage.credit}
@@ -151,8 +157,19 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           {/* TL;DR */}
           <Sheet edge={false} id="tldr" labelledBy="tldr-h" className="pb-14">
+            {/* The results in large type, before any reading */}
+            {project.highlights && (
+              <ul aria-label="Results at a glance" className="reveal mb-10 grid divide-y divide-teal-deep/20 rounded-card bg-sand px-6 py-2 sm:grid-cols-[1fr_1fr_1.3fr] sm:divide-x sm:divide-y-0 sm:px-0 sm:py-5">
+                {project.highlights.map((h) => (
+                  <li key={h.label} className="py-3 sm:px-5 sm:py-0">
+                    <span className="block whitespace-nowrap font-heading text-[clamp(30px,4.4vw,38px)] font-extrabold leading-tight text-teal-deep">{h.value}</span>
+                    <span className="block text-[15px] font-semibold leading-snug">{h.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <h2 id="tldr-h" className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]"><Acronyms>TL;DR</Acronyms></h2>
-            <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : ""}`}>
+            <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : project.tldrDemo ? "md:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
                 <dl className="reveal space-y-4">
                   {project.tldr.map((t) => (
                     <div key={t.label} className="grid gap-1">
@@ -179,7 +196,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   <span aria-hidden="true" className="mt-3 block h-4 w-32 rounded-full bg-deep/30 blur-lg" />
                 </div>
               )}
+              {project.tldrDemo === "laser-checklist" && (
+                <figure className="reveal min-w-0">
+                  <LaserChecklist compact />
+                  <figcaption className="mt-2 text-center text-[13px] text-muted">*Representation only</figcaption>
+                </figure>
+              )}
             </div>
+
+            {project.findingsGlance && <FindingsGlance groups={project.sections.flatMap((s) => s.outline ?? [])} className="reveal mb-8" />}
 
             <MetaSheet project={project} className={`reveal ${project.hideStats ? "" : "mb-6"}`} />
 

@@ -376,7 +376,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
 export function Framed({ s, wide }: { s: Section; wide?: boolean }) {
   const body = <SectionBody s={s} wide={wide} />;
   if (s.collapsible) {
-    return <Collapse label={s.collapseLabel ?? "Show details"}>{body}</Collapse>;
+    return <Collapse label={s.collapseLabel ?? "Show details"} tone={s.collapseTone}>{body}</Collapse>;
   }
   if (s.backdrop) {
     return (

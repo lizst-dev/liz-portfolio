@@ -47,7 +47,7 @@ export default function Home() {
       <main id="top" data-graph-paper="" className="relative">
         {/* Hero: the daydreaming girl sitting on the title in the middle of the plain page, with stickers all around */}
         <section className="mx-auto max-w-page px-6 pt-24 sm:pt-28 lg:max-w-none lg:pt-[84px]">
-          <div className="relative flex min-h-[880px] flex-col items-center justify-center text-center text-deep sm:min-h-[940px] lg:mx-auto lg:h-[clamp(470px,calc(100svh-100px),calc(660*var(--su)))] lg:min-h-0 lg:w-[min(100%,calc(1040*var(--su)))]">
+          <div className="relative flex min-h-[960px] max-[359px]:min-h-[1040px] flex-col items-center justify-center text-center text-deep sm:min-h-[1000px] lg:mx-auto lg:h-[clamp(470px,calc(100svh-100px),calc(660*var(--su)))] lg:min-h-0 lg:w-[min(100%,calc(1040*var(--su)))]">
             <Image
               src="/images/characters/daydreaming-sketch.png"
               alt="Sketch of a girl in a blue headband daydreaming, chin in hand"
@@ -57,9 +57,15 @@ export default function Home() {
               loading="eager"
               className="mb-2 h-[170px] w-auto sm:h-[210px] lg:mb-[calc(8*var(--su))] lg:h-[calc(190*var(--su))]"
             />
-            <h2 className="mb-6 font-heading text-[clamp(32px,calc(3.2*var(--hu)),58px)] font-extrabold leading-[1.05] tracking-[-0.02em] lg:text-[clamp(28px,calc(38*var(--su)),52px)]">
+            <h1 className="mb-3 lg:mb-[calc(8*var(--su))] font-heading text-[clamp(32px,calc(3.2*var(--hu)),58px)] font-extrabold leading-[1.05] tracking-[-0.02em] lg:text-[clamp(28px,calc(38*var(--su)),52px)]">
               Holistic UX & Product Design.
-            </h2>
+            </h1>
+            {/* Background and goal, one line where there is room and two on phones */}
+            <p className="mb-6 text-[14px] font-semibold leading-snug text-muted sm:text-[16px] lg:mb-[calc(14*var(--su))] lg:text-[clamp(14px,calc(17*var(--su)),20px)]">
+              <span className="block sm:inline">MS HCDE, UW 2027</span>
+              <span aria-hidden="true" className="hidden sm:inline"> · </span>
+              <span className="block sm:inline">Mechanical Engineer turned UX Designer</span>
+            </p>
             {/* Quiet credibility row under the title */}
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <span className="label text-muted">Previously @</span>

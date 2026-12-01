@@ -1,6 +1,6 @@
 import { ClipVideo } from "../ClipVideo";
 import { type FindingGroup, type FindingLite } from "../../data/projects";
-import { Media, Quote, Rich, SeverityBadge, SidePlaceholder } from "./basics";
+import { Media, Quote, Rich, SeverityBadge, SidePlaceholder, slugify } from "./basics";
 import { Fig } from "./figures";
 
 /** The recommendation card used under every finding, so they all look the same. */
@@ -24,9 +24,41 @@ export function RecCard({ recs }: { recs: string[] }) {
   );
 }
 
+/** Where a finding sits on the page, for links to it. */
+const findingId = (title: string) => `finding-${slugify(title)}`;
+
+const SEVERITY_ORDER = { High: 0, Medium: 1, Low: 2 } as const;
+
+/** Every finding on one card, highest severity first, each linking down to it. Ruled like the details card below it. */
+export function FindingsGlance({ groups, className = "" }: { groups: FindingGroup[]; className?: string }) {
+  const findings = groups.flatMap((g) => g.findings).sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]);
+  return (
+    <nav aria-labelledby="glance-h" className={`overflow-hidden rounded-card border-2 border-teal-deep bg-white text-deep [--color-deep:#10232f] [--color-line:#dbe1da] [--color-teal-deep:#033f63] [--radius-card:20px] ${className}`}>
+      <div className="flex items-center justify-between gap-3 border-b-2 border-teal-deep px-5 py-2.5">
+        <p id="glance-h" className="label">Findings at a glance</p>
+        <p aria-hidden="true" className="label text-muted">Severity</p>
+      </div>
+      <ol>
+        {findings.map((f) => (
+          <li key={f.title} className="border-t border-line first:border-t-0">
+            <a href={`#${findingId(f.title)}`} className="group flex items-center justify-between gap-4 px-5 py-2.5 hover:bg-sand focus-visible:-outline-offset-2">
+              <span className="min-w-0 text-[16px] font-bold leading-snug sm:text-[17px]">
+                <span className="underline decoration-line underline-offset-4 group-hover:decoration-current">{f.title}</span> <span aria-hidden="true">↓</span>
+              </span>
+              <span className="flex shrink-0 justify-end sm:w-[102px]">
+                <SeverityBadge level={f.severity} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 function FindingRow({ f, flip }: { f: FindingLite; flip?: boolean }) {
   return (
-    <li>
+    <li id={findingId(f.title)}>
       <details open className="group rounded-card transition-colors open:bg-card">
         <summary className="flex cursor-pointer list-none items-start gap-3 rounded-card px-3 py-2.5 hover:bg-sand/50 focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
           <span aria-hidden="true" className="pt-px text-[18px] text-teal-deep">→</span>
