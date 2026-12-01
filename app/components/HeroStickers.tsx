@@ -34,24 +34,25 @@ type Sticker = {
  * Die-cut stickers of hand-drawn sketches scattered around the home page title, with short blurbs. `w` sets the size: large screens
  * show 68% of it, scaled by --su so the whole set fits one screen; phones and tablets show their own share. `wide` and
  * `narrow` place the sticker's center, as percentages across and down the hero, on large screens and on phones and
- * tablets; both leave the middle clear for the girl and title. `align` says how the
+ * tablets; both leave the middle clear for the girl and title. On large screens they curve around the girl, in the
+ * arrangement the owner made by dragging them, with flat drawings along the bottom, clear of the logos. `align` says how the
  * blurb lines up with its sticker (phones and tablets, then large screens) so it stays on screen. `tilt` is in degrees.
  */
 const STICKERS: Sticker[] = [
-  { src: "sketch-uw.png", alt: "University of Washington W", blurb: "Pumped to put my creative skills to work in grad school", width: 363, height: 263, w: 158, wide: [11, 13], narrow: [13, 7], align: ["start", "center"], tilt: -8, tone: "mauve" },
-  { src: "sketch-coffee.png", alt: "Coffee cup", blurb: "On a mission to try all of Seattle's local coffee shops", width: 188, height: 264, w: 98, wide: [24, 23], narrow: [38, 7], align: ["center", "center"], tilt: -7, tone: "coral" },
-  { src: "sketch-volleyball.png", alt: "Volleyball", blurb: "Did you know you're looking at the portfolio of a 2x Lower Rec League CHAMP?", width: 245, height: 246, w: 118, wide: [36.5, 10], narrow: [60, 7], align: ["center", "center"], tilt: 12, tone: "navy" },
-  { src: "sketch-pastry.png", alt: "Chocolate-drizzled pastry", blurb: "Chocolate croissants are the superior pastry", width: 248, height: 164, w: 140, wide: [63.5, 10], narrow: [20, 21], align: ["start", "center"], tilt: 7, tone: "sage" },
-  { src: "sketch-seahawks.png", alt: "Seattle Seahawks", blurb: "Hot take: Wouldn't be mad if we got a new QB", width: 433, height: 193, w: 200, wide: [76, 23], narrow: [84, 7], align: ["end", "center"], tilt: 7, tone: "navy" },
-  { src: "sketch-michigan.png", alt: "Map of Michigan with a small heart", blurb: "Grew up in Grand Rapids and miss it every day", width: 305, height: 325, w: 125, wide: [89.5, 13], narrow: [60, 92], align: ["end", "center"], tilt: -8, tone: "sage" },
-  { src: "sketch-milano.png", alt: "Milano Cortina 2026 Winter Olympics", blurb: "I fulfilled a lifelong dream & traveled to Italy to watch the 2026 Winter Olympic Games!", width: 321, height: 358, w: 140, wide: [87.5, 46], narrow: [50, 21], align: ["center", "center"], tilt: -5, tone: "coral" },
-  { src: "sketch-seattle.png", alt: "Space Needle and Mount Rainier", blurb: "Moved to Seattle in 2023 and have been loving it", width: 486, height: 307, w: 215, wide: [69.5, 90], narrow: [85.5, 93.5], align: ["end", "center"], tilt: -6, tone: "grey" },
-  { src: "sketch-dog.png", alt: "Sleeping dog", blurb: "My puppy, Ori <3", width: 309, height: 163, w: 165, wide: [85.5, 84.5], narrow: [80, 21], align: ["end", "center"], tilt: -6, tone: "mauve" },
-  { src: "sketch-ski.png", alt: "Ski racer rounding a gate", blurb: "Fun fact: I learned to ski and downhill race simultaneously...wouldn't recommend if you like your limbs intact", width: 356, height: 292, w: 172, wide: [48, 89.5], narrow: [81, 79], align: ["end", "center"], tilt: 6, tone: "navy" },
-  { src: "sketch-bookshelf.png", alt: "Shelf of books", blurb: "I have read 70 books so far in 2026, it's my coziest activity", width: 305, height: 258, w: 155, wide: [28, 85.5], narrow: [38, 93], align: ["center", "center"], tilt: -5, tone: "coral" },
-  { src: "sketch-dayton.png", alt: "University of Dayton Flyers", blurb: "Go Flyers!", width: 388, height: 259, w: 168, wide: [9.5, 85], narrow: [14, 93], align: ["start", "center"], tilt: 9, tone: "grey" },
-  { src: "sketch-mixer.png", alt: "Stand mixer", blurb: "Baking is my favorite side quest hobby", width: 282, height: 293, w: 120, wide: [15, 63], narrow: [50, 79], align: ["center", "center"], tilt: 8, tone: "sage" },
-  { src: "sketch-lions.png", alt: "Detroit Lions", blurb: "Still sad over the playoff loss to the Commanders in 2025...", width: 398, height: 310, w: 182, wide: [9, 40], narrow: [18, 79], align: ["start", "center"], tilt: -10, tone: "navy" },
+  { src: "sketch-uw.png", alt: "University of Washington W", blurb: "Pumped to put my creative skills to work in grad school", width: 363, height: 263, w: 158, wide: [17, 11.5], narrow: [13, 7], align: ["start", "center"], tilt: -8, tone: "mauve" },
+  { src: "sketch-coffee.png", alt: "Coffee cup", blurb: "On a mission to try all of Seattle's local coffee shops", width: 188, height: 264, w: 98, wide: [69, 13], narrow: [38, 7], align: ["center", "center"], tilt: -7, tone: "coral" },
+  { src: "sketch-volleyball.png", alt: "Volleyball", blurb: "Did you know you're looking at the portfolio of a 2x Lower Rec League CHAMP?", width: 245, height: 246, w: 118, wide: [31, 13], narrow: [60, 7], align: ["center", "center"], tilt: 12, tone: "navy" },
+  { src: "sketch-pastry.png", alt: "Chocolate-drizzled pastry", blurb: "Chocolate croissants are the superior pastry", width: 248, height: 164, w: 140, wide: [59, 87], narrow: [20, 21], align: ["start", "center"], tilt: 7, tone: "sage" },
+  { src: "sketch-seahawks.png", alt: "Seattle Seahawks", blurb: "Hot take: Wouldn't be mad if we got a new QB", width: 433, height: 193, w: 200, wide: [76, 83], narrow: [84, 7], align: ["end", "center"], tilt: 7, tone: "navy" },
+  { src: "sketch-michigan.png", alt: "Map of Michigan with a small heart", blurb: "Grew up in Grand Rapids and miss it every day", width: 305, height: 325, w: 125, wide: [88, 73], narrow: [60, 92], align: ["end", "end"], tilt: -8, tone: "sage" },
+  { src: "sketch-milano.png", alt: "Milano Cortina 2026 Winter Olympics", blurb: "I fulfilled a lifelong dream & traveled to Italy to watch the 2026 Winter Olympic Games!", width: 321, height: 358, w: 140, wide: [90.5, 33], narrow: [50, 21], align: ["center", "end"], tilt: -5, tone: "coral" },
+  { src: "sketch-seattle.png", alt: "Space Needle and Mount Rainier", blurb: "Moved to Seattle in 2023 and have been loving it", width: 486, height: 307, w: 215, wide: [84.5, 16], narrow: [85.5, 93.5], align: ["end", "center"], tilt: -6, tone: "grey" },
+  { src: "sketch-dog.png", alt: "Sleeping dog", blurb: "My puppy, Ori <3", width: 309, height: 163, w: 165, wide: [41, 87], narrow: [80, 21], align: ["end", "center"], tilt: -6, tone: "mauve" },
+  { src: "sketch-ski.png", alt: "Ski racer rounding a gate", blurb: "Fun fact: I learned to ski and downhill race simultaneously...wouldn't recommend if you like your limbs intact", width: 356, height: 292, w: 172, wide: [84, 54.5], narrow: [81, 79], align: ["end", "center"], tilt: 6, tone: "navy" },
+  { src: "sketch-bookshelf.png", alt: "Shelf of books", blurb: "I have read 70 books so far in 2026, it's my coziest activity", width: 305, height: 258, w: 155, wide: [11, 72], narrow: [38, 93], align: ["center", "start"], tilt: -5, tone: "coral" },
+  { src: "sketch-dayton.png", alt: "University of Dayton Flyers", blurb: "Go Flyers!", width: 388, height: 259, w: 168, wide: [24, 83], narrow: [14, 93], align: ["start", "center"], tilt: 9, tone: "grey" },
+  { src: "sketch-mixer.png", alt: "Stand mixer", blurb: "Baking is my favorite side quest hobby", width: 282, height: 293, w: 120, wide: [16, 51.5], narrow: [50, 79], align: ["center", "center"], tilt: 8, tone: "sage" },
+  { src: "sketch-lions.png", alt: "Detroit Lions", blurb: "Still sad over the playoff loss to the Commanders in 2025...", width: 398, height: 310, w: 182, wide: [9, 36], narrow: [18, 79], align: ["start", "start"], tilt: -10, tone: "navy" },
 ];
 
 /** Where the blurb sits across its sticker, on phones and tablets and then on large screens. */

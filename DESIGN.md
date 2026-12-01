@@ -69,6 +69,10 @@ Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline,
 
 The headline and "Skills" are navy; the 3 section headings are mauve, deep coral `#c25244` and deep sage `#6c8a60`, in that order (the paler coral and sage are too light for text). Karla paragraphs on the case studies and About page were tried, and the owner returned to the brand guide's fonts.
 
+## Home stickers around the girl (November 30, 2026)
+
+On large screens the girl, title and logos sit slightly above the middle of the header (bottom padding on the hero box) and the 14 stickers curve around them in an arrangement the owner made by dragging them and sent as a screenshot: Dayton, dog, croissant and Seahawks along the bottom, the Space Needle at top right, Michigan low on the right. The box is 1190 x 660 sticker units. A wider spread (1340 wide, without the croissant) and the earlier tight ring (1040) were tried. Phones and tablets are unchanged.
+
 ## Logo
 
 The top-left name is hand-lettered artwork: "Liz Stolnicki" at the top of a page, shrinking into the "LS" monogram once the page scrolls (both in `public/images/brand/`). The files are transparency masks colored by CSS: navy lettering and L, coral S; the navy parts turn light over a dark case-study header. The tab icon (`app/icon.svg`) is the same "LS" with no background, black in light mode and white in dark mode; `favicon.ico` is the fallback (black with a thin white edge) and `apple-icon.png` is black on white, since phone home screens need a background; the earlier moon-and-star icons are in `docs/archive/icons-moon-star/`.

@@ -47,7 +47,7 @@ export default function Home() {
       <main id="top" data-graph-paper="" className="relative">
         {/* Hero: the daydreaming girl sitting on the title in the middle of the plain page, with stickers all around */}
         <section className="mx-auto max-w-page px-6 pt-24 sm:pt-28 lg:max-w-none lg:pt-[84px]">
-          <div className="relative flex min-h-[960px] max-[359px]:min-h-[1040px] flex-col items-center justify-center text-center text-deep sm:min-h-[1000px] lg:mx-auto lg:h-[clamp(470px,calc(100svh-100px),calc(660*var(--su)))] lg:min-h-0 lg:w-[min(100%,calc(1040*var(--su)))]">
+          <div className="relative flex min-h-[960px] max-[359px]:min-h-[1040px] flex-col items-center justify-center text-center text-deep sm:min-h-[1000px] lg:mx-auto lg:h-[clamp(470px,calc(100svh-100px),calc(660*var(--su)))] lg:min-h-0 lg:w-[min(100%,calc(1190*var(--su)))] lg:pb-[calc(200*var(--su)-80px)]">
             <Image
               src="/images/characters/daydreaming-sketch.png"
               alt="Sketch of a girl in a blue headband daydreaming, chin in hand"
