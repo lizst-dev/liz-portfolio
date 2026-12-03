@@ -222,7 +222,7 @@ export const blueOrigin: Project = {
       cards: [
         {
           title: "Building without a dedicated software engineer",
-          text: "Because the only software engineer assigned to this project was allocated to us for just 20% of his time, I took the initiative to learn to code. I cut nice-to-have features and learned how to code the interface in React so we could move the project forward. I reviewed my processes and code with the engineer to ensure that the code was maintainable and scalable.",
+          text: "Because the only software engineer assigned to this project was allocated to us for just 20% of his time, I took the initiative to learn to code. I cut nice-to-have features and learned low-code tools and React (with the help of AI) so we could move the project forward. I reviewed my processes with the engineer to ensure I was on the right path.",
         },
         {
           title: "Fighting to build a new tool instead of using standard tools",
