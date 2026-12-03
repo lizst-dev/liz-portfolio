@@ -100,6 +100,18 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+  /* A case study section's name above its title: sentence case in the body font, so it reads as a quiet subheading. */
+  .section-label {
+    font-family: var(--font-body);
+    /* 19px bold counts as large text, which the coral and sage tones need for contrast */
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--label-tone, var(--color-accent));
+  }
+  [data-theme="base"] .section-label {
+    color: #000;
+  }
   /* Side captions and photo credits. */
   .caption {
     font-family: var(--font-label);

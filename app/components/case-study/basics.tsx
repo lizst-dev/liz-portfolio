@@ -136,3 +136,6 @@ export function Quote({ text, by }: { text: string; by: string }) {
     </blockquote>
   );
 }
+
+/** Section names are in Title Case for the side list; as a label above a title they read in sentence case. */
+export const sentenceCase = (name: string) => name.charAt(0) + name.slice(1).toLowerCase();

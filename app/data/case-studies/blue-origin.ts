@@ -102,7 +102,7 @@ export const blueOrigin: Project = {
   sections: [
     {
       heading: "Problem",
-      title: "10 months to develop a 0 → 1 holistic system to keep the AM department functional",
+      title: "10 months to develop a 0\u00a0→\u00a01 holistic system to keep the AM department functional",
       paras: [
         "**IT Security was revoking the existing application in July 2025**. This meant that the new solution had to be up and running by then; otherwise, additive manufacturing production at Blue Origin would not be able to operate within compliance, which would delay rocket builds and launches.",
       ],

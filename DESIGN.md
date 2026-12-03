@@ -26,7 +26,8 @@ Set after design feedback: Inconsolata was hard to read as body text, sizes and 
 | `text-body` | 17 | DM Sans 400 | Reading text and TL;DR labels (700) |
 | `text-small` | 15 | DM Sans 400 | Dense cards and lists |
 | `caption`, `text-caption` | 13 | Inconsolata (`caption`) or DM Sans | Side captions and credits; small controls and tags |
-| `label` | 12 | Inconsolata 600, spaced capitals | Labels above headings and groups. Do not shrink it |
+| `label` | 12 | Inconsolata 600, spaced capitals | Labels above groups and on cards. Do not shrink it |
+| `section-label` | 19 | DM Sans 700, sentence case; mauve, deep coral and deep sage in turn down each page, as on the About page (`labelTones.ts`; black on Uber) | A case study section's name above its title, and "Next project" |
 | `text-stat`, `text-stat-lg` | 28, 40 | Karla 800 | List numbers, headline results |
 
 - **Weights:** 400 for text, 700 for emphasis, 600 for titles, capital labels and pills.
@@ -56,7 +57,7 @@ The animated interview exchanges use DM Sans with messages set close together. I
 ## Commit2Fit page details
 
 - **Bold words** are the same ink color as the text around them on every case study.
-- **Case study copy:** section names (the `heading` fields, shown in the side list) are in Title Case; everything else (titles, subheadings, card titles, labels, diagram and animation text) is in sentence case. Headings, card titles and list items end without periods; sentences and paragraphs keep them. Counts of two or more are digits ("zero" and "one" stay words in phrases). Subsection titles are set at `text-h3`, one size under section titles.
+- **Case study copy:** section names (the `heading` fields, shown in the side list) are in Title Case, except where one is the small label above a title, which reads in sentence case (`sentenceCase`); everything else (titles, subheadings, card titles, labels, diagram and animation text) is in sentence case. Headings, card titles and list items end without periods; sentences and paragraphs keep them. Counts of two or more are digits ("zero" and "one" stay words in phrases). Subsection titles are set at `text-h3`, one size under section titles.
 - **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top), set level, and a one-line "In use" note on sage, in place of a long paragraph. The "Alternate paths considered" control under it is pale coral, so the two read apart.
 - **User archetypes:** drawing-sheet cards with a numbered header, circular illustration (clipped, with no square behind it) and name on pale blue `#dcebf5`, needs and behaviors side by side.
 - **Flow charts and site map** (`Diagram.tsx`, `diagrams.tsx`): arrowheads are one fixed size, side arrows keep a straight run into their box, and text sits clear of every box edge. When editing node text, keep lines to about 18 characters or widen the box.
@@ -128,7 +129,7 @@ Blue Origin's illustrations (nothing in them shows the shipped design). The oper
 
 Moving to a page that takes more than 300ms shows the daydreaming girl with floating stars (`PageLoader.tsx`, timed in `instrumentation-client.ts`) for at least half a second. It does not cover a first visit or back and forward. `?loader` on any address holds it on screen.
 
-The Approach section holds a spiral notebook of the owner's note scans (`app/components/Notebook.tsx`, images in `public/images/blue-origin/notes/`, one PDF page each from the November 29, 2026 `AM NOTES.pdf`, ordered by the page number written on it; the checklist page, with no visible number, follows page 21; the only redactions are the ones in that PDF). Two pages show side by side, one on narrow screens; click, drag, arrow keys or the buttons turn a page, which curls over the wire. Any page opens full size. Reduced motion swaps pages without the curl.
+The Approach section holds a spiral notebook of the owner's note scans (`app/components/Notebook.tsx`, images in `public/images/blue-origin/notes/`, one PDF page each from the November 29, 2026 `AM NOTES.pdf`, ordered by the page number written on it; the checklist page, with no visible number, follows page 21; the only redactions are the ones in that PDF). A caption under the controls says "All sensitive information protected by ITAR/NDA has been redacted." Two pages show side by side, one on narrow screens; click, drag, arrow keys or the buttons turn a page, which curls over the wire. Any page opens full size. Reduced motion swaps pages without the curl.
 
 ## Color palette (current)
 

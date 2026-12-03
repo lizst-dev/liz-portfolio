@@ -10,7 +10,8 @@ import { Notebook } from "../Notebook";
 import { UserGrowthWeb } from "../UserGrowthWeb";
 import { AnomalyFlow } from "../AnomalyFlow";
 import { type Section } from "../../data/projects";
-import { Bubble, Media, Quote, Rich, SEVERITY_TONE, SeverityBadge, SpeechBubble, slugify } from "./basics";
+import { Bubble, Media, Quote, Rich, SEVERITY_TONE, SeverityBadge, SpeechBubble, sentenceCase, slugify } from "./basics";
+import { labelTone } from "./labelTones";
 import { Collapse, Fig, GalleryView } from "./figures";
 import { FeatureView, ImageCards, Insights, PinnedCards, ProfileView, ResearchPlan, ResearchProcess, Stages, StatCards } from "./blocks";
 import { FindingsOutline, RecCard } from "./findings";
@@ -401,11 +402,11 @@ function SubSection({ s, wide }: { s: Section; wide?: boolean }) {
   return (
     <div id={id} className={s.noHeading ? "scroll-mt-28" : "scroll-mt-28 border-t border-line pt-12"}>
       {!s.noHeading && s.labelOnly && (
-        <p className="reveal mb-6 label text-teal-deep">{s.heading}</p>
+        <p className={`reveal mb-6 section-label ${labelTone(s)}`}>{sentenceCase(s.heading)}</p>
       )}
       {!s.noHeading && !s.labelOnly && (
         <>
-          {s.title && <p className="reveal mb-3 label text-teal-deep">{s.heading}</p>}
+          {s.title && <p className={`reveal mb-1.5 section-label ${labelTone(s)}`}>{sentenceCase(s.heading)}</p>}
           <h3 className="reveal mb-6 font-heading font-extrabold text-h3">
             {s.title ?? s.heading}
           </h3>

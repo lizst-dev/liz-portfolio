@@ -23,6 +23,7 @@ import { LaserChecklist } from "../../components/LaserChecklist";
 import { MiniPrinter } from "../../components/MiniPrinter";
 import { AcronymProvider, Acronyms } from "../../components/Acronyms";
 import { MetaSheet } from "../../components/case-study/MetaSheet";
+import { nextLabelTone } from "../../components/case-study/labelTones";
 
 /** TL;DR entries: a bold label, linked down to its section where there is one, over a short paragraph. */
 function TldrList({ items, className = "" }: { items: Project["tldr"]; className?: string }) {
@@ -265,7 +266,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           {/* Next project */}
           <Sheet labelledBy="next-h" className="py-16">
-            <p id="next-h" className="reveal mb-3 label text-teal-deep">Next project</p>
+            <p id="next-h" className={`reveal mb-1.5 section-label ${nextLabelTone(slug)}`}>Next project</p>
             <h2 className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]">{next.name}</h2>
             <Link href={`/work/${next.slug}`} className={`${btnPrimary} reveal`}>
               Read the case study

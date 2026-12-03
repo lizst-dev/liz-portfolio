@@ -294,6 +294,8 @@ export function Notebook({ label, width, height, pages }: NotebookData) {
         </button>
       </div>
 
+      <p className="mt-3 caption text-center text-muted">All sensitive information protected by ITAR/NDA has been redacted.</p>
+
       <PanDialog
         open={reading !== null}
         onClose={() => {

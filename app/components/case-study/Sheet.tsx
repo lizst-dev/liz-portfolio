@@ -1,7 +1,8 @@
 import { type Section } from "../../data/projects";
-import { slugify } from "./basics";
+import { sentenceCase, slugify } from "./basics";
 import { Framed } from "./SectionBody";
 import { Acronyms } from "../Acronyms";
+import { labelTone } from "./labelTones";
 
 /** The page-colored backing of a stacked section, as wide as the content column. */
 const SHEET =
@@ -46,14 +47,14 @@ export function SectionBlock({ s, wide }: { s: Section; wide?: boolean }) {
       {s.stickyLabel && (
         // Long findings sections keep their name in the left margin, reading upward, for the whole section.
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-10 hidden lg:block">
-          <p className="sticky top-36 pt-16 label text-teal-deep [writing-mode:vertical-rl] rotate-180">
-            {s.heading}
+          <p className={`sticky top-36 pt-16 section-label ${labelTone(s)} [writing-mode:vertical-rl] rotate-180`}>
+            {sentenceCase(s.heading)}
           </p>
         </div>
       )}
       {s.statement ? (
         <>
-          <p className="reveal mb-4 label text-teal-deep">{s.heading}</p>
+          <p className={`reveal mb-2 section-label ${labelTone(s)}`}>{sentenceCase(s.heading)}</p>
           <h2 id={`${id}-h`} className="reveal font-heading font-extrabold text-h2 leading-[1.15] tracking-[-0.02em]">
             {s.paras?.[0]}
           </h2>
@@ -64,7 +65,7 @@ export function SectionBlock({ s, wide }: { s: Section; wide?: boolean }) {
             <h2 id={`${id}-h`} className="sr-only">{s.heading}</h2>
           ) : (
             <>
-              {s.title && <p className="reveal mb-3 label text-teal-deep">{s.heading}</p>}
+              {s.title && <p className={`reveal mb-1.5 section-label ${labelTone(s)}`}>{sentenceCase(s.heading)}</p>}
               <h2 id={`${id}-h`} className={`reveal ${s.outline ? "mb-5" : "mb-8"} font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]`}>
                 <Acronyms>{s.title ?? s.heading}</Acronyms>
               </h2>
