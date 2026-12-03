@@ -80,11 +80,6 @@ export const blueOrigin: Project = {
     outro: "See below for a quick animation of how it works!",
     animation: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
   },
-  highlights: [
-    { value: "10 months", label: "to build from scratch" },
-    { value: "Zero", label: "production downtime at launch" },
-    { value: "150 → 1000+", label: "users since launch" },
-  ],
   tldrDemo: "laser-checklist",
   tldr: [
     {
@@ -108,7 +103,7 @@ export const blueOrigin: Project = {
       heading: "Problem",
       title: "10 months to develop a 0 → 1 holistic system to keep the AM department functional",
       paras: [
-        "IT Security was revoking the existing application in July 2025. This meant that the new solution had to be up and running by then; otherwise, additive manufacturing production at Blue Origin would not be able to operate within compliance, which would delay rocket builds and launches.",
+        "**IT Security was revoking the existing application in July 2025**. This meant that the new solution had to be up and running by then; otherwise, additive manufacturing production at Blue Origin would not be able to operate within compliance, which would delay rocket builds and launches.",
       ],
       intro: "Why it mattered",
       bullets: [
@@ -121,7 +116,7 @@ export const blueOrigin: Project = {
         { date: "November 2024", label: "Design and development" },
         { date: "January 2025", label: "Usability testing" },
         { date: "February 2025", label: "Refinement" },
-        { date: "April 2025", label: "Beta launch & refinement" },
+        { date: "April 2025", label: "Beta launch &\u00a0refinement" },
         { date: "July 2025", label: "Product launch" },
       ],
     },
@@ -142,17 +137,17 @@ export const blueOrigin: Project = {
         {
           title: "Additive manufacturing engineers",
           tone: "#f87666",
-          text: "**Role:** Ensure the floor is operating efficiently & safely, qualify machines, process powder chemistry results, analyze test results, process and triage anomalies, and conduct root cause analysis (RCA) on anomalies.\n**Need:** Part traceability, dependable records, consistent data input and output, and reliable data automations.",
+          text: "**Role:** Ensure the floor is operating efficiently & safely, qualify machines, process powder chemistry results, analyze test results, process and triage anomalies, and conduct root cause analysis (RCA) on anomalies.\n**Need:** Part traceability, dependable records, consistent data input and output, and reliable data\u00a0automations.",
         },
         {
           title: "Maintenance staff",
           tone: "#7d4e57",
-          text: "**Role:** Track and manage maintenance requests to maintain & repair printers.\n**Need:** Anomaly traceability, easy triage, and maintenance request tracking.",
+          text: "**Role:** Track and manage maintenance requests to maintain & repair printers.\n**Need:** Anomaly traceability, easy triage, and maintenance request\u00a0tracking.",
         },
         {
           title: "Post-processing operators",
           tone: "#6c8a60",
-          text: "**Role:** Prep parts for customer delivery: remove parts from the build plate, de-powder, tensile test, recover and test powder, and more.\n**Need:** Part traceability, dependable records, consistent data input, and reliable data automations.",
+          text: "**Role:** Prep parts for customer delivery: remove parts from the build plate, de-powder, tensile test, recover and test powder, and more.\n**Need:** Part traceability, dependable records, consistent data input, and reliable data\u00a0automations.",
         },
         {
           title: "Managers",
@@ -162,7 +157,7 @@ export const blueOrigin: Project = {
         {
           title: "Materials & process engineers",
           tone: "#5b8aa8",
-          text: "**Role:** Manage and engineer the materials used and their tensile properties, analyze test results, and conduct root cause analysis (RCA) on anomalies and resolve them.\n**Need:** Part traceability, dependable records, consistent data output, and reliable data automations.",
+          text: "**Role:** Manage and engineer the materials used and their tensile properties, analyze test results, and conduct root cause analysis (RCA) on anomalies and resolve them.\n**Need:** Part traceability, dependable records, consistent data output, and reliable data\u00a0automations.",
         },
       ],
     },
@@ -189,14 +184,14 @@ export const blueOrigin: Project = {
         ],
       },
       paras: [
-        "Instead of redesigning the existing system as is, I worked to identify and implement solutions to the most common pitfalls and frustrations with the old system.",
+        "Instead of redesigning the existing system as is, I worked to identify and implement solutions to the **most common pitfalls and frustrations** with the old system.",
       ],
       research: {
         heading: "User research",
         steps: [
           "I **shadowed a machine operator** for a full day to understand all use cases as we set up machines, started prints, and unpacked parts.",
           "I **worked closely with operators and other end users** to understand how the system could best support their diverse workflows. I was adamant about continuously gathering critique and feedback – not only to avoid future rework, but also to guide minimum viable product decisions and shape an ideal future state.",
-          "I conducted **qualitative research**, interviewing 33 stakeholders:",
+          "I conducted **qualitative research**, interviewing 33\u00a0stakeholders:",
         ],
         total: "33",
         groups: [
@@ -214,7 +209,7 @@ export const blueOrigin: Project = {
             detail: "For example, most printers had 4 lasers, but some had 2. The existing checklist asked for 4 laser power inputs instead of dynamically adjusting based on machine type. Some operators made personal views where they hid 2 of the laser input fields, which worked fine for dual-laser setups, but when they used that view for a quad-laser machine setup, we missed data.",
           },
           { text: "Navigating multiple interfaces to follow a single machine checklist creates opportunities for **lost data, unsaved changes, and operator confusion**." },
-          { text: "Using the same web-based view for computer access and tablet inputs was not working for the operators. **Fat-finger errors** were common & **frustration** was high." },
+          { text: "Using the same web-based view for computer access and tablet inputs was not working for the operators. **Fat-finger errors** were common & frustration was high." },
           { text: "The maintenance team was juggling multiple channels for updates – their internal Fiix tickets and the external-facing AM software, where anomalies were tracked. This **duplicated effort** and took time that should have been spent fixing or maintaining machines." },
         ],
       },
@@ -234,7 +229,7 @@ export const blueOrigin: Project = {
         },
         {
           title: "We had 10 months to build from scratch",
-          text: "Due to such a limited timeline, I worked with operators to co-design and prioritize features that would make the cut for the MVP. The remaining features were tabled for post-launch.",
+          text: "Due to such a limited timeline, I worked with operators to co-design and prioritize features that would make the cut for the MVP. The remaining features were tabled for\u00a0post-launch.",
         },
       ],
     },
@@ -282,7 +277,7 @@ export const blueOrigin: Project = {
       bullets: [
         "Zero production downtime",
         "Rollout completed on time",
-        "Scaled from 150 to 1000+ users across departments",
+        "Scaled from 150 to 1000+ users across\u00a0departments",
         "Better data: standardized, QA-compliant checklists, fewer manual entry errors, and improved anomaly traceability",
         "Increased productivity: reduced engineering RCA time and maintenance redundancy",
         "Reduced lead time for part production: increased speed and reliability mean that parts can be produced more efficiently",
@@ -293,7 +288,7 @@ export const blueOrigin: Project = {
       heading: "Reflection",
       title: "Co-design was a win; I’d rethink my approval strategy",
       paras: [
-        "I really liked the co-design of the system with end users, and it worked well, so I would do that again in a heartbeat. Next time, though, I would be much more direct with my software approval asks right out of the gate since the timeline was so crunched. Looking back, getting approval for the work scope was the most challenging and time-consuming part of the process.",
+        "I really liked the **co-design of the system with end users**, and it worked well, so I would do that again in a heartbeat. Next time, though, I would be much more direct with my software approval asks right out of the gate since the timeline was so crunched. Looking back, getting approval for the work scope was the most challenging and time-consuming part of the process.",
       ],
     },
   ],

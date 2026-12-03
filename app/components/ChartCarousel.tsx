@@ -67,7 +67,7 @@ export function ChartCarousel({ children, label, wide }: { children: ReactNode; 
         ))}
       </ul>
       <div className="mt-4 flex items-center justify-end gap-3">
-        <p aria-live="polite" className="mr-1 text-[15px] text-muted">
+        <p aria-live="polite" className="mr-1 text-small text-muted">
           {view.first === view.last ? `${view.first}` : `${view.first}–${view.last}`} of {items.length}
         </p>
         <button type="button" data-ctl aria-label="Previous charts" className={arrow} disabled={view.atStart} onClick={() => page(-1)}>

@@ -16,7 +16,7 @@ export function Fig({ figure }: { figure: Figure }) {
     return (
       <figure className="reveal">
         <AffinityBoard board={figure.board} alt={figure.alt} />
-        {figure.caption && <figcaption className="mt-3 text-[15px] text-muted">{figure.caption}</figcaption>}
+        {figure.caption && <figcaption className="caption mt-3 text-muted">{figure.caption}</figcaption>}
       </figure>
     );
   }
@@ -58,7 +58,7 @@ export function Fig({ figure }: { figure: Figure }) {
           sizes={figure.maxWidth ? `${figure.maxWidth * 2}px` : "(min-width: 800px) 720px, 100vw"}
           className="h-auto w-full"
         />
-        {figure.caption && <figcaption className="mt-3 text-[15px] text-muted">{figure.caption}</figcaption>}
+        {figure.caption && <figcaption className="caption mt-3 text-muted">{figure.caption}</figcaption>}
       </figure>
     );
   }
@@ -87,7 +87,7 @@ export function Fig({ figure }: { figure: Figure }) {
     return (
       <figure className="reveal">
         <div className={`${glass} overflow-hidden p-3 sm:p-4`}>{picture}</div>
-        <figcaption className="mx-auto mt-3 max-w-[60ch] text-center text-[13px] leading-snug text-muted">
+        <figcaption className="mx-auto caption mt-3 max-w-[60ch] text-center leading-snug text-muted">
           {figure.caption}{" "}
           Source:{" "}
           <a href={figure.source.href} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2 hover:no-underline">
@@ -102,7 +102,7 @@ export function Fig({ figure }: { figure: Figure }) {
   return (
     <figure className={`${glass} reveal overflow-hidden p-3 sm:p-4`}>
       {picture}
-      <figcaption className="px-1 pt-3 text-[15px]">{figure.caption}</figcaption>
+      <figcaption className="caption px-1 pt-3">{figure.caption}</figcaption>
     </figure>
   );
 }
@@ -142,12 +142,12 @@ export function Pic({
         <div className="reveal mb-4">
           {img.label && <p className="mb-1 label text-teal-deep">{img.label}</p>}
           {img.heading && (
-            <h3 className="font-body font-semibold text-h4 leading-[1.2]">{img.heading}</h3>
+            <h3 className="font-body font-semibold text-h4">{img.heading}</h3>
           )}
         </div>
       )}
       {bare && img.title && (
-        <p className="mb-2 text-center font-body font-semibold text-h4 leading-[1.2]">{img.title}</p>
+        <p className="mb-2 text-center font-body font-semibold text-h4">{img.title}</p>
       )}
       {img.diagram ? (
         // The wide drawing where its text stays readable, and a narrow version below that: the site map needs more room
@@ -180,7 +180,7 @@ export function Pic({
       </ZoomImage>
       )}
       {((!bare && img.title) || img.caption) && (
-        <figcaption className="px-1 pt-2 text-[15px]">
+        <figcaption className="caption px-1 pt-2">
           {!bare && img.title && <span className="block font-bold">{img.title}</span>}
           {img.caption && <span className="block whitespace-pre-line text-muted">{img.caption}</span>}
         </figcaption>
@@ -201,10 +201,10 @@ const gridCols: Record<Gallery["cols"], string> = {
 export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens keeps the card color. */ tone?: "coral"; children: React.ReactNode }) {
   return (
     <details className="group reveal rounded-card bg-card">
-      <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-[18px] font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : ""}`}>
+      <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-body font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : ""}`}>
         <span>{label}</span>
-        <span aria-hidden="true" className="text-[28px] leading-none text-teal-deep group-open:hidden">+</span>
-        <span aria-hidden="true" className="hidden text-[28px] leading-none text-teal-deep group-open:inline">−</span>
+        <span aria-hidden="true" className="text-stat leading-none text-teal-deep group-open:hidden">+</span>
+        <span aria-hidden="true" className="hidden text-stat leading-none text-teal-deep group-open:inline">−</span>
       </summary>
       <div className="border-t border-line p-5 sm:p-8">{children}</div>
     </details>

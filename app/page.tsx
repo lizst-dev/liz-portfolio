@@ -61,7 +61,7 @@ export default function Home() {
               Holistic UX & Product Design.
             </h1>
             {/* Background and goal, one line where there is room and two on phones */}
-            <p className="mb-6 text-[14px] font-semibold leading-snug text-muted sm:text-[16px] lg:mb-[calc(14*var(--su))] lg:text-[clamp(14px,calc(17*var(--su)),20px)]">
+            <p className="mb-6 font-label text-[14px] font-semibold leading-snug text-muted sm:text-[16px] lg:mb-[calc(14*var(--su))] lg:text-[clamp(14px,calc(17*var(--su)),20px)]">
               <span className="block sm:inline">MS HCDE, UW 2027</span>
               <span aria-hidden="true" className="hidden sm:inline"> · </span>
               <span className="block sm:inline">Mechanical Engineer turned UX Designer</span>

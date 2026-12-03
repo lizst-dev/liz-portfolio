@@ -71,17 +71,17 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
                 {c.icon && (
                   <Image src={c.icon.src} alt={c.icon.alt} width={c.icon.width} height={c.icon.height} quality={90} sizes="112px" className="mx-auto size-24 sm:size-28" />
                 )}
-                {c.title && <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title}</Acronyms></h3>}
+                {c.title && <h3 className="font-body font-semibold text-h4"><Acronyms>{c.title}</Acronyms></h3>}
                 {c.text.split("\n").map((line) => (
                   // The need sits in a pale inset box, so it stands out from the role.
                   // A note with no title is a single line, set larger.
-                  <p key={line} className={`${c.title ? "text-[16px] leading-snug" : "text-h4 font-semibold leading-[1.3]"} ${line.startsWith("**Need:**") ? "rounded-[14px] bg-white/70 p-3.5" : ""}`}>
+                  <p key={line} className={`${c.title ? "text-small leading-snug" : "text-body leading-snug"} ${line.startsWith("**Need:**") ? "rounded-[14px] bg-white/70 p-3.5" : ""}`}>
                     <Rich>{line}</Rich>
                   </p>
                 ))}
                 {c.solution && (
-                  <p className="rounded-[14px] bg-white/70 p-3.5 text-[16px] leading-snug">
-                    <span className="mb-1 block font-bold text-teal-deep">Solution:</span>
+                  <p className="rounded-[14px] bg-white/70 p-3.5 text-small leading-snug">
+                    <span className="mb-1 block font-bold">Solution:</span>
                     <Rich>{c.solution}</Rich>
                   </p>
                 )}
@@ -98,7 +98,7 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
 export function ProfileView({ profile, number }: { profile: Profile; number: number }) {
   return (
     <article className="reveal overflow-hidden rounded-card border-2 border-teal-deep bg-white">
-      <p className="label border-b-2 border-teal-deep px-5 py-2.5 !text-[11px]">User archetype {String(number).padStart(2, "0")}</p>
+      <p className="label border-b-2 border-teal-deep px-5 py-2.5">User archetype {String(number).padStart(2, "0")}</p>
       <div className="flex items-center gap-4 border-b-2 border-teal-deep bg-[#dcebf5] px-5 py-3">
         {/* The drawing is a circle on a white square: clip to the circle, a hair inside its edge so no white shows */}
         <span className="block size-20 shrink-0 overflow-hidden rounded-full">
@@ -111,13 +111,13 @@ export function ProfileView({ profile, number }: { profile: Profile; number: num
             className="size-full scale-[1.02] object-cover"
           />
         </span>
-        <h3 className="font-heading text-[28px] font-extrabold leading-tight">{profile.title}</h3>
+        <h3 className="font-heading text-h3 font-extrabold">{profile.title}</h3>
       </div>
       <div className="grid sm:grid-cols-2">
         {profile.groups.map((g, n) => (
           <div key={g.label} className={`px-5 py-4 ${n ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
-            <p className="label mb-2 !text-[11px] text-muted">{g.label.replace(/:$/, "")}</p>
-            <ul className="list-disc space-y-1.5 pl-4 text-[15px] leading-snug marker:text-teal">
+            <p className="label mb-2 text-muted">{g.label.replace(/:$/, "")}</p>
+            <ul className="list-disc space-y-1.5 pl-4 text-small leading-snug marker:text-teal">
               {g.items.map((i) => <li key={i}><Rich>{i}</Rich></li>)}
             </ul>
           </div>
@@ -136,7 +136,7 @@ export function FeatureView({ feature, flip }: { feature: Feature; flip: boolean
       {feature.chips ? (
         <ul className="flex flex-wrap gap-2">
           {feature.list.map((i) => (
-            <li key={i} className="rounded-full bg-sand px-3 py-1 text-[16px]">{i}</li>
+            <li key={i} className="rounded-full bg-sand px-3 py-1 text-small">{i}</li>
           ))}
         </ul>
       ) : (
@@ -159,7 +159,7 @@ export function FeatureView({ feature, flip }: { feature: Feature; flip: boolean
     : "sm:grid-cols-2";
   return (
     <article>
-      <h3 className="reveal mb-4 font-body font-semibold text-h4 leading-[1.2]">{feature.heading}</h3>
+      <h3 className="reveal mb-4 font-body font-semibold text-h4">{feature.heading}</h3>
       {/* The image column stretches to the height of the text, and the (trimmed) image scales to fill it. */}
       <div className={`grid gap-6 ${cols}`}>
         <div className={`reveal space-y-4 ${flip ? "sm:order-2" : ""}`}>
@@ -191,8 +191,8 @@ export function StatCards({ stats, pills }: { stats: NonNullable<Section["stats"
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {stats.map((st) => (
           <div key={st.label} className={`${glass} reveal p-4`}>
-            <dd className="font-body font-semibold text-h4 leading-[1.1]">{st.value}</dd>
-            <dt className="mt-1 text-[15px]">{st.label}</dt>
+            <dd className="font-body font-semibold text-h4">{st.value}</dd>
+            <dt className="mt-1 text-small">{st.label}</dt>
           </div>
         ))}
       </dl>
@@ -219,9 +219,9 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
       {cards.map((c) => (
         <div key={c.text} className="reveal space-y-4">
           {c.large ? (
-            <h3 className="text-balance text-center font-heading font-extrabold text-h3 leading-[1.15] tracking-[-0.02em]"><Rich>{c.text}</Rich></h3>
+            <h3 className="text-balance text-center font-heading font-extrabold text-h3"><Rich>{c.text}</Rich></h3>
           ) : (
-            <h3 className="font-body font-semibold text-h4 leading-[1.2]"><Rich>{c.text}</Rich></h3>
+            <h3 className="font-body font-semibold text-h4"><Rich>{c.text}</Rich></h3>
           )}
           <div className="mx-auto max-w-[600px]">
             <ZoomImage src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height}>
@@ -237,18 +237,18 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
             </ZoomImage>
           </div>
           {c.description?.map((d) => (
-            <p key={d} className="text-[17px] leading-snug"><Rich>{d}</Rich></p>
+            <p key={d} className="text-body leading-snug"><Rich>{d}</Rich></p>
           ))}
           {c.faces && (
-            // The two sides of the card, leaning a little apart
+            // The two sides of the card, side by side and level
             <div className="grid gap-6 px-2 py-2 sm:grid-cols-2">
-              {c.faces.map((f, n) => (
-                <div key={f.label} style={{ "--tone": f.tone } as React.CSSProperties} className={`overflow-hidden rounded-card border-2 border-teal-deep bg-white ${n % 2 ? "sm:rotate-2" : "sm:-rotate-2"}`}>
+              {c.faces.map((f) => (
+                <div key={f.label} style={{ "--tone": f.tone } as React.CSSProperties} className={`overflow-hidden rounded-card border-2 border-teal-deep bg-white`}>
                   {/* Dark tones take white lettering, light ones the ink, so both stay readable */}
-                  <p style={{ color: isDark(f.tone) ? "#fff" : "var(--color-deep)" }} className="label border-b-2 border-teal-deep bg-[var(--tone)] px-5 py-2 !text-[12px]">{f.label}</p>
+                  <p style={{ color: isDark(f.tone) ? "#fff" : "var(--color-deep)" }} className="label border-b-2 border-teal-deep bg-[var(--tone)] px-5 py-2">{f.label}</p>
                   <div className="px-5 py-4">
-                    <h3 className="mb-2 text-[20px] font-bold leading-snug">{f.title}</h3>
-                    <ul className="list-disc space-y-1 pl-5 text-[16px] leading-snug marker:text-teal">
+                    <h3 className="mb-2 font-body font-semibold text-h4">{f.title}</h3>
+                    <ul className="list-disc space-y-1 pl-5 text-small leading-snug marker:text-teal">
                       {f.points.map((p) => <li key={p}><Rich>{p}</Rich></li>)}
                     </ul>
                   </div>
@@ -256,7 +256,7 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
               ))}
             </div>
           )}
-          {c.summary && <p className="rounded-card bg-sand px-5 py-4 text-[17px] leading-snug"><Rich>{c.summary}</Rich></p>}
+          {c.summary && <p className="rounded-card bg-sand px-5 py-4 text-body leading-snug"><Rich>{c.summary}</Rich></p>}
         </div>
       ))}
     </div>
@@ -271,11 +271,11 @@ export function ResearchPlan({ plan }: { plan: NonNullable<Section["plan"]> }) {
         {plan.methods.map((mt) => (
           <li key={mt.label} className={`${glass} reveal flex items-center gap-4 px-5 py-4`}>
             {mt.value && (
-              <span className="font-heading font-extrabold text-[clamp(36px,4.4vw,48px)] leading-none text-teal-deep">{mt.value}</span>
+              <span className="font-heading font-extrabold text-stat-lg leading-none text-teal-deep">{mt.value}</span>
             )}
             <span className="min-w-0">
-              <span className="block font-body font-semibold text-[clamp(18px,2vw,21px)] leading-[1.2]">{mt.label}</span>
-              {mt.detail && <span className="mt-1 block text-[16px] leading-snug"><Rich>{mt.detail}</Rich></span>}
+              <span className="block font-body font-semibold text-h4">{mt.label}</span>
+              {mt.detail && <span className="mt-1 block text-small leading-snug"><Rich>{mt.detail}</Rich></span>}
             </span>
           </li>
         ))}
@@ -291,7 +291,7 @@ function StageHead({ n, total, name }: { n: number; total: number; name: string 
     <div className="relative z-10 flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="grid size-9 shrink-0 place-items-center rounded-full bg-teal-deep font-body font-bold text-[18px] leading-none text-sand"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-teal-deep font-body font-bold text-body leading-none text-sand"
       >
         {n + 1}
       </span>
@@ -299,7 +299,7 @@ function StageHead({ n, total, name }: { n: number; total: number; name: string 
         <p className="reveal label leading-tight text-teal-deep">
           Stage {n + 1} of {total}
         </p>
-        <h3 className="reveal font-body font-semibold text-h4 leading-[1.15]">{name}</h3>
+        <h3 className="reveal font-body font-semibold text-h4">{name}</h3>
       </div>
     </div>
   );
@@ -350,14 +350,14 @@ export function ResearchProcess({ research }: { research: NonNullable<Section["r
   const largest = Math.max(...groups.map((g) => g.value));
   return (
     <div>
-      <h3 className="reveal mb-5 font-body font-semibold text-h4 leading-[1.2]">{heading}</h3>
+      <h3 className="reveal mb-5 font-body font-semibold text-h4">{heading}</h3>
       <ol>
         {steps.map((step, i) => {
           const last = i === steps.length - 1;
           return (
             <li key={step} className="reveal flex gap-4">
               <div aria-hidden="true" className="flex flex-col items-center">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-teal-deep font-body font-bold text-[18px] leading-none text-sand">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-teal-deep font-body font-bold text-body leading-none text-sand">
                   {i + 1}
                 </span>
                 {!last && <span className="w-[3px] flex-1 bg-teal-deep" />}
@@ -368,7 +368,7 @@ export function ResearchProcess({ research }: { research: NonNullable<Section["r
                 ) : (
                   <div className={`${glass} p-4 sm:p-5`}>
                     <div className="flex items-center gap-4">
-                      <span aria-hidden="true" className="font-heading font-extrabold text-[58px] leading-none text-teal-deep">{total}</span>
+                      <span aria-hidden="true" className="font-heading font-extrabold text-stat-lg leading-none text-teal-deep">{total}</span>
                       <p className="flex-1"><Rich>{step}</Rich></p>
                     </div>
                     {/* One bar: each label sits right under its own color. On phones each group gets its own line. */}
@@ -380,7 +380,7 @@ export function ResearchProcess({ research }: { research: NonNullable<Section["r
                             style={{ background: g.tone, "--share": `${(g.value / largest) * 100}%` } as React.CSSProperties}
                             className="block h-4 w-[var(--share)] rounded-[3px] sm:w-full"
                           />
-                          <p className="mt-1.5 text-[14px] leading-tight">
+                          <p className="mt-1.5 text-small leading-tight">
                             <strong className="mr-1 sm:mr-0 sm:block">{g.value}</strong>
                             {g.label}
                           </p>
@@ -404,21 +404,21 @@ export function Insights({ insights }: { insights: NonNullable<Section["insights
   const number = (n: number) => String(n).padStart(2, "0");
   return (
     <div>
-      <h3 className="reveal mb-5 font-body font-semibold text-h4 leading-[1.2]">{insights.heading}</h3>
+      <h3 className="reveal mb-5 font-body font-semibold text-h4">{insights.heading}</h3>
       <ol className="grid gap-3 sm:grid-cols-3">
         <li className={`reveal grid gap-5 rounded-card bg-sage p-5 text-deep sm:col-span-3 ${first.detail ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" : ""}`}>
           <div>
-            <span aria-hidden="true" className="mb-2 block font-heading font-extrabold text-[40px] leading-none">{number(1)}</span>
-            <p className="font-body text-[22px] font-semibold leading-[1.3]"><Rich>{first.text}</Rich></p>
+            <span aria-hidden="true" className="mb-2 block font-heading font-extrabold text-stat-lg leading-none">{number(1)}</span>
+            <p className="font-body text-h4 font-semibold"><Rich>{first.text}</Rich></p>
           </div>
           {first.detail && (
-            <p className="self-start rounded-[10px] bg-page p-4 text-[16px] leading-snug text-deep"><Rich>{first.detail}</Rich></p>
+            <p className="self-start rounded-[10px] bg-page p-4 text-small leading-snug text-deep"><Rich>{first.detail}</Rich></p>
           )}
         </li>
         {rest.map((item, i) => (
           <li key={item.text} className={`${glass} reveal flex flex-col gap-3 p-4`}>
-            <span aria-hidden="true" className="font-heading font-extrabold text-[28px] leading-none text-teal-deep">{number(i + 2)}</span>
-            <p className="text-[15px] leading-snug"><Rich>{item.text}</Rich></p>
+            <span aria-hidden="true" className="font-heading font-extrabold text-stat leading-none text-teal-deep">{number(i + 2)}</span>
+            <p className="text-small leading-snug"><Rich>{item.text}</Rich></p>
           </li>
         ))}
       </ol>

@@ -19,7 +19,7 @@ export function SiteNav({ landing = false, currentSlug }: { landing?: boolean; c
       <span aria-hidden="true" className="nav-paper pointer-events-none absolute inset-0 -z-10 border-b border-line bg-page" />
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-page items-center gap-[var(--g)] px-4 py-2 text-[16px] font-semibold text-deep [--g:1rem] min-[400px]:px-6 min-[400px]:text-[18px] sm:[--g:2rem]"
+        className="mx-auto flex max-w-page items-center gap-[var(--g)] px-4 py-2 text-small font-semibold text-deep [--g:1rem] min-[400px]:px-6 min-[400px]:text-body sm:[--g:2rem]"
       >
         <HomeLink aria-label="Liz Stolnicki, home" className="brand mr-auto">
           {/* Hand-lettered artwork as masks, so each piece takes a site color (and turns light over a dark header) */}
@@ -46,10 +46,10 @@ export function SiteNav({ landing = false, currentSlug }: { landing?: boolean; c
                     <Link
                       href={`/work/${p.slug}`}
                       aria-current={current ? "page" : undefined}
-                      className="flex items-center gap-4 whitespace-nowrap px-3 py-2 text-[15px] font-bold leading-snug hover:bg-teal-deep hover:text-white focus-visible:bg-teal-deep focus-visible:text-white focus-visible:outline-white focus-visible:-outline-offset-4 aria-[current=page]:bg-sand aria-[current=page]:hover:bg-teal-deep aria-[current=page]:focus-visible:bg-teal-deep"
+                      className="flex items-center gap-4 whitespace-nowrap px-3 py-2 text-small font-bold leading-snug hover:bg-teal-deep hover:text-white focus-visible:bg-teal-deep focus-visible:text-white focus-visible:outline-white focus-visible:-outline-offset-4 aria-[current=page]:bg-sand aria-[current=page]:hover:bg-teal-deep aria-[current=page]:focus-visible:bg-teal-deep"
                     >
                       <span className="mr-auto">{p.name}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</span>
                     </Link>
                   </li>
                 );

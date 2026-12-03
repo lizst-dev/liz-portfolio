@@ -63,7 +63,7 @@ export function SketchViewer({
       >
         <span aria-hidden="true">←</span>
       </button>
-      <p className="whitespace-nowrap text-[15px] font-bold text-deep/70" aria-live="polite">
+      <p className="whitespace-nowrap text-small font-bold text-deep/70" aria-live="polite">
         Sketch {i + 1} of {n}
       </p>
       <button
@@ -90,12 +90,12 @@ export function SketchViewer({
         {bare ? (
           <span />
         ) : (
-          <p className="text-[15px] font-bold text-teal-deep">{title}</p>
+          <p className="text-small font-bold text-teal-deep">{title}</p>
         )}
         <button
           type="button"
           onClick={() => dialog.current?.showModal()}
-          className="cursor-zoom-in rounded-control border border-line bg-white px-3 py-1 text-[15px] font-bold hover:bg-sand"
+          className="cursor-zoom-in rounded-control border border-line bg-white px-3 py-1 text-small font-bold hover:bg-sand"
         >
           Full screen
         </button>

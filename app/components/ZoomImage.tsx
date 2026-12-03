@@ -90,7 +90,7 @@ export function ZoomImage({
               >
                 <span aria-hidden="true">←</span>
               </button>
-              <span aria-live="polite" className="min-w-[4.5rem] text-center text-[15px] font-bold tabular-nums">
+              <span aria-live="polite" className="min-w-[4.5rem] text-center text-small font-bold tabular-nums">
                 {current + 1} of {group!.length}
               </span>
               <button

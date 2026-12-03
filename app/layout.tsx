@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inconsolata, Karla } from "next/font/google";
+import { DM_Sans, Inconsolata, Karla } from "next/font/google";
 import { PageLoader } from "./components/PageLoader";
 import "./globals.css";
 
@@ -10,7 +10,14 @@ const karla = Karla({
   display: "swap",
 });
 
-// Inconsolata: everything people read (brand guide).
+// DM Sans: everything people read.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Inconsolata: capital labels and side captions.
 const inconsolata = Inconsolata({
   variable: "--font-inconsolata",
   subsets: ["latin"],
@@ -30,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The loading animation marks <html> from outside React (instrumentation-client.ts), possibly before it takes over.
     // data-scroll-behavior tells Next to turn smooth scrolling off while it moves between pages. Without it, a new page
     // could open at the top and then slide down.
-    <html lang="en" className={`${karla.variable} ${inconsolata.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${karla.variable} ${dmSans.variable} ${inconsolata.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         {children}
         <PageLoader />

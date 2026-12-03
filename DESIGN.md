@@ -8,14 +8,38 @@ Status: complete through the six-step plan (simplify, foundation, hero, project 
 
 North star: the owner's "portfolio brand guidelines" (a FontPair guide), with **its colors ignored** in favor of the palette below. It replaces the older type, shape and navigation notes further down. Files as they were before: `docs/archive/pre-brand/app-and-design.tgz`.
 
-- **Type:** Karla for headings (extra bold, -2% tracking); Inconsolata for everything people read. Display 64, H1 (`text-h2`) 44, H2 (`text-h3`) 32, H3 (`text-h4`) 22 Inconsolata semibold, body 18/1.6, small 14-15, labels (`.label`) 12 semibold spaced capitals.
+- **Type:** Karla for headings (extra bold, -2% tracking), DM Sans for everything people read, Inconsolata for capital labels and side captions. Sizes, weights and line breaks are in "Type rules" below.
 - **Shapes:** pill buttons and filled pill tags; links underlined; flat cards with 20px corners and no borders or shadows (case study cards are the exception: a sage tint and a soft shadow); pages close with a small row of copyright, email, LinkedIn and resume, with no navy block.
 - **Navigation:** name on the left, plain links on the right, no floating pill. Hovering or focusing Work opens a miniature of the home project cards (only as wide as its longest row, 2px navy outline): a row per case study with its name and status tag, filling navy on hover, sage on the page being read. A version with die-cut stickers was tried and replaced. A flat strip appears behind it once scrolled; links turn white over the Blue Origin photo.
 - **Owner's choices on top of the guide:** light pages; the centered home title with stickers (which keep their shadows) on faint coral graph paper; the laser checklist keeps its floating shadows; the Uber page stays black and white (apart from the nav, buttons, details card and "Recommendations" labels, which keep the site colors).
 
+## Type rules (December 2, 2026)
+
+Set after design feedback: Inconsolata was hard to read as body text, sizes and bolding had drifted, and many blocks ended on a single word. The audit is in `docs/type-audit.html`.
+
+| Name | Size (phone to desktop) | Face and weight | Use |
+| --- | --- | --- | --- |
+| `text-display` | 34 to 52 | Karla 800 | Page titles, the same size on every case study |
+| `text-h2` | 27 to 36 | Karla 800 | Section titles |
+| `text-h3` | 22 to 26 | Karla 800, line 1.15, -2% tracking | Subsection titles, project names on the home cards and user archetypes |
+| `text-h4` | 20 | DM Sans 600, line 1.3 | Card titles |
+| `text-body` | 17 | DM Sans 400 | Reading text and TL;DR labels (700) |
+| `text-small` | 15 | DM Sans 400 | Dense cards and lists |
+| `caption`, `text-caption` | 13 | Inconsolata (`caption`) or DM Sans | Side captions and credits; small controls and tags |
+| `label` | 12 | Inconsolata 600, spaced capitals | Labels above headings and groups. Do not shrink it |
+| `text-stat`, `text-stat-lg` | 28, 40 | Karla 800 | List numbers, headline results |
+
+- **Weights:** 400 for text, 700 for emphasis, 600 for titles, capital labels and pills.
+- **Bold in prose:** at most one key phrase per paragraph, in every case study. Inline labels ("Solution:", "Need:", "Purpose:") are bold in the surrounding ink color.
+- **Line breaks:** headings use `text-wrap: balance`, running text `text-wrap: pretty` (Firefox ignores the latter). Where one word was still stranded, the last two words are joined with `\u00a0` in the data files. No hand-set kerning.
+- **Exceptions:** the home headline scales with the window; diagrams, animated demos, mock screens, text messages, control symbols and the Commit2Fit wordmark keep their own sizes. The line under the home headline is Inconsolata 600 at its own size. Text messages use DM Sans.
+- **Spacing:** H3 and H4 take line and letter spacing from the scale; don't override it where they are used. Uber's Methods numbers don't stick while scrolling (`staticNumbers`).
+
+The "Typography" and "Foundation" sections further down are history.
+
 ## Case study details card
 
-Under each TL;DR (`case-study/MetaSheet.tsx`): a navy-outlined sheet like the home project cards, with a "Project details" header and status tag, then "Project type" across the top on sage in larger type, so it is read first, then the other entries in ruled cells (three in a row, otherwise two by two). Navy on every page, Uber included. A navy bar for the key entry was tried and found heavy and easy to miss.
+Under each TL;DR (`case-study/MetaSheet.tsx`): a navy-outlined sheet like the home project cards, with a "Project details" header and status tag, then "Project type" across the top on sage in larger type, so it is read first, then the other entries in ruled cells (three in a row from 800px, each column sized to its text, otherwise two by two). Navy on every page, Uber included. A navy bar for the key entry was tried and found heavy and easy to miss.
 
 ## Uber header
 
@@ -27,13 +51,13 @@ Two overlapping pinned polaroids (portrait and Olympic rings, `HomeAbout.tsx`) b
 
 ## Text messages, viewers and research notes
 
-The animated interview exchanges use the device's own sans serif (San Francisco on Apple devices) with messages set close together. In the participant instructions viewer, the previous and next arrows sit on either side of the page, halfway down. The interaction map window is sized so its section fits a laptop screen. Commit2Fit's research themes are taped notes (navy, coral, sage) with each solution in a pale inset, like Blue Origin's user notes. The About page polaroids respond to hover and keyboard focus but not clicks.
+The animated interview exchanges use DM Sans with messages set close together. In the participant instructions viewer, the previous and next arrows sit on either side of the page, halfway down. The interaction map window is sized so its section fits a laptop screen. Commit2Fit's research themes are taped notes (navy, coral, sage) with each solution in a pale inset, like Blue Origin's user notes. Its three reflection cards are taped notes too (navy, coral, sage), as are Uber's three future study ideas. Commit2Fit's numbered Problem cards and Blue Origin's key insights stay as cards. The About page polaroids respond to hover and keyboard focus but not clicks.
 
 ## Commit2Fit page details
 
 - **Bold words** are the same ink color as the text around them on every case study.
 - **Case study copy:** section names (the `heading` fields, shown in the side list) are in Title Case; everything else (titles, subheadings, card titles, labels, diagram and animation text) is in sentence case. Headings, card titles and list items end without periods; sentences and paragraphs keep them. Counts of two or more are digits ("zero" and "one" stay words in phrases). Subsection titles are set at `text-h3`, one size under section titles.
-- **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top) and a one-line "In use" note on sage, in place of a long paragraph. The "Alternate paths considered" control under it is pale coral, so the two read apart.
+- **Card concept:** centered heading, the sketch, then the card's front (navy top) and back (coral top), set level, and a one-line "In use" note on sage, in place of a long paragraph. The "Alternate paths considered" control under it is pale coral, so the two read apart.
 - **User archetypes:** drawing-sheet cards with a numbered header, circular illustration (clipped, with no square behind it) and name on pale blue `#dcebf5`, needs and behaviors side by side.
 - **Flow charts and site map** (`Diagram.tsx`, `diagrams.tsx`): arrowheads are one fixed size, side arrows keep a straight run into their box, and text sits clear of every box edge. When editing node text, keep lines to about 18 characters or widen the box.
 - **Prototype videos:** the low- and mid-fidelity recordings start on the dashboard (onboarding trimmed off), and the low-fidelity one stops before the recording tool's cursor and editing outline appeared at its end; the untrimmed files are in Git history.
@@ -60,8 +84,8 @@ Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline,
 
 ## Results first on Blue Origin and Uber (November 30, 2026)
 
-- **Blue Origin:** 3 large figures on sage sit above the TL;DR heading (`highlights`), and the laser checklist plays beside the TL;DR text, marked "Representation only" (`tldrDemo`). It also stays in the Solution section.
-- **Uber:** "Findings at a glance" under the TL;DR lists all findings, highest severity first, each linking to its finding (`findingsGlance`, built from the Findings section, ruled like the details card).
+- **Blue Origin:** the laser checklist plays beside the TL;DR text, marked "Representation only" (`tldrDemo`). It also stays in the Solution section.
+- **Uber:** "Findings at a glance", a tall card under a full-width "Focus", to the right of "What we did" and "What we found" and centered on them (below the text on phones), lists all findings, highest severity first, each beside a three-step severity meter ("High", "Med" or "Low" under it) and linking to its finding (`findingsGlance`, built from the Findings section, ruled like the details card).
 - **Headers:** lower ones were tried (with a pale wash on Uber), and the owner returned to the earlier heights.
 - **Uber home card:** plays the P6 campus pickup recording, captions included (the one in English).
 
@@ -83,9 +107,9 @@ Die-cut sticker cursors in the palette (coral arrow, sage hands, white edge, sof
 
 ## Home stickers
 
-The colored-pencil daydreaming girl (`public/images/characters/daydreaming-sketch.png`, cut out with a transparent background) sits on top of the home title. She is part of the page, not a draggable sticker, and the stickers are arranged around her. The "Previously @" logos are the original company logos with a die-cut white edge and sticker shadow (`public/images/logos/sticker-*.png`); they stay put.
+The colored-pencil daydreaming girl (`public/images/characters/daydreaming-sketch.png`, cut out with a transparent background) sits on top of the home title. She is part of the page, not a draggable sticker, and the stickers are arranged around her. The "Previously @" logos are the original company logos with a die-cut white edge and sticker shadow (`public/images/logos/sticker-*.png`).
 
-Drag a sticker to move it (on touch screens, press and hold, then drag). The grabbed corner peels back a little as it is picked up and lies flat where it is dropped, with no other motion; a soft shadow marks where a moved sticker began. The "Previously @" logos move the same way; a plain click, hover or tap shows its blurb. A reload restores the designed layout. The curl is drawn by `app/components/peel.ts`, with no outside library. A click-to-peel version and the Sticker Forge library were tried and replaced; the click version is in `docs/archive/pre-brand/`.
+Drag a sticker to move it (on touch screens, press and hold, then drag). The grabbed corner peels back a little (measured from where the art begins, so round stickers show it too) as it is picked up and lies flat where it is dropped, with no other motion; a soft shadow marks where a moved sticker began. The "Previously @" logos move the same way; a plain click, hover or tap shows its blurb. A sticker (sketch or logo) let go on or near its starting place springs back into it and its shadow goes. A reload restores the designed layout. The curl is drawn by `app/components/peel.ts` and the dragging is in `peelDrag.tsx`, with no outside library. A click-to-peel version and the Sticker Forge library were tried and replaced; the click version is in `docs/archive/pre-brand/`.
 
 The girl and the sketch stickers are cut from the owner's colored-in sheet (3500px export, November 29, 2026): stickers get a white die-cut edge, the girl is cut along the drawing.
 

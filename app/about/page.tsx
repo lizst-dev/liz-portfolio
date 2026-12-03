@@ -121,8 +121,8 @@ export default function AboutPage() {
             {skills.map((s, i) => (
               <div key={s.label} className={STAGGER[i]}>
                 <TapedNote index={i} tone={s.tone}>
-                  <h3 className="font-body font-semibold text-h4 leading-[1.15]">{s.label}</h3>
-                  <ul className="space-y-2 text-[16px] leading-snug">
+                  <h3 className="font-body font-semibold text-h4">{s.label}</h3>
+                  <ul className="space-y-2 text-small leading-snug">
                     {s.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}

@@ -208,7 +208,7 @@ export function Notebook({ label, width, height, pages }: NotebookData) {
   const last = Math.min(pages.length, first + per - 1);
   const where = last > first ? `Pages ${first}–${last} of ${pages.length}` : `Page ${first} of ${pages.length}`;
   const control =
-    "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-teal-deep px-5 text-[16px] font-bold text-teal-deep hover:bg-sage/45 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
+    "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-teal-deep px-5 text-small font-bold text-teal-deep hover:bg-sage/45 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
     <div
@@ -288,7 +288,7 @@ export function Notebook({ label, width, height, pages }: NotebookData) {
         <button type="button" className={control} disabled={view === 0 && !turn} onClick={() => go(-1)} aria-label="Previous page">
           <span aria-hidden="true">←</span>
         </button>
-        <p aria-live="polite" className="min-w-[16ch] text-center text-[15px] font-bold">{where}</p>
+        <p aria-live="polite" className="min-w-[16ch] text-center text-small font-bold">{where}</p>
         <button type="button" className={control} disabled={view === views - 1 && !turn} onClick={() => go(1)} aria-label="Next page">
           <span aria-hidden="true">→</span>
         </button>

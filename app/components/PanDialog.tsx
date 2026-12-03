@@ -173,8 +173,8 @@ export function PanDialog({
   }, [open, src, reset]);
 
   const btn =
-    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-[20px] font-bold leading-none shadow-md hover:bg-sand";
-  const wide = `${btn} w-auto gap-1.5 px-4 text-[15px]`;
+    "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-[20px] font-semibold leading-none shadow-md hover:bg-sand";
+  const wide = `${btn} w-auto gap-1.5 px-4 text-small`;
   const many = Boolean(onPrevious && onNext);
 
   return (
@@ -211,7 +211,7 @@ export function PanDialog({
             <span aria-hidden="true">←</span> Previous
           </button>
         )}
-        {title && <p className="rounded-full bg-white/90 px-4 py-2 text-[15px] font-bold shadow-md">{title}</p>}
+        {title && <p className="rounded-full bg-white/90 px-4 py-2 text-small font-bold shadow-md">{title}</p>}
         {many && (
           <button type="button" aria-label={`Next ${unit}`} className={wide} onClick={onNext}>
             Next <span aria-hidden="true">→</span>
@@ -221,10 +221,10 @@ export function PanDialog({
       <div className="absolute right-4 top-4 flex items-center gap-2">
         <button type="button" aria-label="Zoom out" className={btn} onClick={() => zoom(1 / 1.3)}>−</button>
         <button type="button" aria-label="Zoom in" className={btn} onClick={() => zoom(1.3)}>+</button>
-        <button type="button" aria-label="Fit to screen" className={`${btn} w-auto px-4 text-[15px]`} onClick={reset}>Fit</button>
+        <button type="button" aria-label="Fit to screen" className={`${btn} w-auto px-4 text-small`} onClick={reset}>Fit</button>
         <button type="button" aria-label="Close" className={btn} onClick={() => dialog.current?.close()}>✕</button>
       </div>
-      <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-[14px] font-bold text-deep/70 shadow-md">
+      <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/90 px-4 py-1.5 text-caption font-bold text-deep/70 shadow-md">
         Drag to pan · scroll to zoom
       </p>
     </dialog>

@@ -37,7 +37,7 @@ export function PageLoader() {
           </svg>
         ))}
       </div>
-      <p className="mt-6 text-[17px] font-bold text-deep">Loading…</p>
+      <p className="mt-6 text-body font-bold text-deep">Loading…</p>
     </div>
   );
 }

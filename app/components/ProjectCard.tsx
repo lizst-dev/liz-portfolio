@@ -32,7 +32,7 @@ function Visual({ project: p }: { project: Project }) {
         <div className="flex size-full items-center justify-center [container-type:size]">
           <AnomalyTablet label={p.homeTablet.alt} />
         </div>
-        <p className="absolute bottom-2 left-3 text-[12px] leading-none text-muted">*Representation only</p>
+        <p className="absolute bottom-2 left-3 caption leading-none text-muted">*Representation only</p>
       </div>
     );
   if (p.homeDeck)
@@ -67,7 +67,7 @@ function Visual({ project: p }: { project: Project }) {
     );
   return (
     <div className="flex size-full items-center justify-center p-4">
-      <span className="rounded-full bg-white px-4 py-1.5 text-[15px]">Project visual to come</span>
+      <span className="rounded-full bg-white px-4 py-1.5 text-small">Project visual to come</span>
     </div>
   );
 }
@@ -81,10 +81,10 @@ export function ProjectCard({ project: p, number }: { project: Project; number: 
   return (
     <li className="lift-card group relative overflow-hidden rounded-card border-2 border-teal-deep bg-white">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-deep px-5 py-2">
-        <p className="label !text-[11px]">
+        <p className="label">
           Project {String(number).padStart(2, "0")} / {p.tags[0]}
         </p>
-        <p className={`rounded-full px-3 py-0.5 text-[13px] font-semibold ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</p>
+        <p className={`rounded-full px-3 py-0.5 text-caption font-semibold ${STATUS_TONE[p.status.tone]}`}>{p.status.label}</p>
       </div>
       <div className="grid md:grid-cols-2">
         {/* The picture fills whatever height the text gives it, so a tall animation can't stretch the card */}
@@ -95,24 +95,24 @@ export function ProjectCard({ project: p, number }: { project: Project; number: 
         </div>
         <article className={`flex flex-col border-t-2 border-teal-deep md:border-t-0 ${p.cardFlip ? "md:border-r-2" : "md:border-l-2"}`}>
           <div className="flex-1 px-6 py-4">
-            <h3 className="mb-1.5 font-heading text-[28px] font-extrabold leading-tight">
+            <h3 className="mb-1.5 font-heading text-h3 font-extrabold">
               <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">
                 {p.name}
               </Link>
             </h3>
-            <p className="text-[15px] leading-normal">{p.cardSummary}</p>
+            <p className="text-small leading-normal">{p.cardSummary}</p>
           </div>
           <dl className="grid border-t border-line sm:grid-cols-2">
             <div className="px-6 py-3 sm:border-r sm:border-line">
-              <dt className="label mb-0.5 !text-[11px] text-muted">Role</dt>
-              <dd className="text-[14px] font-semibold leading-snug">{p.role.split(" · ")[0]}</dd>
+              <dt className="label mb-0.5 text-muted">Role</dt>
+              <dd className="text-small leading-snug">{p.role.split(" · ")[0]}</dd>
             </div>
             <div className="border-t border-line px-6 py-3 sm:border-t-0">
-              <dt className="label mb-0.5 !text-[11px] text-muted">{p.resultLabel ?? "Outcome"}</dt>
-              <dd className="text-[14px] font-semibold leading-snug">{p.result}</dd>
+              <dt className="label mb-0.5 text-muted">{p.resultLabel ?? "Outcome"}</dt>
+              <dd className="text-small leading-snug">{p.result}</dd>
             </div>
           </dl>
-          <p aria-hidden="true" className="border-t-2 border-teal-deep bg-teal-deep px-6 py-2.5 text-[15px] font-bold text-white">
+          <p aria-hidden="true" className="border-t-2 border-teal-deep bg-teal-deep px-6 py-2.5 text-small font-bold text-white">
             Read case study →
           </p>
         </article>

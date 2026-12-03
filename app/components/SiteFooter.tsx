@@ -49,7 +49,7 @@ export function SiteFooter({ clearSidebar = false, invite = false }: { clearSide
     <footer id="contact" className={invite ? "border-t border-line" : undefined}>
       {invite && <Invitation />}
       <div className={`mx-auto max-w-page px-6 pb-8 ${invite ? "pt-8" : "pt-10"} ${clearSidebar ? "xl:pl-56" : ""}`}>
-        <div className="flex flex-wrap justify-between gap-4 text-sm">
+        <div className="flex flex-wrap justify-between gap-4 text-small">
           <p className="flex flex-wrap gap-x-3">
             <span>© 2026 Liz Stolnicki</span>
             {/* On narrow screens the date drops to its own line, where a dot would dangle */}

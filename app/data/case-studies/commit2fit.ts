@@ -88,10 +88,10 @@ export const commit2fit: Project = {
   result: "Help the 50–70% of adults who don't do their at-home PT exercises.",
   status: { label: "Concept", tone: "blue" },
   tags: ["Mobile app", "Health and wellness"],
-  role: "UX designer and researcher · 10 weeks",
+  role: "UX designer and\u00a0researcher · 10 weeks",
   wideText: true,
   cardSummary:
-    "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community accountability.",
+    "Habit-stacking cards and a companion app that help adults stick to at-home physical therapy through community\u00a0accountability.",
   stats: [
     { value: "50M+", label: "U.S. adults in PT each year" },
     { value: "50–70%", label: "don't do their at-home exercises" },
@@ -132,11 +132,11 @@ export const commit2fit: Project = {
       cards: [
         {
           title: "Going to PT ≠ improvement",
-          text: "Adults experiencing physical limitations often turn to physical therapists to help them improve their physical capabilities. However, many patients have difficulties transitioning from their first appointment with a physical therapist to experiencing the improvement that they seek.",
+          text: "Many patients have difficulties transitioning from their first appointment with a physical therapist to experiencing the improvement that they seek.",
         },
         {
           title: "Recovery can be lonely",
-          text: "It’s not often that someone with an injury in need of rehabilitation has connections with others going through the same experiences at the same time. This can lead to frustration and uncertainty about how they are progressing.",
+          text: "Those in need of rehabilitation don't often have connections with others going through the same experiences at the same time. This can lead to frustration and uncertainty about how they are\u00a0progressing.",
         },
         {
           title: "Changing routine is hard",
@@ -157,30 +157,27 @@ export const commit2fit: Project = {
       cardCols: 3,
       pinned: true,
       paras: [
-        "We conducted semi-structured interviews with 2 physical therapists and 3 former physical therapy patients.",
+        "We conducted semi-structured interviews with **2 physical therapists and 3 former physical therapy patients**.",
         "3 themes pointed us to a solution. By connecting the findings below, we aimed to lessen the resistance to working exercises into routines and make the path to reaching goals easier.",
       ],
       cards: [
         {
           title: "Lack of motivation",
           tone: "#033f63",
-          icon: c2f("finding-motivation.png", 280, 280, "Illustration of two hilltops with winding paths up to flags."),
           text: "It is clear that a lack of motivation is a common thread among physical therapy patients who have been assigned home exercise plans.",
           solution: "Implement habit stacking & community accountability to assist with motivation",
         },
         {
           title: "Working towards goals",
           tone: "#f87666",
-          icon: c2f("finding-goals.png", 280, 280, "Illustration of a folded map with a dotted route."),
           text: "Setting and working towards goals and clear exercise expectations were mentioned many times as motivating factors.",
           solution: "Encourage the setting & tracking of milestones and progress towards personal goals",
         },
         {
           title: "How & why matters",
           tone: "#6c8a60",
-          icon: c2f("finding-how-why.png", 280, 280, "Illustration of a head in profile with a question mark."),
           text: "Knowing how to do their assigned exercises and why they are doing each specific movement is motivating because patients know how it makes a difference.",
-          solution: "Include directions for completing exercises, presented via multiple modalities",
+          solution: "Include directions for completing exercises, presented via multiple\u00a0modalities",
         },
       ],
     },
@@ -193,7 +190,7 @@ export const commit2fit: Project = {
         ],
       },
       sketchViewer: {
-        title: "Browse the individual sketches",
+        title: "Browse the individual\u00a0sketches",
         images: [
           idea("sketch-01.jpg", 2048, 1404, "Sketch: a kit shape placed on a desk, with an open box of pieces nearby and a note to place the kit on or off a spot to signify use."),
           idea("sketch-02.jpg", 1573, 2028, "Sketch: Community Park and PT collab, with a pull-up frame for strength, a balance bowl, and a rack of resistance bands."),
@@ -229,7 +226,7 @@ export const commit2fit: Project = {
       },
       paras: [
         "As a group, we held a quick brainstorming session where we challenged ourselves to sketch solutions that could address our research findings and goals.",
-        "From those initial sketches, we were able to identify 10 key themes across the 30 ideas.",
+        "From those initial sketches, we were able to identify **10 key themes across the 30 ideas**.",
       ],
       intro: "After reviewing our goals for this solution, we decided to focus on",
       imageCards: [
@@ -296,7 +293,7 @@ export const commit2fit: Project = {
                   items: [
                     "Needs a goal to work towards, and a process to do so (tracking, taking notes, etc.)",
                     "Success to them is seeing a metric improve or increase",
-                    "It is important to them to be able to measure their progress and see improvement",
+                    "It is important to them to be able to measure their progress and see\u00a0improvement",
                   ],
                 },
                 {
@@ -473,7 +470,7 @@ export const commit2fit: Project = {
         {
           heading: "Adapting exercises into existing routines",
           paras: [
-            "Habit stacking is a method to create new habits by linking them to existing ones. Patients are more likely to complete their exercises if they are **reminded in a time of transition** between activities or before/during/after an **existing habit** such as brushing their teeth, coming home from work, or brewing their morning coffee.",
+            "Habit stacking is a method to create new habits by linking them to existing ones. Patients are more likely to complete their exercises if they are **reminded in a time of transition** between activities or before/during/after an existing habit such as brushing their teeth, coming home from work, or brewing their morning coffee.",
             "With this feature, patients have fewer barriers to introducing new exercises into their existing routine.",
           ],
           chips: true,
@@ -533,20 +530,24 @@ export const commit2fit: Project = {
       heading: "Reflection",
       title: "What I learned and what I'd do next",
       cardCols: 3,
+      pinned: true,
       paras: [
-        "Commit2Fit is a concept, so what I took from it is as much about process as outcome.",
+        
       ],
       cards: [
         {
           title: "What worked",
-          text: "Tying every feature back to a research finding kept the project focused. Sketching 30 ideas and then pivoting from an alarm clock and a light to cards plus an app gave us a stronger direction than any single early idea.",
+          tone: "#033f63",
+          text: "Tying every feature back to a research finding kept the project focused. Sketching 30 ideas and then pivoting from an alarm clock and a light to cards plus an app gave us a strong, informed direction.",
         },
         {
           title: "What I'd do differently",
+          tone: "#f87666",
           text: "We haven't tested Commit2Fit with real patients or physical therapists yet. I'd put the mid-fidelity prototype in front of people mid-recovery to see whether habit stacking and buddy nudges actually change what they do at home.",
         },
         {
           title: "What's next",
+          tone: "#6c8a60",
           text: "Measure adherence over several weeks, work with PTs on how cards are handed out, and check that the app works for people who are in pain or less comfortable with technology.",
         },
       ],

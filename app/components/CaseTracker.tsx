@@ -62,7 +62,7 @@ export function CaseTracker({ items }: { items: TrackerItem[] }) {
       style={{ visibility: "hidden" }}
       className="fixed left-8 top-0 z-40 hidden w-48 xl:block"
     >
-      <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-[16px] font-bold underline underline-offset-4 hover:text-dusk">
+      <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-small font-bold underline underline-offset-4 hover:text-dusk">
         <span aria-hidden="true">←</span> Back
       </Link>
       <nav
@@ -80,7 +80,7 @@ export function CaseTracker({ items }: { items: TrackerItem[] }) {
                   href={`#${i.id}`}
                   tabIndex={joined ? undefined : -1}
                   aria-current={on ? "location" : undefined}
-                  className={`-ml-px block border-l-2 py-1.5 pl-4 text-[16px] leading-snug transition-colors duration-200 ${
+                  className={`-ml-px block border-l-2 py-1.5 pl-4 text-small leading-snug transition-colors duration-200 ${
                     on
                       ? "border-teal font-bold text-deep"
                       : "border-transparent text-muted hover:text-deep"

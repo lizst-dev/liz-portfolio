@@ -174,7 +174,7 @@ export function ChartCard({ chart: c }: { chart: ChartData }) {
           ))}
         </ul>
       )}
-      {c.caption && <p className="mt-3 text-[13px] text-muted" aria-hidden="true">{c.caption}</p>}
+      {c.caption && <p className="mt-3 caption text-muted" aria-hidden="true">{c.caption}</p>}
     </figure>
   );
 }

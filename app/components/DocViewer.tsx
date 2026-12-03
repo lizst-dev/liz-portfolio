@@ -97,7 +97,7 @@ export function DocViewer({
           );
         })}
       </div>
-      <p className="mt-2 text-[14px] text-muted">Click a page to read it.</p>
+      <p className="mt-2 text-caption text-muted">Click a page to read it.</p>
       <dialog
         ref={ref}
         aria-label="Participant instructions"
@@ -118,7 +118,7 @@ export function DocViewer({
           <span aria-hidden="true" className="text-[24px] leading-none">→</span>
         </button>
         <div className="sticky top-0 z-10 -mt-3 grid grid-cols-[40px_1fr_40px] items-center gap-3 bg-white pb-3 pt-3 sm:-mt-4 sm:pt-4">
-          <p aria-live="polite" className="col-start-2 justify-self-center rounded-full bg-white/90 px-3 text-[15px] font-bold">
+          <p aria-live="polite" className="col-start-2 justify-self-center rounded-full bg-white/90 px-3 text-small font-bold">
             Page {i + 1} of {pages.length}
           </p>
           <form method="dialog">

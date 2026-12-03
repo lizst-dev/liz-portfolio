@@ -158,7 +158,7 @@ export function ClipVideo({
             {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zM13 5h4v14h-4z" />}
           </svg>
         </button>
-        {participant && <p className="text-[14px] font-bold text-muted">{participant}</p>}
+        {participant && <p className="caption text-muted">{participant}</p>}
       </div>
     </div>
   );

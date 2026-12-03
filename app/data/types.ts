@@ -61,6 +61,8 @@ export type Section = {
   /** Optional. When missing, the heading is shown as the section title. */
   title?: string;
   numbered?: boolean;
+  /** Keeps the step numbers in place with their text instead of sticking while you scroll. */
+  staticNumbers?: boolean;
   media?: string[];
   /** A spiral notebook of page images that can be turned through, shown after the section's text. */
   notebook?: NotebookData;
@@ -310,8 +312,6 @@ export type Project = {
   /** A section under the note that opens on request: paragraphs, numbered steps, a closing line, then the printer animation. `animation` describes it to screen readers. */
   explainer?: { title: string; paras: string[]; steps: string[]; outro: string; animation: string };
   tldr: { label: string; text: string; href?: string }[];
-  /** Up to 3 large figures above the TL;DR heading. Uses only facts already on the case study. */
-  highlights?: { value: string; label: string }[];
   /** An animated demo beside the TL;DR text, marked as representational. */
   tldrDemo?: "laser-checklist";
   /** Lists every finding with its severity under the TL;DR, highest first, each linking to the finding. */

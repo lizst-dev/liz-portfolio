@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { paintPeel, pickUp, pressDown, POSES, type Corner, type PeelParts, type Pose } from "./peel";
+import { useCallback, useEffect, useState } from "react";
+import { Footprint, LooseSticker, nextOrder, Peelable, usePeelDrag } from "./peelDrag";
 
 type Align = "start" | "center" | "end";
 
@@ -77,261 +76,17 @@ type Moved = { wide?: Spot; narrow?: Spot; order: number };
 
 /** The large-screen layout starts here (Tailwind's `lg`). */
 const WIDE_QUERY = "(min-width: 1024px)";
-/** A mouse has to travel this far before a press counts as a drag, so a plain click still shows the blurb. */
-const SLOP = 4;
-/** On touch screens a sticker comes loose after a short hold, so an ordinary swipe still scrolls the page. */
-const HOLD_MS = 220;
-const HOLD_SLOP = 8;
-
-/** Moved stickers stack in the order they were handled, logos and sketches alike; the latest sits on top. */
-let handled = 1;
-const nextOrder = () => Math.min(29, ++handled);
-
-/**
- * Lets a sticker be dragged around the hero: it peels a little as it is picked up and lies flat where it is put down.
- * `holder` is the element that moves, and `onDrop` receives where its middle ended up on screen.
- */
-function usePeelDrag<H extends HTMLElement>({ tilt, onLift, onDrop }: {
-  tilt: number;
-  onLift: () => void;
-  onDrop: (to: { x: number; y: number; dx: number; dy: number }, holder: H) => void;
-}) {
-  const holder = useRef<H>(null);
-  const button = useRef<HTMLElement | null>(null);
-  const art = useRef<HTMLSpanElement>(null);
-  const face = useRef<HTMLSpanElement>(null);
-  const flap = useRef<HTMLSpanElement>(null);
-  const pose = useRef<Pose>(POSES.flat);
-  const corner = useRef<Corner>([1, 1]);
-  const frame = useRef(0);
-  const holding = useRef(false); // true while the sticker is off the page in someone's hand
-  const dragged = useRef(false); // swallows the click that follows a drag
-  const release = useRef<() => void>(() => {});
-  const [held, setHeld] = useState(false);
-  const setButton = useCallback((el: HTMLElement | null) => {
-    button.current = el;
-  }, []);
-
-  const parts = useCallback((): PeelParts | null => {
-    if (!button.current || !art.current || !face.current || !flap.current) return null;
-    return { button: button.current, art: art.current, face: face.current, flap: flap.current };
-  }, []);
-
-  /** Runs a pick-up or press-down from however the sticker is posed right now. */
-  const animate = useCallback(
-    (move: typeof pickUp) => {
-      cancelAnimationFrame(frame.current);
-      const el = parts();
-      if (!el) return;
-      const { ms, at } = move(pose.current);
-      // Reduced motion: no curling, the sticker is simply up or down
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const end = at(1);
-        pose.current = { fold: 0, lift: end.lift };
-        paintPeel(el, corner.current, pose.current);
-        return;
-      }
-      let begin: number | null = null;
-      const tick = (now: number) => {
-        begin ??= now;
-        const k = Math.min(1, (now - begin) / ms);
-        pose.current = at(k);
-        paintPeel(el, corner.current, pose.current);
-        if (k < 1) frame.current = requestAnimationFrame(tick);
-      };
-      frame.current = requestAnimationFrame(tick);
-    },
-    [parts],
-  );
-
-  // A touch drag must not also scroll the page. This has to be a non-passive listener to be allowed to say so.
-  useEffect(() => {
-    const el = button.current;
-    if (!el) return;
-    const still = (e: Event) => {
-      if (holding.current) e.preventDefault();
-    };
-    el.addEventListener("touchmove", still, { passive: false });
-    return () => {
-      el.removeEventListener("touchmove", still);
-      release.current();
-      cancelAnimationFrame(frame.current);
-    };
-  }, []);
-
-  const press = (down: React.PointerEvent) => {
-    if (down.button !== 0 || !down.isPrimary) return;
-    release.current();
-    dragged.current = false;
-    const li = holder.current!;
-    const touch = down.pointerType !== "mouse";
-    const startX = down.pageX;
-    const startY = down.pageY;
-    // Where its middle is now, in page coordinates, and the limits it can be carried within
-    const rect = li.getBoundingClientRect();
-    const from = { x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY };
-    const section = li.closest("section")!.getBoundingClientRect();
-    const half = { x: rect.width / 2, y: rect.height / 2 };
-    const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
-    // Any offset it already carries, which the drag adds to
-    const before = li.style.transform;
-    let to = from;
-    let hold = 0;
-
-    const lift = () => {
-      holding.current = true;
-      dragged.current = true;
-      // Peel from whichever corner was grabbed (measured in the sticker's own tilted frame)
-      const turn = (-tilt * Math.PI) / 180;
-      const dx = startX - from.x;
-      const dy = startY - from.y;
-      corner.current = [dx * Math.cos(turn) - dy * Math.sin(turn) > 0 ? 1 : 0, dx * Math.sin(turn) + dy * Math.cos(turn) > 0 ? 1 : 0];
-      document.body.style.userSelect = "none";
-      setHeld(true);
-      onLift();
-      animate(pickUp);
-    };
-
-    const move = (e: PointerEvent) => {
-      if (e.pointerId !== down.pointerId) return;
-      const dx = e.pageX - startX;
-      const dy = e.pageY - startY;
-      if (!holding.current) {
-        if (touch) {
-          if (Math.hypot(dx, dy) > HOLD_SLOP) release.current(); // a swipe: leave it to the page
-          return;
-        }
-        if (Math.hypot(dx, dy) < SLOP) return;
-        lift();
-      }
-      to = {
-        x: clamp(from.x + dx, half.x, document.documentElement.clientWidth - half.x),
-        y: clamp(from.y + dy, section.top + window.scrollY + 64 + half.y, section.bottom + window.scrollY - half.y),
-      };
-      li.style.transform = `translate(${to.x - from.x}px, ${to.y - from.y}px) ${before}`;
-    };
-
-    const end = (e?: PointerEvent) => {
-      if (e && e.pointerId !== down.pointerId) return;
-      window.clearTimeout(hold);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", end);
-      window.removeEventListener("pointercancel", end);
-      release.current = () => {};
-      if (!holding.current) return;
-      holding.current = false;
-      document.body.style.userSelect = "";
-      // Save the new spot and drop the drag offset in the same frame, so it doesn't jump
-      li.style.transform = before;
-      flushSync(() => {
-        onDrop({ x: to.x - window.scrollX, y: to.y - window.scrollY, dx: to.x - from.x, dy: to.y - from.y }, li);
-        setHeld(false);
-      });
-      animate(pressDown);
-    };
-
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", end);
-    window.addEventListener("pointercancel", end);
-    release.current = () => end();
-    if (touch) hold = window.setTimeout(lift, HOLD_MS);
-  };
-
-  /** Whether the click now arriving is the tail end of a drag. */
-  const wasDragged = useCallback(() => {
-    const was = dragged.current;
-    dragged.current = false;
-    return was;
-  }, []);
-
-  return { holder, setButton, art, face, flap, held, wasDragged, press };
-}
-
-/** The art of a sticker, with the backing that shows where it is peeled: its own silhouette, folded over. */
-function Peelable({ art, face, flap, src, children }: {
-  art: React.Ref<HTMLSpanElement>;
-  face: React.Ref<HTMLSpanElement>;
-  flap: React.Ref<HTMLSpanElement>;
-  src: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <span ref={art} className="relative block">
-      <span ref={face} className="block">{children}</span>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 [filter:drop-shadow(0_2px_3px_rgb(3_40_64/0.25))]">
-        <span ref={flap} style={{ maskImage: `url(${src})`, maskSize: "100% 100%" }} className="absolute inset-0 hidden origin-top-left" />
-      </span>
-    </span>
-  );
-}
-
-/** The soft shadow left where a sticker began: its silhouette, in faint navy. */
-function Footprint({ src, className = "" }: { src: string; className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      data-footprint=""
-      style={{ maskImage: `url(${src})`, maskSize: "100% 100%" }}
-      className={`pointer-events-none block bg-deep/15 ${className}`}
-    />
-  );
-}
-
 /** Where a sticker sits in the hero, shared by the sticker and the shadow it leaves behind. */
 const PLACE = "absolute left-[var(--sx)] top-[var(--sy)] w-[calc(var(--w)*0.48)] -translate-x-1/2 -translate-y-1/2 sm:w-[calc(var(--w)*0.68)] lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[calc(var(--n)*0.68*var(--su))]";
 const placeVars = (s: Sticker, wide: { x: number; y: number }, narrow: { x: number; y: number }) =>
   ({ "--w": `${s.w}px`, "--n": s.w, "--x": `${wide.x}%`, "--y": `${wide.y}%`, "--sx": `${narrow.x}%`, "--sy": `${narrow.y}%` }) as React.CSSProperties;
 
-/**
- * A company logo in the "Previously @" line, as a die-cut sticker that can be moved like the ones around it. The
- * company name is its alt text. `tilt` is in degrees.
- */
+/** A company logo in the "Previously @" line, as a die-cut sticker that can be moved like the ones around it. The company name is its alt text. `tilt` is in degrees. */
 export function LogoSticker({ name, src, w, h, fit, tilt }: { name: string; src: string; w: number; h: number; fit: string; tilt: number }) {
-  const [spot, setSpot] = useState<{ x: number; y: number; order: number } | null>(null);
-  const { holder, setButton, art, face, flap, held, press } = usePeelDrag<HTMLSpanElement>({
-    tilt,
-    onLift: () => setSpot((s) => ({ x: s?.x ?? 0, y: s?.y ?? 0, order: nextOrder() })),
-    onDrop: ({ dx, dy }) => setSpot((s) => ({ x: (s?.x ?? 0) + dx, y: (s?.y ?? 0) + dy, order: s?.order ?? 1 })),
-  });
-
-  // The offset is in pixels from its place in the line, so a change of window width sends it home.
-  useEffect(() => {
-    let width = window.innerWidth;
-    const home = () => {
-      if (window.innerWidth === width) return; // phones resize in height alone as their toolbars come and go
-      width = window.innerWidth;
-      setSpot(null);
-    };
-    window.addEventListener("resize", home);
-    return () => window.removeEventListener("resize", home);
-  }, []);
-
   return (
-    <span className="relative block shrink-0">
-      {(held || spot) && (
-        <span style={{ rotate: `${tilt}deg` }} className="absolute inset-0">
-          <Footprint src={src} className="size-full" />
-        </span>
-      )}
-      <span
-        ref={holder}
-        style={{ transform: spot ? `translate(${spot.x}px, ${spot.y}px)` : "", zIndex: held ? 40 : spot?.order }}
-        className="relative block"
-      >
-        <span
-          ref={setButton}
-          onPointerDown={press}
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-          style={{ rotate: `${tilt}deg` }}
-          className={`block select-none transition-[filter] duration-200 [-webkit-touch-callout:none] ${held ? "cursor-grabbing" : "cursor-grab"} ${RESTING}`}
-        >
-          <Peelable art={art} face={face} flap={flap} src={src}>
-            <Image src={src} alt={name} width={w} height={h} unoptimized draggable={false} className={`block w-auto max-w-none ${fit}`} />
-          </Peelable>
-        </span>
-      </span>
-    </span>
+    <LooseSticker src={src} tilt={tilt} className="relative block shrink-0" shadow={RESTING}>
+      <Image src={src} alt={name} width={w} height={h} unoptimized draggable={false} className={`block w-auto max-w-none ${fit}`} />
+    </LooseSticker>
   );
 }
 
@@ -342,15 +97,22 @@ type Props = {
   setOpen: (src: string | null) => void;
   onLift: (src: string) => void;
   onDrop: (src: string, layout: "wide" | "narrow", spot: Spot) => void;
+  onHome: (src: string, layout: "wide" | "narrow") => void;
 };
 
-function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }: Props) {
+function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop, onHome }: Props) {
   const { holder, setButton, art, face, flap, held, wasDragged, press } = usePeelDrag<HTMLLIElement>({
     tilt: s.tilt,
     onLift: () => {
       setOpen(null);
       onLift(s.src);
     },
+    homeAt: (_, li) => {
+      const box = li.parentElement!.getBoundingClientRect();
+      const [x, y] = window.matchMedia(WIDE_QUERY).matches ? s.wide : s.narrow;
+      return { x: box.left + window.scrollX + (x / 100) * box.width, y: box.top + window.scrollY + (y / 100) * box.height };
+    },
+    onHome: () => onHome(s.src, window.matchMedia(WIDE_QUERY).matches ? "wide" : "narrow"),
     onDrop: ({ x: across, y: down }, li) => {
       const box = li.parentElement!.getBoundingClientRect();
       const x = ((across - box.left) / box.width) * 100;
@@ -415,7 +177,8 @@ function DraggableSticker({ sticker: s, shown, moved, setOpen, onLift, onDrop }:
  * Fills its nearest positioned parent. Only the stickers themselves catch the pointer. A sticker's blurb shows while
  * the mouse is over it or it has keyboard focus; on touch screens a tap shows it and a tap elsewhere puts it away.
  * Visitors can also drag stickers around: a corner peels back as one is picked up and lies flat where it is put down,
- * and a soft shadow marks where it began. The new arrangement lasts until the page is reloaded.
+ * and a soft shadow marks where it began, which it snaps back into when put there. The new arrangement lasts until the
+ * page is reloaded.
  */
 export function HeroStickers() {
   const [open, setOpen] = useState<string | null>(null);
@@ -445,6 +208,15 @@ export function HeroStickers() {
     setMoved((all) => ({ ...all, [src]: { ...all[src], order: all[src]?.order ?? 1, [layout]: spot } }));
   }, []);
 
+  /** Back where it began: forget the spot, and with none left in either layout, the shadow too. */
+  const onHome = useCallback((src: string, layout: "wide" | "narrow") => {
+    setMoved((all) => {
+      const { [src]: was, ...others } = all;
+      const rest = { ...was, [layout]: undefined };
+      return rest.wide || rest.narrow ? { ...others, [src]: rest } : others;
+    });
+  }, []);
+
   return (
     <ul aria-label="Stickers" className="pointer-events-none absolute inset-0">
       {/* Under every sticker: a shadow where each moved one began */}
@@ -458,7 +230,7 @@ export function HeroStickers() {
         </li>
       ))}
       {STICKERS.map((s) => (
-        <DraggableSticker key={s.src} sticker={s} shown={open === s.src} moved={moved[s.src]} setOpen={setOpen} onLift={onLift} onDrop={onDrop} />
+        <DraggableSticker key={s.src} sticker={s} shown={open === s.src} moved={moved[s.src]} setOpen={setOpen} onLift={onLift} onDrop={onDrop} onHome={onHome} />
       ))}
     </ul>
   );

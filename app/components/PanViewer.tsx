@@ -33,7 +33,7 @@ export function PanViewer({
   }, [reset, stage]);
 
   const btn =
-    "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-deep text-[18px] font-bold leading-none shadow-md hover:bg-sand";
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-deep text-body font-bold leading-none shadow-md hover:bg-sand";
 
   return (
     <>
@@ -62,15 +62,15 @@ export function PanViewer({
             className="absolute left-0 top-0 select-none bg-white"
           />
         </div>
-        <p className="pointer-events-none absolute inset-x-3 bottom-3 mx-auto w-fit text-balance rounded-2xl bg-white/90 text-center px-4 py-1.5 text-[13px] font-bold text-deep/70 shadow-md">
+        <p className="pointer-events-none absolute inset-x-3 bottom-3 mx-auto w-fit text-balance rounded-2xl bg-white/90 text-center px-4 py-1.5 text-caption font-bold text-deep/70 shadow-md">
           Drag to pan · pinch or Ctrl/Cmd + scroll to zoom · click to expand
         </p>
       </div>
       <div className="mt-3 flex items-center justify-end gap-2">
           <button type="button" aria-label="Zoom out" className={btn} onClick={() => zoom(1 / 1.3)}>−</button>
           <button type="button" aria-label="Zoom in" className={btn} onClick={() => zoom(1.3)}>+</button>
-          <button type="button" aria-label="Fit to window" className={`${btn} w-auto px-3 text-[14px]`} onClick={reset}>Fit</button>
-          <button type="button" aria-label="Expand to full screen" className={`${btn} w-auto px-3 text-[14px]`} onClick={() => setOpen(true)}>Expand</button>
+          <button type="button" aria-label="Fit to window" className={`${btn} w-auto px-3 text-caption`} onClick={reset}>Fit</button>
+          <button type="button" aria-label="Expand to full screen" className={`${btn} w-auto px-3 text-caption`} onClick={() => setOpen(true)}>Expand</button>
       </div>
       <PanDialog open={open} onClose={() => setOpen(false)} src={full} width={fullWidth} height={fullHeight} alt={alt} />
     </>

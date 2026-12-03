@@ -44,7 +44,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="reveal order-2">
             {s.intro && (
-              <h3 className="mb-4 font-body font-semibold text-h4 leading-[1.2]">{s.intro}</h3>
+              <h3 className="mb-4 font-body font-semibold text-h4">{s.intro}</h3>
             )}
             {s.bullets && (
               <ul className="list-disc space-y-2 pl-5 marker:text-teal">
@@ -74,7 +74,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                         {CRITERIA_ICONS[i % CRITERIA_ICONS.length].path}
                       </svg>
                     </span>
-                    <span className="max-w-[22ch] text-[15px] leading-snug">{b}</span>
+                    <span className="max-w-[22ch] text-small leading-snug">{b}</span>
                   </li>
                 ))}
               </ul>
@@ -106,11 +106,11 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         <ol className="grid gap-4 sm:grid-cols-3">
           {s.cards.map((c, n) => (
             <li key={c.title ?? c.text} className={`${glass} reveal flex flex-col gap-3 p-5`}>
-              <span aria-hidden="true" className="font-heading font-extrabold text-[28px] leading-none text-teal-deep">
+              <span aria-hidden="true" className="font-heading font-extrabold text-stat leading-none text-teal-deep">
                 {String(n + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
-              <p className="text-[16px] leading-snug"><Rich>{c.text}</Rich></p>
+              <h3 className="font-body font-semibold text-h4"><Acronyms>{c.title ?? ""}</Acronyms></h3>
+              <p className="text-small leading-snug"><Rich>{c.text}</Rich></p>
             </li>
           ))}
         </ol>
@@ -139,11 +139,11 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                   className="mx-auto size-24 sm:size-28"
                 />
               )}
-              <h3 className="font-body font-semibold text-h4 leading-[1.15]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
-              <p className="whitespace-pre-line text-[16px] leading-snug"><Rich>{c.text}</Rich></p>
+              <h3 className="font-body font-semibold text-h4"><Acronyms>{c.title ?? ""}</Acronyms></h3>
+              <p className="whitespace-pre-line text-small leading-snug"><Rich>{c.text}</Rich></p>
               {c.solution && (
-                <p className="mt-auto border-t border-line pt-3 text-[16px] leading-snug">
-                  <span className="mb-1 block font-bold text-teal-deep">Solution:</span>
+                <p className="mt-auto border-t border-line pt-3 text-small leading-snug">
+                  <span className="mb-1 block font-bold">Solution:</span>
                   <Rich>{c.solution}</Rich>
                 </p>
               )}
@@ -157,12 +157,12 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
           {s.cards.map((c, n) => (
             <li key={c.title ?? c.text} className="reveal">
               <div className="flex items-start gap-5">
-              <span aria-hidden="true" className="sticky top-24 w-12 shrink-0 font-heading font-extrabold text-[28px] leading-none text-teal-deep">
+              <span aria-hidden="true" className={`${s.staticNumbers ? "" : "sticky top-24"} w-12 shrink-0 font-heading font-extrabold text-stat leading-none text-teal-deep`}>
                 {String(n + 1).padStart(2, "0")}
               </span>
               <div className={`min-w-0 flex-1 ${c.aside ? "flex flex-col gap-6 md:flex-row md:items-start md:gap-10" : ""}`}>
               <div className={`${c.aside ? "min-w-0 flex-1" : ""} ${wide || c.figure ? "" : "max-w-[56ch]"}`}>
-                <h3 className="mb-1 font-body font-semibold text-h4 leading-[1.2]"><Acronyms>{c.title ?? ""}</Acronyms></h3>
+                <h3 className="mb-1 font-body font-semibold text-h4"><Acronyms>{c.title ?? ""}</Acronyms></h3>
                 {c.text && (
                   <div className="space-y-1.5">
                     {c.text.split("\n").map((line) => <p key={line}><Rich>{line}</Rich></p>)}
@@ -176,7 +176,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                 {c.list && (
                   <ul className="mt-1 space-y-1.5">
                     {c.list.map((item) => (
-                      <li key={item} className="flex gap-2.5 text-[18px] leading-snug">
+                      <li key={item} className="flex gap-2.5 text-body leading-snug">
                         <span aria-hidden="true" className="text-teal-deep">→</span>
                         {item}
                       </li>
@@ -211,7 +211,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                 )}
                 {c.solution && (
                   <p className="mt-2">
-                    <span className="font-bold text-teal-deep">Solution: </span>
+                    <span className="font-bold">Solution: </span>
                     <Rich>{c.solution}</Rich>
                   </p>
                 )}
@@ -237,11 +237,11 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {s.cards.map((c) => (
             <div key={c.title ?? c.text} className={`${glass} reveal p-5`}>
-              {c.title && <h3 className="mb-2 text-[19px] font-bold leading-snug"><Acronyms>{c.title}</Acronyms></h3>}
-              <p className={c.title ? "text-[17px]" : "text-[20px] leading-snug"}><Rich>{c.text}</Rich></p>
+              {c.title && <h3 className="mb-2 font-body font-semibold text-h4"><Acronyms>{c.title}</Acronyms></h3>}
+              <p className={c.title ? "text-body" : "text-body leading-snug"}><Rich>{c.text}</Rich></p>
               {c.solution && (
-                <p className="mt-2 text-[17px]">
-                  <span className="font-bold text-teal-deep">Solution: </span>
+                <p className="mt-2 text-body">
+                  <span className="font-bold">Solution: </span>
                   <Rich>{c.solution}</Rich>
                 </p>
               )}
@@ -269,10 +269,10 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
                 style={{ borderColor: SEVERITY_TONE[sc.level] }}
                 className="reveal flex flex-col items-center gap-1 rounded-[10px] border-2 px-2.5 py-1.5 text-center"
               >
-                <span style={{ background: SEVERITY_TONE[sc.level] }} className="rounded-full px-4 text-[13px] leading-[1.5]">
+                <span style={{ background: SEVERITY_TONE[sc.level] }} className="rounded-full px-4 text-caption leading-[1.5]">
                   {sc.level}
                 </span>
-                <span className="text-[12.5px] leading-tight">{sc.text}</span>
+                <span className="text-caption leading-tight">{sc.text}</span>
               </li>
             ) : (
               <li key={sc.level}>
@@ -304,7 +304,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
             <p className="mb-3">
               <SeverityBadge level={f.severity} label={`${f.severity} severity`} />
             </p>
-            <h3 className="font-body font-semibold text-h4 leading-[1.2]">{f.title}</h3>
+            <h3 className="font-body font-semibold text-h4">{f.title}</h3>
           </div>
           {f.media && <Media label={f.media} />}
           {f.bubble && <SpeechBubble {...f.bubble} />}
@@ -325,8 +325,8 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
               {f.columns.map((col) => (
                 <div key={col.title} className={`reveal gap-3 ${f.figureFirst ? "grid sm:grid-cols-2 sm:items-stretch" : `flex flex-col ${col.recs ? "md:row-span-2 md:grid md:grid-rows-subgrid" : ""}`}`}>
                   <div className={`${glass} flex-1 p-5`}>
-                    <h4 className="mb-3 text-[19px] font-bold leading-snug">{col.title}</h4>
-                    <ul className="list-disc space-y-1.5 pl-5 text-[17px] leading-snug marker:text-teal">
+                    <h4 className="mb-3 font-body font-semibold text-h4">{col.title}</h4>
+                    <ul className="list-disc space-y-1.5 pl-5 text-body leading-snug marker:text-teal">
                       {col.points.map((pt) =>
                         typeof pt === "string" ? (
                           <li key={pt}><Rich>{pt}</Rich></li>
@@ -406,7 +406,7 @@ function SubSection({ s, wide }: { s: Section; wide?: boolean }) {
       {!s.noHeading && !s.labelOnly && (
         <>
           {s.title && <p className="reveal mb-3 label text-teal-deep">{s.heading}</p>}
-          <h3 className="reveal mb-6 font-heading font-extrabold text-h3 leading-[1.15] tracking-[-0.02em]">
+          <h3 className="reveal mb-6 font-heading font-extrabold text-h3">
             {s.title ?? s.heading}
           </h3>
         </>

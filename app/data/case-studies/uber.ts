@@ -85,6 +85,7 @@ export const uber: Project = {
     },
     {
       heading: "Methods",
+      staticNumbers: true,
       title: "We utilized mixed-methods research to conduct the study",
       numbered: true,
       cards: [
@@ -124,7 +125,7 @@ export const uber: Project = {
           // One labeled line each (a "\n" starts a new line; **double asterisks** make the label bold).
           text: "**Purpose:** Gather quantitative data to align participant perceptions of the pickup experience. This included 6 curated questions that incorporated mixed-methods research.\n**Format:** Survey with 5-point Likert-scale ratings & an open-ended “why” follow-up for each question.\n**Goal:** Pair numeric ratings with qualitative reasoning to identify patterns.",
           chat: [
-            { from: "interviewer", name: "Interviewer", text: "How would you rate the clarity of your pickup location?" },
+            { from: "interviewer", name: "Interviewer", text: "How would you rate the clarity of your pickup\u00a0location?" },
             { from: "participant", name: "P8", text: "4" },
             { from: "interviewer", name: "Interviewer", text: "Why did you choose the rating you did?" },
             { from: "participant", name: "P8", text: "The pickup location that the map showed was a little off from where I placed it but I still knew it would work." },
@@ -132,10 +133,10 @@ export const uber: Project = {
         },
         {
           title: "Post-test interview",
-          text: "**Purpose:** Gather qualitative data to clarify in-app decisions, moments of hesitation, and trust in system guidance.\n**Format:** 1-hour, semi-structured video interview.\n**Priority structure:** Standard questions → tailored questions → exploratory follow-ups.",
+          text: "**Purpose:** Gather qualitative data to clarify in-app decisions, moments of hesitation, and trust in system guidance.\n**Format:** 1-hour, semi-structured video interview.\n**Priority structure:** Standard questions → tailored questions → exploratory\u00a0follow-ups.",
           chat: [
             { from: "interviewer", name: "Interviewer", text: "How did you understand where the pickup location was?" },
-            { from: "participant", name: "P4", text: "At first, I understood the pickup point as defaulting to a commonly used location. If I need to change the starting point, I would move the pin based on my current coordinates." },
+            { from: "participant", name: "P4", text: "At first, I understood the pickup point as defaulting to a commonly used location. If I need to change the starting point, I would move the pin based on my current\u00a0coordinates." },
             { from: "interviewer", name: "Interviewer", text: "If you were picking up from this same location again, would you do anything differently next time?" },
             { from: "participant", name: "P4", text: "I wouldn\u2019t choose a hall again because there are often multiple entrances: Front doors, back doors, and so on. It\u2019s easy to set the pickup at the wrong one." },
           ],
@@ -181,7 +182,7 @@ export const uber: Project = {
       bulletCards: true,
       bullets: [
         "Used Uber 1-7 times in the past month",
-        "Experienced a complex pickup situation",
+        "Experienced a complex pickup\u00a0situation",
         "Ages 21-60",
         "Located in the United States",
       ],
@@ -270,7 +271,7 @@ export const uber: Project = {
       heading: "Interaction Map",
       title: "Mapping the pickup flow",
       paras: [
-        "Before the study, I mapped every screen a rider sees between entering a destination and getting in the car. It showed us where the app gives pickup guidance, which gave us insight into where to look for breakdowns.",
+        "Before the study, I mapped every screen a rider sees between entering a destination and getting in the car. It showed us where the app gives pickup guidance, which gave us insight into **where to look for breakdowns**.",
       ],
       figure: {
         src: "/images/uber/interaction-map-preview.jpg",
@@ -286,7 +287,7 @@ export const uber: Project = {
       title: "5 findings across 3 stages of the pickup",
       paras: [
         "The following are the findings I chose to highlight because they impacted trust and safety.",
-        "Each finding was assigned a severity rating based on its impact on the user experience. Anything that puts a rider at risk of physical harm is rated high, whereas minor inconveniences or frustrations are rated lower.",
+        "Each finding was assigned a severity rating based on its impact on the user experience. Anything that puts a rider at **risk of physical harm is rated high**, whereas minor inconveniences or frustrations are rated lower.",
       ],
       scale: [
         { level: "Low", text: "Frustrating, but not task-inhibiting" },
@@ -298,13 +299,12 @@ export const uber: Project = {
           title: "Setup: Riders lose trust",
           findings: [
             {
-              title: "Pickup suggestions erode trust, so riders rely on instinct",
-              takeaway: "Suggested spots feel arbitrary, so riders fall back on visible, familiar spots and expect friction.",
+              title: "Pickup suggestions erode trust",
+              takeaway: "Suggested spots feel arbitrary and riders expect friction, so they prefer familiar spots.",
               severity: "Medium",
               points: [
                 "Suggested spots feel far away, impractical, or unrelated to what riders expect, and riders didn't see or use the reasoning behind them",
                 "Frequent pin changes and automatic location adjustments make riders feel the system overrides their intended spot",
-                "Riders trust their own judgment: 5 of 9 adjusted their position only after seeing the car",
                 "4 of 9 expect difficulty finding their driver, especially at airports or buildings with multiple entrances",
               ],
               quote: { text: "Usually I would choose to get picked up at the company entrance because the company has a clear sign and a logo, making it easier for the driver.", by: "P4" },
@@ -353,7 +353,7 @@ export const uber: Project = {
                 maxWidth: 240,
               },
               recs: [
-                "Add more detailed visuals, like satellite view, street view, and sidewalks",
+                "Add more detailed visuals, like satellite view, street view, and\u00a0sidewalks",
                 "Introduce location selection for multi-level structures",
                 "Have a course of action to re-establish trust and safety when paths aren't followed",
               ],
@@ -389,7 +389,7 @@ export const uber: Project = {
           findings: [
             {
               title: "Drivers don't stop where the pin is",
-              takeaway: "Drivers often don't stop at the pin the rider chose, so pickup reliability feels inconsistent.",
+              takeaway: "Drivers often don't stop at the pin the rider chose, so pickup reliability feels\u00a0inconsistent.",
               severity: "Medium",
               clip: {
                 participant: "P1",
@@ -403,7 +403,7 @@ export const uber: Project = {
               },
               points: [
                 "5 of 9 participants said the GPS wasn't followed: the driver didn't arrive at the pickup point the rider selected, which caused confusion. On multiple occasions, the driver was marked as arrived before they reached the pin",
-                "Where drivers stop is shaped by traffic and parking availability. Drivers vary in navigation and communication skills, so pickup reliability feels inconsistent",
+                "Where drivers stop is shaped by traffic and parking availability. Drivers vary in navigation and communication skills, so pickup reliability feels\u00a0inconsistent",
               ],
 
               recs: [
@@ -416,7 +416,7 @@ export const uber: Project = {
               takeaway: "Riders feel rushed when finding their driver and anxious about canceling rides.",
               severity: "Medium",
               points: [
-                "Countdown timers made riders feel rushed even when the driver was still some distance away, and the ETA doesn't reflect real pickup conditions. One of the 2 lowest trust ratings traced back to time pressure from an off-pin pickup",
+                "Countdown timers made riders feel rushed even when the driver was still some distance away, and the ETA doesn't reflect real pickup\u00a0conditions. One of the 2 lowest trust ratings traced back to time pressure from an off-pin pickup",
                 "Cancellation fees follow defined rules, but how they're calculated is not apparent in the UI. Riders want to know exactly when a fee starts before they decide to cancel",
               ],
               evidence: {
@@ -437,7 +437,7 @@ export const uber: Project = {
                 by: "P6",
               },
               recs: [
-                "Design to reduce the pressure from countdown timers, and make the ETA reflect real pickup conditions",
+                "Design to reduce the pressure from countdown timers, and make the ETA reflect real pickup\u00a0conditions",
                 "Show when cancellation fees apply, explain why they vary, and provide a clear fee breakdown",
               ],
             },
@@ -449,26 +449,30 @@ export const uber: Project = {
       heading: "Deliverables",
       title: "Findings passed to the Uber Maps team",
       paras: [
-        "We worked with Uber's Rendezvous team throughout the study and presented our results to them at the end: the 5 major findings, the severity of each, and our recommendations.",
+        "We worked with Uber's Rendezvous team throughout the study and presented our results to them at the end: the **5 major findings**, the severity of each, and our\u00a0recommendations.",
         "The Rendezvous team then passed our findings and recommendations on to the Maps team, who will assess them further and decide which to take forward for potential implementation.",
       ],
     },
     {
       heading: "Reflection and Next Steps",
       title: "What a future study should explore",
-      numbered: true,
+      cardCols: 3,
+      pinned: true,
       cards: [
         {
           title: "Sample diversity",
+          tone: "#033f63",
           text: "Our participants were mostly aged 22 to 30 and based in Seattle, which limits the range of rider experiences. A future study should recruit across broader age groups and geographies.",
         },
         {
           title: "Real-time rider-driver interaction",
+          tone: "#f87666",
           text: "Driver behavior shaped pickup outcomes, but we focused on the rider's side. A future study should observe both rider and driver to see where coordination breaks down.",
         },
         {
           title: "Environmental context",
-          text: "Map mistrust and side-of-road confusion depended on the physical setting. A future study should capture street layout, building levels, and pickup infrastructure.",
+          tone: "#6c8a60",
+          text: "Map mistrust and side-of-road confusion depended on the physical setting. A future study should capture street layout, building levels, and pickup\u00a0infrastructure.",
         },
       ],
     },

@@ -37,10 +37,10 @@ export function Media({ label, hero = false, short = false }: { label: string; h
       }`}
     >
       <div className="max-w-[44ch]">
-        <p className="mb-2 inline-block rounded-full border border-line bg-white/70 px-3 py-0.5 text-xs font-bold">
+        <p className="mb-2 inline-block rounded-full border border-line bg-white/70 px-3 py-0.5 text-caption font-bold">
           {kind} placeholder
         </p>
-        <p className="text-[17px]">{text}</p>
+        <p className="text-body">{text}</p>
       </div>
     </div>
   );
@@ -60,8 +60,8 @@ export function SidePlaceholder({ label }: { label: string }) {
       }`}
     >
       <div>
-        <p className="mb-2 inline-block rounded-full border border-line bg-white/70 px-3 py-0.5 text-xs font-bold">{kind} placeholder</p>
-        <p className="text-[15px] leading-snug">{text}</p>
+        <p className="mb-2 inline-block rounded-full border border-line bg-white/70 px-3 py-0.5 text-caption font-bold">{kind} placeholder</p>
+        <p className="text-small leading-snug">{text}</p>
       </div>
     </div>
   );
@@ -92,7 +92,7 @@ export function Bubble({
   return (
     <div
       style={{ background: `linear-gradient(180deg, var(--bubble-from, ${t.from}), var(--bubble-to, ${t.to}))`, ...style }}
-      className={`bubble relative rounded-[28px] px-7 py-5 text-[18px] leading-snug text-[var(--bubble-text,#10232f)] ${lift ? "transition-[transform,box-shadow] duration-200 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0" : ""} ${className}`}
+      className={`bubble relative rounded-[28px] px-7 py-5 text-body leading-snug text-[var(--bubble-text,#10232f)] ${lift ? "transition-[transform,box-shadow] duration-200 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0" : ""} ${className}`}
     >
       {children}
       {/* Comic-style tail, the same color as the bubble's lower edge so it reads as one shape. */}
@@ -110,7 +110,7 @@ export function SeverityBadge({ level, label }: { level: keyof typeof SEVERITY_T
   const tone = SEVERITY_TONE[level];
   return (
     <span style={{ borderColor: tone }} className="inline-flex rounded-[14px] border-2 p-[3px] align-middle">
-      <span style={{ background: tone }} className="rounded-full px-4 py-0.5 text-[16px] leading-tight">
+      <span style={{ background: tone }} className="rounded-full px-4 py-0.5 text-small leading-tight">
         {label ?? level}
       </span>
     </span>
@@ -122,7 +122,7 @@ export function SpeechBubble({ text, by }: { text: string; by: string }) {
     <div className="reveal relative pb-5">
       <Bubble tone={0} lift className="z-10 w-full max-w-[640px]">
         <p>“<Rich>{text}</Rich>”</p>
-        <p className="mt-2 text-[15px] font-bold">{`– ${by}`}</p>
+        <p className="mt-2 text-small font-bold">{`– ${by}`}</p>
       </Bubble>
     </div>
   );
@@ -131,8 +131,8 @@ export function SpeechBubble({ text, by }: { text: string; by: string }) {
 export function Quote({ text, by }: { text: string; by: string }) {
   return (
     <blockquote className="reveal border-l-4 border-teal pl-5">
-      <p className="font-body font-semibold text-h4 leading-[1.3]">“<Rich>{text}</Rich>”</p>
-      <footer className="mt-2 text-[15px] font-bold">{by}</footer>
+      <p className="font-body text-h4">“<Rich>{text}</Rich>”</p>
+      <footer className="mt-2 text-small font-bold">{by}</footer>
     </blockquote>
   );
 }

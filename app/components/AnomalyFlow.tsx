@@ -309,7 +309,7 @@ export function AnomalyFlow({ steps }: Flow) {
       <div className="@container" role="img" aria-label="An anomaly dashboard. A submitted form drops into the Unassigned tab, is triaged to a team, which opens its record, and is given an owner, Jane Doe. A maintenance ticket is linked if needed, then containment is signed off, the root cause recorded and the anomaly closed.">
         <AnomalyScreen frame={frame} run={run} playing={playing} />
       </div>
-      <figcaption className="mt-3 text-center text-[13px] text-muted">A representational screen based on my notebook sketch, not the shipped design.</figcaption>
+      <figcaption className="mt-3 caption text-center text-muted">A representational screen based on my notebook sketch, not the shipped design.</figcaption>
     </figure>
   );
 }

@@ -116,7 +116,7 @@ function Blurb({ id, anchor, text }: { id: string; anchor: React.RefObject<HTMLS
       id={id}
       role="tooltip"
       style={{ visibility: "hidden" }}
-      className="pointer-events-none fixed left-0 top-0 z-[70] block w-max max-w-[230px] rounded-xl bg-teal-deep px-3.5 py-2 text-center font-body text-[15px] font-semibold leading-snug text-white [--color-teal-deep:#033f63] [filter:drop-shadow(0_6px_10px_rgb(3_40_64/0.18))]"
+      className="pointer-events-none fixed left-0 top-0 z-[70] block w-max max-w-[230px] rounded-xl bg-teal-deep px-3.5 py-2 text-center font-body text-small leading-snug text-white [--color-teal-deep:#033f63] [filter:drop-shadow(0_6px_10px_rgb(3_40_64/0.18))]"
     >
       {text}
       <span ref={point} aria-hidden="true" />

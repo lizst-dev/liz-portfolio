@@ -13,7 +13,7 @@ import { HeaderVideo } from "../../components/HeaderVideo";
 import { StackedSections } from "../../components/StackedSections";
 import { PrinterHero } from "../../components/PrinterHero";
 import { btnPrimary, glass, pill } from "../../components/ui";
-import { getProject, projects } from "../../data/projects";
+import { getProject, projects, type Project } from "../../data/projects";
 import { Media, Rich, slugify } from "../../components/case-study/basics";
 import { SectionBlock, Sheet } from "../../components/case-study/Sheet";
 import { Collapse, Pic } from "../../components/case-study/figures";
@@ -23,6 +23,28 @@ import { LaserChecklist } from "../../components/LaserChecklist";
 import { MiniPrinter } from "../../components/MiniPrinter";
 import { AcronymProvider, Acronyms } from "../../components/Acronyms";
 import { MetaSheet } from "../../components/case-study/MetaSheet";
+
+/** TL;DR entries: a bold label, linked down to its section where there is one, over a short paragraph. */
+function TldrList({ items, className = "" }: { items: Project["tldr"]; className?: string }) {
+  return (
+    <dl className={`reveal space-y-4 ${className}`}>
+      {items.map((t) => (
+        <div key={t.label} className="grid gap-1">
+          <dt className="text-body font-bold">
+            {t.href ? (
+              <a href={t.href} className="underline decoration-line underline-offset-4 hover:text-dusk">
+                {t.label} <span aria-hidden="true">↓</span>
+              </a>
+            ) : (
+              t.label
+            )}
+          </dt>
+          <dd><Rich>{t.text}</Rich></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -96,7 +118,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-[linear-gradient(to_bottom,rgb(16_35_47/0.5),rgb(16_35_47/0.3)_40%,transparent)]" />
               )}
               {!scene && project.headerImage?.credit && (
-                <p className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[13px] leading-tight text-white">
+                <p className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 caption leading-tight text-white">
                   {project.headerImage.credit}
                 </p>
               )}
@@ -116,7 +138,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           {/* Title */}
           <header className="pb-14 pt-10">
-            <p className={`${project.logo ? "mb-6" : "mb-4"} flex items-center gap-3 text-[17px] font-bold`}>
+            <p className={`${project.logo ? "mb-6" : "mb-4"} flex items-center gap-3 text-body font-bold`}>
               {project.logo ? (
                 <Image
                   src={project.logo.src}
@@ -137,13 +159,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <span aria-hidden="true" className="h-10 w-px bg-deep/25 sm:h-12" />
               <span className="label text-muted">{project.kicker.split("·")[1]?.trim() ?? project.kicker}</span>
             </p>
-            <h1
-              className={`mb-6 font-heading font-extrabold leading-[1.05] tracking-[-0.02em] ${
-                project.headline.length > 100
-                  ? "text-h2 leading-[1.15]"
-                  : "text-display"
-              }`}
-            >
+            <h1 className="mb-6 font-heading font-extrabold text-display leading-[1.05] tracking-[-0.02em]">
               {project.headline}
             </h1>
             <ul className="flex flex-wrap gap-2">
@@ -157,54 +173,29 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           {/* TL;DR */}
           <Sheet edge={false} id="tldr" labelledBy="tldr-h" className="pb-14">
-            {/* The results in large type, before any reading */}
-            {project.highlights && (
-              <ul aria-label="Results at a glance" className="reveal mb-10 grid divide-y divide-teal-deep/20 rounded-card bg-sand px-6 py-2 sm:grid-cols-[1fr_1fr_1.3fr] sm:divide-x sm:divide-y-0 sm:px-0 sm:py-5">
-                {project.highlights.map((h) => (
-                  <li key={h.label} className="py-3 sm:px-5 sm:py-0">
-                    <span className="block whitespace-nowrap font-heading text-[clamp(30px,4.4vw,38px)] font-extrabold leading-tight text-teal-deep">{h.value}</span>
-                    <span className="block text-[15px] font-semibold leading-snug">{h.label}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
             <h2 id="tldr-h" className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]"><Acronyms>TL;DR</Acronyms></h2>
-            <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : project.tldrDemo ? "md:grid-cols-[minmax(0,1fr)_340px]" : ""}`}>
-                <dl className="reveal space-y-4">
-                  {project.tldr.map((t) => (
-                    <div key={t.label} className="grid gap-1">
-                      <dt className="text-[15px] font-bold">
-                        {t.href ? (
-                          <a href={t.href} className="underline decoration-line underline-offset-4 hover:text-dusk">
-                            {t.label} <span aria-hidden="true">↓</span>
-                          </a>
-                        ) : (
-                          t.label
-                        )}
-                      </dt>
-                      <dd><Rich>{t.text}</Rich></dd>
-                    </div>
-                  ))}
-                </dl>
+            {/* Beside the findings card, the first entry runs across both columns and the card centers on the rest */}
+            {project.findingsGlance && <TldrList items={project.tldr.slice(0, 1)} className="mb-4" />}
+            <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : project.tldrDemo ? "md:grid-cols-[minmax(0,1fr)_340px]" : project.findingsGlance ? "md:grid-cols-[minmax(0,1fr)_300px]" : ""}`}>
+                <TldrList items={project.findingsGlance ? project.tldr.slice(1) : project.tldr} />
               {project.cardVideo && (
                 <div className="reveal flex flex-col items-center">
                   <CardVideo
                     {...project.cardVideo}
-                    className="h-auto w-full max-w-[210px]"
+                    className="h-auto w-full max-w-[270px]"
                   />
                   {/* A soft shadow on the "ground" under the phone, so it reads as floating. */}
-                  <span aria-hidden="true" className="mt-3 block h-4 w-32 rounded-full bg-deep/30 blur-lg" />
+                  <span aria-hidden="true" className="mt-3 block h-4 w-40 rounded-full bg-deep/30 blur-lg" />
                 </div>
               )}
               {project.tldrDemo === "laser-checklist" && (
                 <figure className="reveal min-w-0">
                   <LaserChecklist compact />
-                  <figcaption className="mt-2 text-center text-[13px] text-muted">*Representation only</figcaption>
+                  <figcaption className="mt-2 caption text-center text-muted">*Representation only</figcaption>
                 </figure>
               )}
+              {project.findingsGlance && <FindingsGlance groups={project.sections.flatMap((s) => s.outline ?? [])} className="reveal min-w-0" />}
             </div>
-
-            {project.findingsGlance && <FindingsGlance groups={project.sections.flatMap((s) => s.outline ?? [])} className="reveal mb-8" />}
 
             <MetaSheet project={project} className={`reveal ${project.hideStats ? "" : "mb-6"}`} />
 
@@ -212,8 +203,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {project.stats.map((s) => (
                   <div key={s.label} className={`${glass} reveal p-4`}>
-                    <dd className="font-body font-semibold text-h4 leading-[1.1]"><CountUp value={s.value} /></dd>
-                    <dt className="mt-1 text-[15px]">{s.label}</dt>
+                    <dd className="font-body font-semibold text-h4"><CountUp value={s.value} /></dd>
+                    <dt className="mt-1 text-small">{s.label}</dt>
                   </div>
                 ))}
               </dl>
@@ -228,7 +219,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {project.note && (
               <div className="mt-9">
                 <TapedNote index={4} tone="#f87666">
-                  <p className="text-[15px] font-bold"><Acronyms>{project.note}</Acronyms></p>
+                  <p className="text-small font-bold"><Acronyms>{project.note}</Acronyms></p>
                 </TapedNote>
               </div>
             )}
