@@ -87,6 +87,7 @@ Ruled like a drawing sheet (`app/components/ProjectCard.tsx`): 2px navy outline,
 - **Blue Origin:** the laser checklist plays beside the TL;DR text, marked "Representation only" (`tldrDemo`). It also stays in the Solution section.
 - **Uber:** "Findings at a glance", a tall card under a full-width "Focus", to the right of "What we did" and "What we found" and centered on them (below the text on phones), lists all findings, highest severity first, each beside a three-step severity meter ("High", "Med" or "Low" under it) and linking to its finding (`findingsGlance`, built from the Findings section, ruled like the details card).
 - **Headers:** lower ones were tried (with a pale wash on Uber), and the owner returned to the earlier heights.
+- **Blue Origin header (December 2, 2026):** the 7 engines firing against a deep blue daytime sky, upright, credited "Photo: Blue Origin" (`header-ng3-engines.webp`, from `ng3.webp` in the owner's source folder), dark nav. It replaced the sunset liftoff (`header-sunset.webp`). A night photo of the engines turned to fly sideways was tried the same day.
 - **Uber home card:** plays the P6 campus pickup recording, captions included (the one in English).
 
 ## About page header colors (November 30, 2026)

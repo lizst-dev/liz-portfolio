@@ -18,14 +18,15 @@ export const blueOrigin: Project = {
   //   alt: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
   //   stripeRgb: "38 41 48",
   // },
+  // The earlier sunset liftoff photo is public/images/blue-origin/header-sunset.webp.
   headerImage: {
-    src: "/images/blue-origin/header-sunset.webp",
-    width: 2000,
-    height: 1334,
-    alt: "A Blue Origin rocket lifting off against an orange sunset sky, between 2 launch towers and a water tower, with exhaust clouds along the shoreline.",
-    // Keeps the rocket, towers and treeline in view on wide screens.
-    focus: "50% 86%",
-    stripeRgb: "37 36 37",
+    src: "/images/blue-origin/header-ng3-engines.webp",
+    width: 2500,
+    height: 1658,
+    alt: "A Blue Origin rocket climbing through a deep blue sky, its 7 engines firing above a pink and blue exhaust plume.",
+    // Keeps the engines in view at every width.
+    focus: "50% 48%",
+    stripeRgb: "1 38 78",
     credit: "Photo: Blue Origin",
     // The sky behind the nav is dark enough that the links turn white over it.
     dark: true,
