@@ -39,7 +39,7 @@ const skills = [
     label: "Technical",
     tone: "#7d4e57",
     items: [
-      "React / HTML / CSS",
+      "React (beginner) / HTML / CSS",
       "Supabase / Databricks",
       "API Integrations",
       "Secure Touchpoints / Data Storage",
