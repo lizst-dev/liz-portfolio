@@ -40,7 +40,6 @@ const skills = [
     tone: "#7d4e57",
     items: [
       "React (beginner) / HTML / CSS",
-      "Supabase / Databricks",
       "API Integrations",
       "Secure Touchpoints / Data Storage",
       "Relational DBs / Automations",
