@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { paintPeel, pickUp, pressDown, POSES, type Corner, type PeelParts, type Pose } from "./peel";
 
@@ -234,9 +234,10 @@ export function Footprint({ src, className = "" }: { src: string; className?: st
 /**
  * A sticker that sits in the page's own layout and is moved by an offset from there. It leaves its shadow behind, and
  * goes home when put back on it. `tilt` is in degrees. `children` is the art, and `src` its file, for the shape of
- * the shadow and the backing.
+ * the shadow and the backing. A `tip` is a short note under the sticker, shown on hover, keyboard focus or a tap.
  */
-export function LooseSticker({ src, tilt, className, shadow, children }: {
+export function LooseSticker({ src, tilt, className, shadow, tip, children }: {
+  tip?: string;
   src: string;
   tilt: number;
   className: string;
@@ -244,6 +245,8 @@ export function LooseSticker({ src, tilt, className, shadow, children }: {
   children: React.ReactNode;
 }) {
   const [spot, setSpot] = useState<{ x: number; y: number; order: number } | null>(null);
+  const [open, setOpen] = useState(false);
+  const tipId = useId();
   const { holder, setButton, art, face, flap, held, press } = usePeelDrag<HTMLSpanElement>({
     tilt,
     onLift: () => setSpot((s) => ({ x: s?.x ?? 0, y: s?.y ?? 0, order: nextOrder() })),
@@ -251,6 +254,24 @@ export function LooseSticker({ src, tilt, className, shadow, children }: {
     onDrop: ({ dx, dy }) => setSpot((s) => ({ x: (s?.x ?? 0) + dx, y: (s?.y ?? 0) + dy, order: s?.order ?? 1 })),
     onHome: () => setSpot(null),
   });
+
+  // A tap shows the note, so a tap anywhere else or Escape puts it away
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!holder.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open, holder]);
+  const shown = Boolean(tip) && open && !held;
 
   // The offset is in pixels from its place in the layout, so a change of window width sends it home.
   useEffect(() => {
@@ -273,12 +294,19 @@ export function LooseSticker({ src, tilt, className, shadow, children }: {
       )}
       <span
         ref={holder}
-        style={{ transform: spot ? shift(spot.x, spot.y) : "", zIndex: held ? 40 : spot?.order }}
+        style={{ transform: spot ? shift(spot.x, spot.y) : "", zIndex: held ? 40 : shown ? 30 : spot?.order }}
         className="relative block"
       >
         <span
           ref={setButton}
           onPointerDown={press}
+          tabIndex={tip ? 0 : undefined}
+          aria-describedby={tip ? tipId : undefined}
+          onPointerEnter={(e) => e.pointerType === "mouse" && e.buttons === 0 && setOpen(true)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+          onClick={() => setOpen(true)}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
           onMouseDown={(e) => e.preventDefault()}
           onContextMenu={(e) => e.preventDefault()}
           onDragStart={(e) => e.preventDefault()}
@@ -289,6 +317,16 @@ export function LooseSticker({ src, tilt, className, shadow, children }: {
             {children}
           </Peelable>
         </span>
+        {tip && (
+          <span
+            role="tooltip"
+            id={tipId}
+            className={`pointer-events-none absolute left-1/2 top-full mt-2 w-max -translate-x-1/2 rounded-xl bg-teal-deep px-3.5 py-2 text-[15px] font-semibold leading-snug text-white transition-[opacity,visibility] duration-200 ${shown ? "visible opacity-100" : "invisible opacity-0"}`}
+          >
+            <span aria-hidden="true" className="absolute bottom-full left-1/2 -translate-x-1/2 border-x-[7px] border-b-[7px] border-x-transparent border-b-teal-deep" />
+            {tip}
+          </span>
+        )}
       </span>
     </span>
   );

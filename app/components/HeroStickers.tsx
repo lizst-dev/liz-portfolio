@@ -81,10 +81,10 @@ const PLACE = "absolute left-[var(--sx)] top-[var(--sy)] w-[calc(var(--w)*0.48)]
 const placeVars = (s: Sticker, wide: { x: number; y: number }, narrow: { x: number; y: number }) =>
   ({ "--w": `${s.w}px`, "--n": s.w, "--x": `${wide.x}%`, "--y": `${wide.y}%`, "--sx": `${narrow.x}%`, "--sy": `${narrow.y}%` }) as React.CSSProperties;
 
-/** A company logo in the "Previously @" line, as a die-cut sticker that can be moved like the ones around it. The company name is its alt text. `tilt` is in degrees. */
-export function LogoSticker({ name, src, w, h, fit, tilt }: { name: string; src: string; w: number; h: number; fit: string; tilt: number }) {
+/** A company logo in the "Previously @" line, as a die-cut sticker that can be moved like the ones around it. The company name is its alt text, and `years` shows on hover. `tilt` is in degrees. */
+export function LogoSticker({ name, years, src, w, h, fit, tilt }: { name: string; years: string; src: string; w: number; h: number; fit: string; tilt: number }) {
   return (
-    <LooseSticker src={src} tilt={tilt} className="relative block shrink-0" shadow={RESTING}>
+    <LooseSticker src={src} tip={years} tilt={tilt} className="relative block shrink-0" shadow={RESTING}>
       <Image src={src} alt={name} width={w} height={h} unoptimized draggable={false} className={`block w-auto max-w-none ${fit}`} />
     </LooseSticker>
   );

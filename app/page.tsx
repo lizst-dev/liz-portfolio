@@ -69,9 +69,9 @@ export default function Home() {
             {/* Quiet credibility row under the title */}
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <span className="label text-muted">Previously @</span>
-              <LogoSticker name="P&amp;G" src="/images/logos/sticker-pg.png" w={182} h={182} fit="h-[56px]" tilt={-6} />
-              <LogoSticker name="Zimmer Biomet" src="/images/logos/sticker-zimmer-biomet.png" w={496} h={116} fit="h-[38px]" tilt={3} />
-              <LogoSticker name="Blue Origin" src="/images/logos/sticker-blue-origin.png" w={340} h={194} fit="h-[62px]" tilt={-3} />
+              <LogoSticker name="P&amp;G" years="2020-2022" src="/images/logos/sticker-pg.png" w={182} h={182} fit="h-[56px]" tilt={-6} />
+              <LogoSticker name="Zimmer Biomet" years="2022-2023" src="/images/logos/sticker-zimmer-biomet.png" w={496} h={116} fit="h-[38px]" tilt={3} />
+              <LogoSticker name="Blue Origin" years="2024-2025" src="/images/logos/sticker-blue-origin.png" w={340} h={194} fit="h-[62px]" tilt={-3} />
             </div>
             <HeroStickers />
           </div>

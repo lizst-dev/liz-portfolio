@@ -37,7 +37,7 @@ export function HomeAbout() {
             About
           </h2>
           <p className="mb-6 max-w-[680px]">
-            I&apos;m a Holistic UX &amp; Product Designer, graduating with a Master&apos;s in Human-Centered Design and Engineering from the University of Washington in 2027. I&apos;m drawn to work that balances technical complexity with human need and fun!
+            I'm a UX & Product Designer with 5 years of engineering experience, bringing systems thinking to complex problems, health and wellness, and consumer products. I'm available for full-time UX and product design opportunities and would love to connect!
           </p>
           <Link href="/about" className={btnSecondary}>
             Learn more
