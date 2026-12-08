@@ -8,7 +8,7 @@ export function HearFromYou({ className = "" }: { className?: string }) {
         I&apos;d love to hear from you!
       </h2>
       <p className="mb-6">
-        I’m currently looking for a full-time UX or product design role, especially in systems design, health and wellness, or B2C. If you think I’d be a good fit for your team, please reach out!
+        I’m a UX designer with 5 years of engineering experience, bringing systems thinking to complex problems, health and wellness, and consumer products. I’m available for full-time UX and product design opportunities and would love to connect!
       </p>
       <div className="flex flex-wrap gap-4">
         <a href={`mailto:${EMAIL}`} className={btnPrimary}>

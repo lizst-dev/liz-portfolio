@@ -219,7 +219,7 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
       {cards.map((c) => (
         <div key={c.text} className="reveal space-y-4">
           {c.large ? (
-            <h3 className="text-balance text-center font-heading font-extrabold text-h3"><Rich>{c.text}</Rich></h3>
+            <h3 className="font-heading font-extrabold text-h3"><Rich>{c.text}</Rich></h3>
           ) : (
             <h3 className="font-body font-semibold text-h4"><Rich>{c.text}</Rich></h3>
           )}

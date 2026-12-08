@@ -12,7 +12,8 @@ const nextTones = new Map<string, string>();
 for (const p of projects) {
   let count = 0;
   const visit = (s: Section, sub: boolean) => {
-    const shown = sub ? !s.noHeading && Boolean(s.labelOnly || s.title) : Boolean(s.statement || s.stickyLabel || (s.title && !s.hideTitle));
+    // An intro after a sketch viewer is set as a label too, so it takes a turn.
+    const shown = sub ? !s.noHeading && Boolean(s.labelOnly || s.title) : Boolean(s.statement || s.stickyLabel || (s.title && !s.hideTitle) || (s.sketchViewer && s.intro));
     if (shown) sectionTones.set(s, toneAt(count++));
     s.subsections?.forEach((x) => visit(x, true));
   };

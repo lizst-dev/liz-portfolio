@@ -228,7 +228,7 @@ export const commit2fit: Project = {
         "As a group, we held a quick brainstorming session where we challenged ourselves to sketch solutions that could address our research findings and goals.",
         "From those initial sketches, we were able to identify **10 key themes across the 30 ideas**.",
       ],
-      intro: "After reviewing our goals for this solution, we decided to focus on",
+      intro: "Our chosen direction",
       imageCards: [
         {
           text: "A card that could educate and connect to existing technology",

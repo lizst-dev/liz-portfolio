@@ -196,6 +196,8 @@ export type Figure = {
    * opens in a full-screen viewer to pan, zoom and read. When set, the board is shown instead of `src`.
    */
   board?: {
+    /** Label of the control that opens the board. The caption stays visible above it. */
+    openLabel: string;
     /** The board's overall size; sections, arrows and stickies are placed in these units. */
     width: number;
     height: number;

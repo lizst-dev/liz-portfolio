@@ -11,12 +11,14 @@ import { type Figure, type Gallery, type Img } from "../../data/projects";
 
 export function Fig({ figure }: { figure: Figure }) {
   if (figure.board) {
-    // A board is wide, so it pulls out into the number gutter on the left and, where the screen has room, past the
-    // text column on the right (never beyond the page margin), to be as big as the page allows.
+    // The board is too small to read at a glance, so the caption sums it up and the board opens on request.
     return (
-      <figure className="reveal">
-        <AffinityBoard board={figure.board} alt={figure.alt} />
-        {figure.caption && <figcaption className="caption mt-3 text-muted">{figure.caption}</figcaption>}
+      <figure className="reveal space-y-3">
+        {figure.caption && <figcaption className="caption text-muted">{figure.caption}</figcaption>}
+        <Collapse label={figure.board.openLabel}>
+          <AffinityBoard board={figure.board} alt={figure.alt} />
+          <p className="caption mt-3 text-muted">Click any section to open it and read the notes.</p>
+        </Collapse>
       </figure>
     );
   }

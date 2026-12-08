@@ -1,4 +1,5 @@
 import { ClipVideo } from "../ClipVideo";
+import { OpenLinkedFinding } from "../OpenLinkedFinding";
 import { type FindingGroup, type FindingLite } from "../../data/projects";
 import { Media, Quote, Rich, SEVERITY_TONE, SeverityBadge, SidePlaceholder, slugify } from "./basics";
 import { Fig } from "./figures";
@@ -65,9 +66,8 @@ export function FindingsGlance({ groups, className = "" }: { groups: FindingGrou
 function FindingRow({ f, flip }: { f: FindingLite; flip?: boolean }) {
   return (
     <li id={findingId(f.title)}>
-      <details open className="group rounded-card transition-colors open:bg-card">
-        <summary className="flex cursor-pointer list-none items-start gap-3 rounded-card px-3 py-2.5 hover:bg-sand/50 focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
-          <span aria-hidden="true" className="pt-px text-body text-teal-deep">→</span>
+      <details className="group rounded-card bg-card transition-[translate] duration-200 motion-safe:[&:not([open])]:hover:-translate-y-0.5">
+        <summary className="flex cursor-pointer list-none items-start gap-3 rounded-card px-5 py-4 transition-colors hover:bg-sand/50 focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-h4 font-semibold">{f.title}</span>
@@ -75,7 +75,12 @@ function FindingRow({ f, flip }: { f: FindingLite; flip?: boolean }) {
             </span>
             <span className="mt-0.5 block text-small leading-snug text-muted">{f.takeaway}</span>
           </span>
-          <span aria-hidden="true" className="pt-px text-[22px] leading-none text-teal-deep transition-transform duration-200 group-open:rotate-90 motion-reduce:transition-none">›</span>
+          {/* A filled round chevron, so it reads as something to click */}
+          <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center self-center rounded-full bg-teal-deep text-white">
+            <svg viewBox="0 0 24 24" className="size-6 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
         </summary>
         <div
           className={`grid gap-6 border-t border-line px-4 py-6 ${
@@ -116,7 +121,9 @@ function FindingRow({ f, flip }: { f: FindingLite; flip?: boolean }) {
 export function FindingsOutline({ groups }: { groups: FindingGroup[] }) {
   let n = 0; // running finding count, so the side images alternate down the page
   return (
-    <ol className="space-y-24">
+    <>
+    <OpenLinkedFinding />
+    <ol className="space-y-12">
       {groups.map((g, gi) => (
         <li key={g.title} className="flex items-start gap-5">
           {/* Each number sticks while its group scrolls past, and the next number pushes it out of the way. */}
@@ -130,12 +137,13 @@ export function FindingsOutline({ groups }: { groups: FindingGroup[] }) {
                 <Media label={g.media} short />
               </div>
             )}
-            <ul className="-mx-3 space-y-10">
+            <ul className="-mx-3 space-y-3">
               {g.findings.map((f) => <FindingRow key={f.title} f={f} flip={n++ % 2 === 1} />)}
             </ul>
           </div>
         </li>
       ))}
     </ol>
+    </>
   );
 }

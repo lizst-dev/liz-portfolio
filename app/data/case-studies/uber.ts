@@ -147,11 +147,12 @@ export const uber: Project = {
           figure: {
             src: "/images/uber/affinity-diagram.png",
             alt: "Affinity diagram of color-coded sticky notes from the study, grouped into clusters of related observations, with written findings and design implications beside each cluster.",
-            caption: "195 observations grouped into 15 clusters across setup, navigation, and pickup, which became the 5 findings below. Click any section to open it and read the notes.",
+            caption: "195 observations grouped into 15 clusters across setup, navigation, and pickup, which became the 5 findings below.",
             width: 1978,
             height: 539,
             bare: true,
             board: {
+              openLabel: "See the affinity diagram",
               width: 1442,
               height: 416,
               // Placed where each part sits on the full board, in the board's own units. Workflow order, for Previous/Next.
@@ -389,7 +390,7 @@ export const uber: Project = {
           findings: [
             {
               title: "Drivers don't stop where the pin is",
-              takeaway: "Drivers often don't stop at the pin the rider chose, so pickup reliability feels\u00a0inconsistent.",
+              takeaway: "Since drivers override stopping points, pickup reliability feels\u00a0inconsistent.",
               severity: "Medium",
               clip: {
                 participant: "P1",
