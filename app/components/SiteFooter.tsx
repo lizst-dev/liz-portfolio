@@ -2,10 +2,6 @@ import Image from "next/image";
 import { HearFromYou } from "./HearFromYou";
 import { EMAIL, LINKEDIN, RESUME } from "./ui";
 
-// Stamped when the site is built (see next.config.ts), so it moves on with each publish. Shown in Seattle's date.
-const lastUpdated = new Date(process.env.LAST_UPDATED!);
-const lastUpdatedText = lastUpdated.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
-
 /**
  * The invitation, with the owner's lighthouse drawing: the lighthouse stands opposite the words and the water runs
  * between the two edges of the page. From 768px up the words sit over the empty sky, centered between the top of the
@@ -52,11 +48,9 @@ export function SiteFooter({ clearSidebar = false, invite = false }: { clearSide
         <div className="flex flex-wrap justify-between gap-4 text-small">
           <p className="flex flex-wrap gap-x-3">
             <span>© 2026 Liz Stolnicki</span>
-            {/* On narrow screens the date drops to its own line, where a dot would dangle */}
+            {/* On narrow screens the second part drops to its own line, where a dot would dangle */}
             <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span>
-              Last Updated: <time dateTime={lastUpdated.toISOString()}>{lastUpdatedText}</time> &lt;3
-            </span>
+            <span>Built with love &amp; Claude Code</span>
           </p>
           <nav aria-label="Elsewhere" className="flex gap-6 font-bold">
             <a href={`mailto:${EMAIL}`} className="underline underline-offset-4 hover:text-dusk">Email</a>

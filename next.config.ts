@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The moment of this build, shown in the footer as "Last Updated"
-  env: { LAST_UPDATED: new Date().toISOString() },
   experimental: {
     agentFeedback: true,
   },

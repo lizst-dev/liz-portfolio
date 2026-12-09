@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TapedNote } from "../components/case-study/blocks";
 import { PinnedPhotos } from "../components/PinnedPhotos";
 import { SiteFooter } from "../components/SiteFooter";
@@ -131,6 +132,12 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
+
+        <p className="mt-14">
+          <Link href="/about/projects" className="font-bold underline underline-offset-4 hover:text-dusk">
+            See more fun projects I’m working on →
+          </Link>
+        </p>
       </main>
       <SiteFooter invite />
     </>
