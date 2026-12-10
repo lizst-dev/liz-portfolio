@@ -19,7 +19,6 @@ const sideProjects: { name: string; summary?: string; image?: { src: string; alt
     href: "/about/projects/allied-arts",
     linkText: "View project →",
   },
-  { name: "Share a Meal, LLC" },
 ];
 
 export default function SideProjectsPage() {

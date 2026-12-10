@@ -74,7 +74,7 @@ Every page ends with the copyright, the line "Built with love & Claude Code" and
 
 ## Side projects
 
-A link at the bottom of the About page opens `/about/projects`: small versions of the case study cards for projects without a case study (Allied Arts Foundation; Share a Meal, LLC). The Allied Arts card opens `/about/projects/allied-arts`, a "Before" recording of the original website (`before.mp4`, muted, 1600px wide at 60fps, converted from the owner's screen recording, with the contact page and its staff email addresses cut out), then the final designs (home and artist grants pages, each scrolling in its own window, and an event poster; from `LizOverbeek_Final_Designs.pdf`) followed by a scroll through all 39 pages of its style guide (`public/images/aaf/`, exported from the owner's `AAF_StyleGuide.pdf`; `card.webp` is the cover over two inside pages). Share a Meal's picture and summary are still to come.
+A link at the bottom of the About page opens `/about/projects`: small versions of the case study cards for projects without a case study (Allied Arts Foundation). The Allied Arts card opens `/about/projects/allied-arts`, a "Before" recording of the original website (`before.mp4`, muted, 1600px wide at 60fps, converted from the owner's screen recording, with the contact page and its staff email addresses cut out), then the final designs (home and artist grants pages, each scrolling in its own window, and an event poster; from `LizOverbeek_Final_Designs.pdf`) followed by a scroll through all 39 pages of its style guide (`public/images/aaf/`, exported from the owner's `AAF_StyleGuide.pdf`; `card.webp` is the cover over two inside pages).
 
 ## Home case study cards
 
