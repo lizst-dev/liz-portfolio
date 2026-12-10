@@ -200,9 +200,9 @@ const gridCols: Record<Gallery["cols"], string> = {
 };
 
 /** A bordered show/hide control. Native <details>, so it works without JavaScript. */
-export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens keeps the card color. */ tone?: "coral"; children: React.ReactNode }) {
+export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens takes a pale tint of the same color. */ tone?: "coral"; children: React.ReactNode }) {
   return (
-    <details className="group reveal rounded-card bg-card">
+    <details className={`group reveal rounded-card ${tone === "coral" ? "bg-[color-mix(in_srgb,var(--color-highlight)_30%,#fff)]" : "bg-card"}`}>
       <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-body font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : ""}`}>
         <span>{label}</span>
         <span aria-hidden="true" className="text-stat leading-none text-teal-deep group-open:hidden">+</span>

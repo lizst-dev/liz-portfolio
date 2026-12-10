@@ -83,7 +83,7 @@ export const commit2fit: Project = {
   name: "Commit2Fit",
   kicker: "UX case study · Health and wellness",
   headline:
-    "Habit-stacking cards and an app that help adults stick to at-home physical therapy through community accountability",
+    "Physical therapy exercise adherence via community based app & habit-stacking cards",
   resultLabel: "Goal",
   result: "Help the 50–70% of adults who don't do their at-home PT exercises.",
   status: { label: "Concept", tone: "blue" },
@@ -183,12 +183,7 @@ export const commit2fit: Project = {
     },
     {
       heading: "Ideation",
-      galleryMid: {
-        cols: 1,
-        items: [
-          c2f("ideation-board.webp", 2000, 790, "A board of brainstorm sketches grouped into 10 themes: Calibrator, Strava, Pain, Bracelets, Cards, Digital tutor, Creating environment, Virtual Community, Physical Community, and Physical reminders."),
-        ],
-      },
+      title: "10 key themes across the 30 ideas",
       sketchViewer: {
         title: "Browse the individual\u00a0sketches",
         images: [
@@ -226,7 +221,6 @@ export const commit2fit: Project = {
       },
       paras: [
         "As a group, we held a quick brainstorming session where we challenged ourselves to sketch solutions that could address our research findings and goals.",
-        "From those initial sketches, we were able to identify **10 key themes across the 30 ideas**.",
       ],
       intro: "Our chosen direction",
       imageCards: [
@@ -250,7 +244,7 @@ export const commit2fit: Project = {
           collapseLabel: "Alternate paths considered",
           collapseTone: "coral",
           paras: [
-            "Although we pivoted away from these initial concepts, we gained many valuable insights from exploring these use cases. All the features demonstrated ended up reappearing in our final product. We didn't choose to pursue these directions because they were not as effective at addressing our research findings and goals.",
+            "We pivoted because each concept answered only part of our research. The alarm clock built a habit and showed the patient’s goal, but didn’t teach them how to do their exercises or why. The light created community accountability, but offered no goal tracking or exercise guidance. Our final design brings together habit stacking, goals and community, and adds the how and why through the cards.",
           ],
           gallery: {
             cols: 2,

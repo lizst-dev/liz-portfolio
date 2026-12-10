@@ -11,7 +11,7 @@ import { UserGrowthWeb } from "../UserGrowthWeb";
 import { AnomalyFlow } from "../AnomalyFlow";
 import { type Section } from "../../data/projects";
 import { Bubble, Media, Quote, Rich, SEVERITY_TONE, SeverityBadge, SpeechBubble, sentenceCase, slugify } from "./basics";
-import { labelTone } from "./labelTones";
+import { introTone, labelTone } from "./labelTones";
 import { Collapse, Fig, GalleryView } from "./figures";
 import { FeatureView, ImageCards, Insights, PinnedCards, ProfileView, ResearchPlan, ResearchProcess, Stages, StatCards } from "./blocks";
 import { FindingsOutline, RecCard } from "./findings";
@@ -61,7 +61,7 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         (s.intro || s.bullets) && (
           // After a collapsed sketch viewer, the intro is a section label over the card it introduces, standing well clear of the viewer.
           <div className={`reveal ${m} ${s.sketchViewer ? "!mb-0 !mt-16" : ""}`}>
-            {s.intro && <p className={s.sketchViewer ? `mb-1.5 section-label ${labelTone(s)}` : "mb-3 font-bold"}><Rich>{s.intro}</Rich></p>}
+            {s.intro && <p className={s.sketchViewer ? `mb-1.5 section-label ${introTone(s)}` : "mb-3 font-bold"}><Rich>{s.intro}</Rich></p>}
             {s.bullets && s.bulletCards && (
               <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4">
                 {s.bullets.map((b, i) => (

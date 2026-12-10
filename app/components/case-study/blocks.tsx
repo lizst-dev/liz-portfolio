@@ -98,26 +98,27 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
 export function ProfileView({ profile, number }: { profile: Profile; number: number }) {
   return (
     <article className="reveal overflow-hidden rounded-card border-2 border-teal-deep bg-white">
-      <p className="label border-b-2 border-teal-deep px-5 py-2.5">User archetype {String(number).padStart(2, "0")}</p>
-      <div className="flex items-center gap-4 border-b-2 border-teal-deep bg-[#dcebf5] px-5 py-3">
+      <p className="label border-b-2 border-teal-deep px-4 py-1.5">User archetype {String(number).padStart(2, "0")}</p>
+      <div className="flex items-center gap-3 border-b-2 border-teal-deep bg-[#dcebf5] px-4 py-2">
         {/* The drawing is a circle on a white square: clip to the circle, a hair inside its edge so no white shows */}
-        <span className="block size-20 shrink-0 overflow-hidden rounded-full">
+        <span className="block size-14 shrink-0 overflow-hidden rounded-full">
           <Image
             src={profile.image.src}
             alt={profile.image.alt}
             width={profile.image.width}
             height={profile.image.height}
-            sizes="80px"
+            sizes="56px"
             className="size-full scale-[1.02] object-cover"
           />
         </span>
-        <h3 className="font-heading text-h3 font-extrabold">{profile.title}</h3>
+        <h3 className="font-heading text-h4 font-extrabold">{profile.title}</h3>
       </div>
-      <div className="grid sm:grid-cols-2">
+      {/* Behaviors has more bullets, so it gets the wider column and they stay short */}
+      <div className="grid sm:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]">
         {profile.groups.map((g, n) => (
-          <div key={g.label} className={`px-5 py-4 ${n ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
+          <div key={g.label} className={`px-4 py-3 ${n ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
             <p className="label mb-2 text-muted">{g.label.replace(/:$/, "")}</p>
-            <ul className="list-disc space-y-1.5 pl-4 text-small leading-snug marker:text-teal">
+            <ul className="list-disc space-y-1 pl-4 text-small leading-snug marker:text-teal">
               {g.items.map((i) => <li key={i}><Rich>{i}</Rich></li>)}
             </ul>
           </div>
@@ -219,7 +220,7 @@ export function ImageCards({ cards }: { cards: NonNullable<Section["imageCards"]
       {cards.map((c) => (
         <div key={c.text} className="reveal space-y-4">
           {c.large ? (
-            <h3 className="font-heading font-extrabold text-h3"><Rich>{c.text}</Rich></h3>
+            <h3 className="font-heading font-extrabold text-h3 tracking-[-0.03em]"><Rich>{c.text}</Rich></h3>
           ) : (
             <h3 className="font-body font-semibold text-h4"><Rich>{c.text}</Rich></h3>
           )}
