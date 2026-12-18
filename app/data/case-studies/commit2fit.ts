@@ -83,7 +83,7 @@ export const commit2fit: Project = {
   name: "Commit2Fit",
   kicker: "UX case study · Health and wellness",
   headline:
-    "Physical therapy exercise adherence via community based app & habit-stacking cards",
+    "Community based app & habit-stacking cards for physical therapy",
   resultLabel: "Goal",
   result: "Help the 50–70% of adults who don't do their at-home PT exercises.",
   status: { label: "Concept", tone: "blue" },
