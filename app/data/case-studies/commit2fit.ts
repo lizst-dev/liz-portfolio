@@ -102,24 +102,49 @@ export const commit2fit: Project = {
   meta: [
     { label: "Role", value: ["UX designer", "Researcher"] },
     { label: "Team", value: ["Raquel Eisele", "Molly Dicke", "Liz Stolnicki", "Hayley Stout"] },
-    { label: "Timeline", value: ["10 weeks", "September - December 2025"] },
+    { label: "Timeline", value: ["10 weeks", "Sep - Dec 2025"] },
     { label: "Project type", value: "Mobile app concept" },
   ],
   tldr: [
     {
       label: "Problem",
       href: "#problem",
-      text: "Over 50 million adults in the U.S. go to physical therapy each year, and about 50–70% don't do their at-home PT exercises, leading to reduced recovery outcomes.",
+      text: "50–70% of adults don’t do their at-home PT exercises.",
+      detail: "Over 50 million adults in the U.S. go to physical therapy each year, and skipping those exercises leads to reduced recovery outcomes.",
     },
     {
       label: "Solution",
       href: "#design-solution",
-      text: "Commit2Fit leverages the power of habit stacking and community accountability through a set of cards and a companion app.",
+      text: "A set of cards and a companion app.",
+      detail: "Commit2Fit leverages the power of habit stacking and community accountability to help adults adhere to their at-home physical therapy plans.",
     },
     {
       label: "Goal",
       href: "#reflection",
-      text: "By improving consistency and motivation outside the clinic, Commit2Fit is designed to enhance adherence to at-home physical therapy plans and ultimately support faster, more effective recovery.",
+      text: "Support faster, more effective recovery.",
+      detail: "By improving consistency and motivation outside the clinic, Commit2Fit is designed to enhance adherence to at-home physical therapy plans.",
+    },
+  ],
+  tldrMore: [
+    {
+      label: "Research",
+      href: "#research",
+      text: "5 semi-structured interviews and a 29-respondent survey.",
+    },
+    {
+      label: "Ideation",
+      href: "#ideation",
+      text: "10 key themes across the 30 ideas.",
+    },
+    {
+      label: "Design",
+      href: "#design",
+      text: "From paper to mid-fidelity in 4 stages.",
+    },
+    {
+      label: "Reflection",
+      href: "#reflection",
+      text: "Tying every feature back to a research finding kept the project focused.",
     },
   ],
   sections: [
@@ -285,19 +310,19 @@ export const commit2fit: Project = {
                 {
                   label: "Core needs:",
                   items: [
-                    "Needs a goal to work towards, and a process to do so (tracking, taking notes, etc.)",
-                    "Success to them is seeing a metric improve or increase",
-                    "It is important to them to be able to measure their progress and see\u00a0improvement",
+                    "Needs a **goal** to work towards, and a **process** to do so (tracking, taking notes, etc.)",
+                    "Success to them is seeing a **metric improve** or increase",
+                    "It is important to them to be able to **measure their progress** and see\u00a0improvement",
                   ],
                 },
                 {
                   label: "Behaviors:",
                   items: [
-                    "Always thinking of the “big picture” or end results to work towards in their lives",
-                    "Breaking down larger goals into smaller, attainable steps",
-                    "Struggles with fitting all of their goals into their day",
-                    "Has a smartwatch and loves music as a form of motivation",
-                    "Is willing to follow a plan or treatment that will ultimately help them in their efforts to reach their goals",
+                    "Always thinking of the “big picture” or **end results** to work towards in their lives",
+                    "Breaking down larger goals into smaller, **attainable steps**",
+                    "Struggles with fitting all of their **goals** into their day",
+                    "Has a **smartwatch** and loves music as a form of motivation",
+                    "Is willing to follow a **structured** plan or treatment that will ultimately help them in their efforts to reach their goals",
                   ],
                 },
               ],
@@ -309,19 +334,19 @@ export const commit2fit: Project = {
                 {
                   label: "Core needs:",
                   items: [
-                    "Wants more fun and silliness in their exercise",
-                    "Wants to return to full health so they can exercise with friends again",
-                    "Needs connection and trust with their PT in order to be motivated to keep going back",
+                    "Wants more **fun** and silliness in their exercise",
+                    "Wants to return to **full health** so they can exercise with friends again",
+                    "Needs **connection and trust** with their PT in order to be motivated to keep going back",
                   ],
                 },
                 {
                   label: "Behaviors:",
                   items: [
-                    "Chooses group activities over solo ones, such as group exercise classes, hikes with friends, etc.",
-                    "Is more likely to stick to meaningful habits or activities if they are in community",
-                    "Gravitates towards group therapy or apps to help them motivate themselves",
-                    "May stop going to physical therapy if they don’t trust their therapist or don’t feel they are being listened to",
-                    "Struggles with self-motivation and needs external support to get started",
+                    "Chooses **group activities** over solo ones, such as group exercise classes, hikes with friends, etc.",
+                    "Is more likely to stick to meaningful habits or activities if they are in **community**",
+                    "Gravitates towards **group therapy** or apps to help them motivate themselves",
+                    "May stop going to physical therapy if they don’t **trust their therapist** or don’t feel they are being listened to",
+                    "Struggles with self-motivation and needs **external support** to get started",
                   ],
                 },
               ],
@@ -334,25 +359,48 @@ export const commit2fit: Project = {
       heading: "Design",
       subsections: [
         {
-          heading: "User flows",
-          noHeading: true,
-          gallery: {
-            cols: 1,
-            items: [
-              c2f("userflow-1-clean.png", 2036, 959, "User flow diagram for setting up habit stacking in the companion app. A patient opens the Exercise tab and sees their weekly exercises. If a reminder is already set up, the app shows its details and asks whether to stack another habit; if not, it shows an Add a Reminder banner and asks whether they want a notification. They then select exercises and a start date, choose a time or, for location-based reminders, enable location sharing and pick a location, add an optional early reminder or repeat, and save.", { bare: true, diagram: "reminders",
-                label: "User flow 1",
+          heading: "User flows and information architecture",
+          labelOnly: true,
+          tabs: [
+            {
+              label: "User flow 1",
+              gallery: {
+                cols: 1,
+                items: [
+                  c2f("userflow-1-clean.png", 2036, 959, "User flow diagram for setting up habit stacking in the companion app. A patient opens the Exercise tab and sees their weekly exercises. If a reminder is already set up, the app shows its details and asks whether to stack another habit; if not, it shows an Add a Reminder banner and asks whether they want a notification. They then select exercises and a start date, choose a time or, for location-based reminders, enable location sharing and pick a location, add an optional early reminder or repeat, and save.", { bare: true, diagram: "reminders",
                 heading: "Set up habit stacking on the companion app",
               }),
-              c2f("userflow-2-clean.png", 1599, 802, "User flow diagram for planning exercises based on social connectivity. A buddy sends a nudge. If the patient wants to do today's exercise, a new session autoplays, they complete it, see the session summary, and land on the Community page where the daily buddy challenge progress bar grows. If not, they long-press the notification to mark it complete or snooze it for 15, 30 or 60 minutes; a snooze brings a notification at the chosen time, otherwise the exercise is marked complete.", { bare: true, diagram: "nudge",
-                label: "User flow 2",
+                ],
+              },
+            },
+            {
+              label: "User flow 2",
+              gallery: {
+                cols: 1,
+                items: [
+                  c2f("userflow-2-clean.png", 1599, 802, "User flow diagram for planning exercises based on social connectivity. A buddy sends a nudge. If the patient wants to do today's exercise, a new session autoplays, they complete it, see the session summary, and land on the Community page where the daily buddy challenge progress bar grows. If not, they long-press the notification to mark it complete or snooze it for 15, 30 or 60 minutes; a snooze brings a notification at the chosen time, otherwise the exercise is marked complete.", { bare: true, diagram: "nudge",
                 heading: "Planning exercises based on social connectivity",
               }),
-            ],
-          },
+                ],
+              },
+            },
+            {
+              label: "Information architecture",
+              gallery: {
+                cols: 1,
+                items: [
+                  c2f("info-architecture.png", 1861, 1139, "Information architecture diagram of the Commit2Fit companion app. After onboarding, the Home screen leads to 3 main tabs: Exercises (new cards, sessions, weekly lists and reminders), Community (groups, challenges and the feed) and User profile (settings, goals and general reminders). Home also holds an alert, a start-session button and widgets for the buddy nudge, streak and goal progress.", { bare: true, diagram: "sitemap" }),
+                ],
+              },
+            },
+          ],
         },
         {
           heading: "Prototypes",
           title: "From paper to mid-fidelity in 4 stages",
+          collapsible: true,
+          collapseLabel: "See the prototypes",
+          collapseTone: "plain",
           stages: [
             {
               name: "Paper prototype",
@@ -399,14 +447,6 @@ export const commit2fit: Project = {
               },
             },
           ],
-        },
-        {
-          heading: "Information architecture",
-          labelOnly: true,
-          gallery: {
-            cols: 1,
-            items: [c2f("info-architecture.png", 1861, 1139, "Information architecture diagram of the Commit2Fit companion app. After onboarding, the Home screen leads to 3 main tabs: Exercises (new cards, sessions, weekly lists and reminders), Community (groups, challenges and the feed) and User profile (settings, goals and general reminders). Home also holds an alert, a start-session button and widgets for the buddy nudge, streak and goal progress.", { bare: true, diagram: "sitemap" })],
-          },
         },
         {
           heading: "Style guide",

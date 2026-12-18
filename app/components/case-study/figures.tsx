@@ -200,15 +200,16 @@ const gridCols: Record<Gallery["cols"], string> = {
 };
 
 /** A bordered show/hide control. Native <details>, so it works without JavaScript. */
-export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens takes a pale tint of the same color. */ tone?: "coral"; children: React.ReactNode }) {
+export function Collapse({ label, tone, children }: { label: React.ReactNode; /** Fills the control itself; what it opens takes a pale tint of the same color. */ tone?: "coral" | "plain"; children: React.ReactNode }) {
   return (
-    <details className={`group reveal rounded-card ${tone === "coral" ? "bg-[color-mix(in_srgb,var(--color-highlight)_30%,#fff)]" : "bg-card"}`}>
-      <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-body font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : ""}`}>
+    <details data-plain={tone === "plain" ? "" : undefined} className={`group reveal rounded-card ${tone === "coral" ? "bg-[color-mix(in_srgb,var(--color-highlight)_30%,#fff)]" : tone === "plain" ? "bg-card open:bg-transparent" : "bg-card"}`}>
+      <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 text-body font-bold [&::-webkit-details-marker]:hidden ${tone === "coral" ? "bg-highlight group-open:rounded-b-none" : tone === "plain" ? "group-open:bg-card" : ""}`}>
         <span>{label}</span>
         <span aria-hidden="true" className="text-stat leading-none text-teal-deep group-open:hidden">+</span>
         <span aria-hidden="true" className="hidden text-stat leading-none text-teal-deep group-open:inline">−</span>
       </summary>
-      <div className="border-t border-line p-5 sm:p-8">{children}</div>
+      {/* "plain" keeps the fill on the control alone: what it opens sits straight on the page */}
+      <div className={tone === "plain" ? "pt-8" : "border-t border-line p-5 sm:p-8"}>{children}</div>
     </details>
   );
 }

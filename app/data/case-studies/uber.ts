@@ -49,7 +49,7 @@ export const uber: Project = {
   meta: [
     { label: "Role", value: ["UX researcher", "Project manager"] },
     { label: "Team", value: ["Jenn Park", "Grace Liu", "Yudie Xia", "Liz Stolnicki"] },
-    { label: "Timeline", value: ["10 weeks", "January - March 2026"] },
+    { label: "Timeline", value: ["10 weeks", "Jan - Mar 2026"] },
     { label: "Uber partners", value: ["Joan Williams", "Jonathon Markowski"] },
     { label: "Project type", value: "Usability study, sponsored by Uber" },
   ],
@@ -57,17 +57,42 @@ export const uber: Project = {
     {
       label: "Focus",
       href: "#research-questions",
-      text: "The rendezvous phase of the Uber rider app, which covers everything from a driver accepting a ride to the rider getting into the car. This includes interpreting and navigating to the pickup point, tracking the driver's arrival, and coordinating with the driver.",
+      text: "The rendezvous phase: from a driver accepting a ride to the rider getting in the car.",
+      detail: "This includes interpreting and navigating to the pickup point, tracking the driver’s arrival, and coordinating with the driver in the Uber rider app.",
     },
     {
       label: "What we did",
       href: "#methods",
-      text: "Our target audience was riders who deal with complex pickup environments, such as multi-level pickup areas and places with GPS or coordination challenges. To understand how riders handle these situations, we ran unmoderated, think-aloud usability tests with 9 riders who regularly face complex pickups, followed by a questionnaire and interview.",
+      text: "Ran unmoderated, think-aloud usability tests with 9 riders who regularly face complex pickups.",
+      detail: "We looked for riders who deal with multi-level pickup areas and places with GPS or coordination challenges, and followed each test with a questionnaire and interview.",
     },
     {
       label: "What we found",
       href: "#findings",
-      text: "Across 5 findings, we found that riders couldn't count on the app to put them in the right place. Pickup point suggestions, the map, and GPS weren't meeting expectations, so riders fell back on instinct. One gap highlighted a safety concern: the app never indicates which side of the road the rider should wait on. This causes unsafe road crossings and backed-up traffic.",
+      text: "Riders couldn’t count on the app to put them in the right place.",
+      detail: "Pickup point suggestions, the map, and GPS weren’t meeting expectations, so riders fell back on instinct. One gap highlighted a safety concern: the app never indicates which side of the road the rider should wait on.",
+    },
+  ],
+  tldrMore: [
+    {
+      label: "Participants",
+      href: "#participants",
+      text: "9 riders who had experienced complex pickups.",
+    },
+    {
+      label: "Interaction map",
+      href: "#interaction-map",
+      text: "Mapping the pickup flow showed us where to look for breakdowns.",
+    },
+    {
+      label: "Deliverables",
+      href: "#deliverables",
+      text: "Findings passed to the Uber Maps team.",
+    },
+    {
+      label: "Reflection",
+      href: "#reflection-and-next-steps",
+      text: "A future study should broaden the sample and observe drivers too.",
     },
   ],
   sections: [

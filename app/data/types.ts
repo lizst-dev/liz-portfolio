@@ -58,6 +58,8 @@ export type Feature = {
  */
 export type Section = {
   heading: string;
+  /** A small heading above the section's own, to open a new part of the page. */
+  preface?: string;
   /** Optional. When missing, the heading is shown as the section title. */
   title?: string;
   numbered?: boolean;
@@ -124,10 +126,12 @@ export type Section = {
   /** Content sits behind a show/hide control. */
   collapsible?: boolean;
   collapseLabel?: string;
-  /** Fill color for the show/hide control, when it should stand apart from the cards around it. */
-  collapseTone?: "coral";
+  /** Fill color for the show/hide control, when it should stand apart from the cards around it. "plain" leaves what it opens unfilled. */
+  collapseTone?: "coral" | "plain";
   /** Desaturated image the section content is laid over. */
   backdrop?: Img;
+  /** Galleries behind a row of tabs, one showing at a time. */
+  tabs?: { label: string; gallery: Gallery }[];
   /** Nested sections, shown under this one with smaller headings. */
   subsections?: Section[];
   profiles?: Profile[];
@@ -290,6 +294,10 @@ export type Project = {
   logo?: { src: string; width: number; height: number };
   kicker: string;
   headline: string;
+  /** Extra TL;DR entries, set smaller in a box under the main ones. With these the TL;DR is drawn as one card. */
+  tldrMore?: Project["tldr"];
+  /** A short framing paragraph right under the headline. */
+  opening?: string;
   /** Let paragraphs run the full width of the content area. */
   wideText?: boolean;
   /** Real image shown right under the title block. */
@@ -313,7 +321,7 @@ export type Project = {
   acronyms?: Record<string, string>;
   /** A section under the note that opens on request: paragraphs, numbered steps, a closing line, then the printer animation. `animation` describes it to screen readers. */
   explainer?: { title: string; paras: string[]; steps: string[]; outro: string; animation: string };
-  tldr: { label: string; text: string; href?: string }[];
+  tldr: { label: string; text: string; detail?: string; href?: string }[];
   /** An animated demo beside the TL;DR text, marked as representational. */
   tldrDemo?: "laser-checklist";
   /** Lists every finding with its severity under the TL;DR, highest first, each linking to the finding. */

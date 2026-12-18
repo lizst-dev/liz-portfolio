@@ -52,6 +52,7 @@ export function SectionBlock({ s, wide }: { s: Section; wide?: boolean }) {
           </p>
         </div>
       )}
+      {s.preface && <p className="reveal mb-12 font-heading font-extrabold text-h3 leading-[1.1] tracking-[-0.02em]">{s.preface}</p>}
       {s.statement ? (
         <>
           <p className={`reveal mb-2 section-label ${labelTone(s)}`}>{sentenceCase(s.heading)}</p>

@@ -7,6 +7,8 @@ import { Timeline } from "../Timeline";
 import { LaserChecklist } from "../LaserChecklist";
 import { Acronyms } from "../Acronyms";
 import { Notebook } from "../Notebook";
+import { Tabs } from "../Tabs";
+import { FolderTabs } from "../FolderTabs";
 import { UserGrowthWeb } from "../UserGrowthWeb";
 import { AnomalyFlow } from "../AnomalyFlow";
 import { type Section } from "../../data/projects";
@@ -15,6 +17,9 @@ import { introTone, labelTone } from "./labelTones";
 import { Collapse, Fig, GalleryView } from "./figures";
 import { FeatureView, ImageCards, Insights, PinnedCards, ProfileView, ResearchPlan, ResearchProcess, Stages, StatCards } from "./blocks";
 import { FindingsOutline, RecCard } from "./findings";
+
+/** Folder colors for the user archetypes, in order: pale blue, pale coral. */
+const PROFILE_TONES = ["#dcebf5", "#f8dcd7"];
 
 /** Round icons for the participant criteria, in order. */
 const CRITERIA_ICONS = [
@@ -251,7 +256,15 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
         </div>
       )}
 
-      {s.profiles?.map((pr, n) => <ProfileView key={pr.title} profile={pr} number={n + 1} />)}
+      {s.profiles && (
+        <FolderTabs
+          label={s.heading}
+          tabs={s.profiles.map((pr, n) => {
+            const tone = PROFILE_TONES[n % PROFILE_TONES.length];
+            return { label: `User archetype ${String(n + 1).padStart(2, "0")}`, tone, content: <ProfileView profile={pr} tone={tone} /> };
+          })}
+        />
+      )}
 
       {s.features && (
         <div className="space-y-14">
@@ -367,6 +380,8 @@ function SectionBody({ s, wide }: { s: Section; wide?: boolean }) {
       {s.notebook && <Notebook {...s.notebook} />}
 
       {s.quote && <Quote {...s.quote} />}
+
+      {s.tabs && <Tabs label={s.heading} tabs={s.tabs.map((t) => ({ label: t.label, content: <GalleryView gallery={t.gallery} /> }))} />}
 
       {s.subsections?.map((sub) => <SubSection key={sub.heading} s={sub} wide={wide} />)}
     </div>

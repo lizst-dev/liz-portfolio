@@ -25,6 +25,67 @@ import { AcronymProvider, Acronyms } from "../../components/Acronyms";
 import { MetaSheet } from "../../components/case-study/MetaSheet";
 import { nextLabelTone } from "../../components/case-study/labelTones";
 
+/** The TL;DR as one card: the core story as rows, the rest boxed underneath. Every label links down to its section. */
+function TldrCard({ main, more, facts }: { main: Project["tldr"]; more: Project["tldr"]; facts: Project["meta"] }) {
+  const entry = (t: Project["tldr"][number]) => (
+    <>
+      <dt className="text-small font-bold text-muted">
+        <a href={t.href} className="underline decoration-line underline-offset-4 hover:text-dusk">
+          {t.label} <span aria-hidden="true">↓</span>
+        </a>
+      </dt>
+      <dd className="text-small">
+        {t.detail ? (
+          // The bold line stays; a caret opens the detail under it.
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-sm font-bold hover:text-dusk focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+              <span><Rich>{t.text}</Rich></span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-0.5 size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3.5 6 8 10.5 12.5 6" />
+              </svg>
+            </summary>
+            <p className="mt-1"><Rich>{t.detail}</Rich></p>
+          </details>
+        ) : (
+          <p className="font-bold"><Rich>{t.text}</Rich></p>
+        )}
+      </dd>
+    </>
+  );
+  return (
+    // Spills 1.5rem past the text on each side (the column's padding), for room.
+    <div className="mb-8 sm:-mx-6">
+      <div className="reveal">
+        <div className="rounded-xl border border-line bg-white p-5 sm:p-6">
+          <dl className="divide-y divide-line">
+            {main.map((t) => (
+              <div key={t.label} className="grid gap-1 py-3 first:pt-0 sm:grid-cols-[136px_1fr] sm:gap-4">{entry(t)}</div>
+            ))}
+          </dl>
+          <dl className="mt-2 grid gap-5 rounded-lg bg-fade p-4 sm:grid-cols-2">
+            {more.map((t) => (
+              <div key={t.label} className="grid content-start gap-1">{entry(t)}</div>
+            ))}
+          </dl>
+          {/* The project details, so they need no box of their own */}
+          <dl className={`mt-4 grid gap-4 ${facts.filter((f) => f.label !== "Project type").length > 3 ? "sm:grid-cols-4" : "sm:grid-cols-[1fr_1.5fr_0.7fr]"}`}>
+            {facts.filter((f) => f.label !== "Project type").map((f) => (
+              <div key={f.label} className="grid content-start gap-1">
+                <dt className="text-small font-bold text-muted">{f.label}</dt>
+                <dd className="grid gap-0.5 text-small">
+                  {[f.value].flat().map((v) => (
+                    <span key={v}>{v}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** TL;DR entries: a bold label, linked down to its section where there is one, over a short paragraph. */
 function TldrList({ items, className = "" }: { items: Project["tldr"]; className?: string }) {
   return (
@@ -74,6 +135,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   // measured against the width where the width sets the image's size, and against the header where the height does.
   const trim = !scene && project.headerImage?.trimBottom;
   const below = trim ? `calc(-1 * max(${((trim * 100 * project.headerImage!.height) / project.headerImage!.width).toFixed(2)}vw, ${((trim * 100) / (1 - trim)).toFixed(2)}%))` : undefined;
+  // With the TL;DR card, the status and project type join the tags under the title, without repeats.
+  const headerPills = project.tldrMore
+    ? [...new Set([
+        project.status.label,
+        // A project type that only restates a tag (as "Mobile app concept" does "Mobile app") is left out.
+        ...[project.meta.find((m) => m.label === "Project type")?.value ?? []].flat().filter((v) => !project.tags.some((t) => v !== t && v.toLowerCase().includes(t.toLowerCase()))),
+        ...project.tags,
+      ])]
+    : project.tags;
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
   const tracker = [
@@ -160,11 +230,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <span aria-hidden="true" className="h-10 w-px bg-deep/25 sm:h-12" />
               <span className="label text-muted">{project.kicker.split("·")[1]?.trim() ?? project.kicker}</span>
             </p>
-            <h1 className="mb-6 font-heading font-extrabold text-display leading-[1.05] tracking-[-0.02em]">
+            <h1 className={`mb-6 font-heading font-extrabold text-display leading-[1.05] tracking-[-0.02em]`}>
               {project.headline}
             </h1>
+            {project.opening && (
+              <p className="mb-6"><Acronyms>{project.opening}</Acronyms></p>
+            )}
             <ul className="flex flex-wrap gap-2">
-              {project.tags.map((t) => (
+              {headerPills.map((t) => (
                 <li key={t} className={pill}>
                   {t}
                 </li>
@@ -175,6 +248,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           {/* TL;DR */}
           <Sheet edge={false} id="tldr" labelledBy="tldr-h" className="pb-14">
             <h2 id="tldr-h" className="reveal mb-8 font-heading font-extrabold text-h2 leading-[1.1] tracking-[-0.02em]"><Acronyms>TL;DR</Acronyms></h2>
+            {project.tldrMore ? (
+              <TldrCard main={project.tldr} more={project.tldrMore} facts={project.meta} />
+            ) : (
+              <>
             {/* Beside the findings card, the first entry runs across both columns and the card centers on the rest */}
             {project.findingsGlance && <TldrList items={project.tldr.slice(0, 1)} className="mb-4" />}
             <div className={`mb-8 grid items-center gap-8 md:gap-10 ${project.cardVideo ? "md:grid-cols-[minmax(0,380px)_1fr]" : project.tldrDemo ? "md:grid-cols-[minmax(0,1fr)_340px]" : project.findingsGlance ? "md:grid-cols-[minmax(0,1fr)_300px]" : ""}`}>
@@ -199,6 +276,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
 
             <MetaSheet project={project} className={`reveal ${project.hideStats ? "" : "mb-6"}`} />
+              </>
+            )}
 
             {!project.hideStats && (
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">

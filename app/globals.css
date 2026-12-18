@@ -304,8 +304,14 @@ body:has([data-graph-paper]:not([style*="display: none"], [style*="display: none
   --color-card: #fff;
 }
 #case-content .rounded-card.bg-card,
-#case-content details.rounded-card[open] {
+#case-content details.rounded-card[open]:not([data-plain]) {
   box-shadow: 0 1px 2px rgb(16 35 47 / 0.1), 0 6px 18px rgb(16 35 47 / 0.1);
+}
+#case-content details[data-plain][open] > summary {
+  box-shadow: 0 1px 2px rgb(16 35 47 / 0.1), 0 6px 18px rgb(16 35 47 / 0.1);
+}
+#case-content details.rounded-card.bg-card[data-plain][open] {
+  box-shadow: none;
 }
 /* Tags sitting on a tinted card turn white to stay visible. */
 #case-content .bg-card .tag {

@@ -34,19 +34,21 @@ export const blueOrigin: Project = {
   name: "Blue Origin",
   logo: { src: "/images/logos/blue-origin.png", width: 896, height: 472 },
   kicker: "UX case study · Space manufacturing",
-  headline: "Replacing the system that runs the additive manufacturing floor",
+  headline: "Human-centered system for the additive manufacturing floor",
   status: { label: "Shipped", tone: "green" },
   tags: ["Systems design", "Manufacturing", "Web app"],
   role: "Technical product designer & PM · 10 months",
   cardSummary:
     "I led a 3-person team in building an additive manufacturing management software system. It shipped on time with zero production downtime and now serves 1000+ users.",
+  opening:
+    "Six months into my process engineering job, I took on a required software replacement. The plan was to recreate the old system, but I pushed to co-design it with operators, and did the research and PRD myself.",
   result: "Zero production downtime at launch, 1000+ users today.",
   stats: [],
   hideStats: true,
   meta: [
     { label: "Role", value: ["Technical product designer", "Product manager", "Project manager"] },
     { label: "Team", value: ["Software engineer", "Machine programmer", "Technical product designer & PM (me)"] },
-    { label: "Timeline", value: ["10 months", "September 2024 - July 2025"] },
+    { label: "Timeline", value: ["10 months", "Sep 2024 - Jul 2025"] },
     { label: "Project type", value: ["Enterprise", "Systems design"] },
   ],
   note: "Due to NDA and ITAR restrictions, no images of the actual design can be shown. All images are representational only and do not reflect shipped designs.",
@@ -61,6 +63,7 @@ export const blueOrigin: Project = {
     MVP: "minimum viable product",
     NDA: "non-disclosure agreement",
     PPE: "personal protective equipment",
+    PRD: "product requirements document",
     QA: "quality assurance",
     RCA: "root cause analysis",
     SaaS: "software as a service",
@@ -81,22 +84,46 @@ export const blueOrigin: Project = {
     outro: "See below for a quick animation of how it works!",
     animation: "Animation of laser powder bed fusion seen through the printer's window: lasers fuse an impeller layer by layer in metal powder, then the powder is blown away from the finished silver part.",
   },
-  tldrDemo: "laser-checklist",
   tldr: [
     {
-      label: "Situation",
+      label: "Problem",
       href: "#problem",
-      text: "The additive manufacturing team had been operating the production floor with a SaaS platform that was determined to be non-compliant with the business plan moving forward. We needed a new system up and running in 10 months.",
+      text: "Existing manufacturing software needed a replacement.",
+      detail: "IT Security revoked the application we used. If the new one wasn’t up and running in 10 months, AM couldn’t keep printing within compliance, which would delay rocket builds and launches.",
     },
     {
       label: "What I did",
       href: "#approach",
-      text: "Led product planning and design, conducted user research, and managed the project from start to finish. My baseline requirement was reducing user workload and touchpoints.",
+      text: "Co-designed a human-centered solution with operators and end users.",
+      detail: "Instead of redesigning the existing system as is, I shadowed a machine operator for a full day, interviewed 33 stakeholders, and redesigned the most common pitfalls. My baseline requirement was less user workload and fewer touchpoints.",
     },
     {
       label: "Result",
       href: "#results-and-impact",
-      text: "Launched on time with zero manufacturing downtime. The system has scaled from serving 150 users to 1000+. Blue’s head of IT called it “the perfect solution for our use case.”",
+      text: "On-time release led to a reduction in input errors.",
+      detail: "We launched on time with zero manufacturing downtime, and the system has since grown from 150 users to 1000+. Blue’s head of IT called it “the perfect solution for our use case.”",
+    },
+  ],
+  tldrMore: [
+    {
+      label: "Users",
+      href: "#users",
+      text: "150+ people across 6 groups used it at launch.",
+    },
+    {
+      label: "Solution",
+      href: "#solution",
+      text: "Adaptable checklists and all actions in one place.",
+    },
+    {
+      label: "Challenges",
+      href: "#challenges",
+      text: "Not much engineering time, and lots of approvals.",
+    },
+    {
+      label: "Reflection",
+      href: "#reflection",
+      text: "Co-design was a win, but would approach approvals more strategically next time.",
     },
   ],
   sections: [
@@ -122,7 +149,39 @@ export const blueOrigin: Project = {
       ],
     },
     {
+      heading: "Results and Impact",
+      title: "Delivered on time and has since scaled from 150 to 1000+ users",
+      userGrowth: {
+        label: "Users growing from 150 to 1000+ across departments",
+        // One circle per person: 150 at the start, 1000 at the end. The split is illustrative (no headcounts by group):
+        // the original six follow the proportions of the 33 people interviewed and always outnumber each later group.
+        groups: [
+          { name: "AM engineers", tone: "#f87666", start: 34, end: 189 },
+          { name: "Managers", tone: "#a2abab", start: 14, end: 78 },
+          { name: "M&P engineers", tone: "#5b8aa8", start: 34, end: 189 },
+          { name: "Maintenance", tone: "#7d4e57", start: 14, end: 78 },
+          { name: "Machine operators", tone: "#033f63", start: 27, end: 151 },
+          { name: "Post-processing", tone: "#6c8a60", start: 27, end: 150 },
+          // Joined later, in this order
+          { name: "Design engineers", tone: "#d99a2b", start: 0, end: 55 },
+          { name: "Lunar", tone: "#8e79b5", start: 0, end: 55 },
+          { name: "Engines", tone: "#2f9e99", start: 0, end: 55 },
+        ],
+      },
+      bullets: [
+        "Zero production downtime",
+        "Rollout completed on time",
+        "Scaled from 150 to 1000+ users across\u00a0departments",
+        "Better data: standardized, QA-compliant checklists, fewer manual entry errors, and improved anomaly traceability",
+        "Increased productivity: reduced engineering RCA time and maintenance redundancy",
+        "Reduced lead time for part production: increased speed and reliability mean that parts can be produced more efficiently",
+        "Central hub across the company for additive manufacturing data",
+      ],
+      paras: ["Blue’s head of IT called it “the perfect solution for our use case.”"],
+    },
+    {
       heading: "Users",
+      preface: "Let’s dig into the details",
       title: "150+ people across 6 groups used it at launch",
       paras: [
         "Every group below used the system in a different way, so I worked with each to ensure that the replacement worked for all of them.",
@@ -216,25 +275,6 @@ export const blueOrigin: Project = {
       },
     },
     {
-      heading: "Challenges",
-      title: "Limited resources and bureaucratic approval processes",
-      numbered: true,
-      cards: [
-        {
-          title: "Building without a dedicated software engineer",
-          text: "Because the only software engineer assigned to this project was allocated to us for just 20% of his time, I took the initiative to learn to code. I cut nice-to-have features and learned low-code tools and React (with the help of AI) so we could move the project forward. I reviewed my processes with the engineer to ensure I was on the right path.",
-        },
-        {
-          title: "Fighting to build a new tool instead of using standard tools",
-          text: "Standard, approved enterprise tools couldn’t support our relational database or automation needs. I mapped out the shortfalls of standard tools and presented them to the Enterprise Technology (ET) team. We determined that overhauling the standard tools wasn’t feasible and that we needed a custom solution.",
-        },
-        {
-          title: "We had 10 months to build from scratch",
-          text: "Due to such a limited timeline, I worked with operators to co-design and prioritize features that would make the cut for the MVP. The remaining features were tabled for\u00a0post-launch.",
-        },
-      ],
-    },
-    {
       heading: "Solution",
       title: "Adaptable checklists and optimized anomaly tracking reduced engineering RCA time & maintenance redundancy",
       paras: [
@@ -256,33 +296,22 @@ export const blueOrigin: Project = {
       flow: { steps: ["Anomaly submission", "Triage to team", "Owner assignment", "Containment", "RCA", "Close"] },
     },
     {
-      heading: "Results and Impact",
-      title: "Delivered on time and has since scaled from 150 to 1000+ users",
-      userGrowth: {
-        label: "Users growing from 150 to 1000+ across departments",
-        // One circle per person: 150 at the start, 1000 at the end. The split is illustrative (no headcounts by group):
-        // the original six follow the proportions of the 33 people interviewed and always outnumber each later group.
-        groups: [
-          { name: "AM engineers", tone: "#f87666", start: 34, end: 189 },
-          { name: "Managers", tone: "#a2abab", start: 14, end: 78 },
-          { name: "M&P engineers", tone: "#5b8aa8", start: 34, end: 189 },
-          { name: "Maintenance", tone: "#7d4e57", start: 14, end: 78 },
-          { name: "Machine operators", tone: "#033f63", start: 27, end: 151 },
-          { name: "Post-processing", tone: "#6c8a60", start: 27, end: 150 },
-          // Joined later, in this order
-          { name: "Design engineers", tone: "#d99a2b", start: 0, end: 55 },
-          { name: "Lunar", tone: "#8e79b5", start: 0, end: 55 },
-          { name: "Engines", tone: "#2f9e99", start: 0, end: 55 },
-        ],
-      },
-      bullets: [
-        "Zero production downtime",
-        "Rollout completed on time",
-        "Scaled from 150 to 1000+ users across\u00a0departments",
-        "Better data: standardized, QA-compliant checklists, fewer manual entry errors, and improved anomaly traceability",
-        "Increased productivity: reduced engineering RCA time and maintenance redundancy",
-        "Reduced lead time for part production: increased speed and reliability mean that parts can be produced more efficiently",
-        "Central hub across the company for additive manufacturing data",
+      heading: "Challenges",
+      title: "Limited resources and bureaucratic approval processes",
+      numbered: true,
+      cards: [
+        {
+          title: "Building without a dedicated software engineer",
+          text: "Because the only software engineer assigned to this project was allocated to us for just 20% of his time, I took the initiative to learn to code. I cut nice-to-have features and learned low-code tools and React (with the help of AI) so we could move the project forward. I reviewed my processes with the engineer to ensure I was on the right path.",
+        },
+        {
+          title: "Fighting to build a new tool instead of using standard tools",
+          text: "Standard, approved enterprise tools couldn’t support our relational database or automation needs. I mapped out the shortfalls of standard tools and presented them to the Enterprise Technology (ET) team. We determined that overhauling the standard tools wasn’t feasible and that we needed a custom solution.",
+        },
+        {
+          title: "We had 10 months to build from scratch",
+          text: "Due to such a limited timeline, I worked with operators to co-design and prioritize features that would make the cut for the MVP. The remaining features were tabled for\u00a0post-launch.",
+        },
       ],
     },
     {

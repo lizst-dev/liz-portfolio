@@ -95,11 +95,11 @@ export function PinnedCards({ cards }: { cards: NonNullable<Section["cards"]> })
 }
 
 /** A user archetype, ruled like the project cards: a numbered header, the illustration and name on pale blue, then the needs and behaviors side by side. */
-export function ProfileView({ profile, number }: { profile: Profile; number: number }) {
+/** A user archetype card. `tone` fills the title band, matching the folder tab above it. */
+export function ProfileView({ profile, tone }: { profile: Profile; tone: string }) {
   return (
-    <article className="reveal overflow-hidden rounded-card border-2 border-teal-deep bg-white">
-      <p className="label border-b-2 border-teal-deep px-4 py-1.5">User archetype {String(number).padStart(2, "0")}</p>
-      <div className="flex items-center gap-3 border-b-2 border-teal-deep bg-[#dcebf5] px-4 py-2">
+    <article className="reveal flex flex-col overflow-hidden rounded-card border-2 border-teal-deep bg-white">
+      <div style={{ background: tone }} className="flex items-center gap-3 border-b-2 border-teal-deep px-4 py-2">
         {/* The drawing is a circle on a white square: clip to the circle, a hair inside its edge so no white shows */}
         <span className="block size-14 shrink-0 overflow-hidden rounded-full">
           <Image
@@ -114,7 +114,7 @@ export function ProfileView({ profile, number }: { profile: Profile; number: num
         <h3 className="font-heading text-h4 font-extrabold">{profile.title}</h3>
       </div>
       {/* Behaviors has more bullets, so it gets the wider column and they stay short */}
-      <div className="grid sm:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]">
+      <div className="grid flex-1 sm:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]">
         {profile.groups.map((g, n) => (
           <div key={g.label} className={`px-4 py-3 ${n ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
             <p className="label mb-2 text-muted">{g.label.replace(/:$/, "")}</p>
